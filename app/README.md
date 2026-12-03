@@ -26,9 +26,18 @@ Codes par défaut : `CHAINES26`, `BLOCS26`, `RESEAU26`, `LOGI26`, `VOLUME26`.
 
 ⚠️ Site statique sans serveur : cette protection est **pédagogique** (elle évite l'accès par inadvertance), elle n'est pas une sécurité informatique — un élève aguerri peut lire le code dans le fichier `codes.js`.
 
-## Cours liés
+## Cours liés — détaillés pour chaque mission
 
-Chaque mission propose un ou deux boutons **📘 Cours** vers une fiche de cours (`cours.html?theme=…`) : objectifs du BO, notions essentielles, méthode, exemple et piège classique. Ces fiches couvrent les cinq thèmes (chaînes, blocs, réseau, logigramme, volume 3D) et sont imprimables.
+Chacune des **71 missions** a sa propre fiche de cours (`cours.html?mission=N`), accessible depuis la fiche mission et le catalogue (bouton **📘 Cours détaillé**).
+
+Chaque fiche contient, pour la mission et son niveau :
+- l'objectif de la mission ;
+- les **compétences de fin de cycle** du BO concernées (intitulé officiel) ;
+- les **repères de progressivité** du niveau, reproduits **mot à mot** depuis le BO n°9 du 29/02/2024 (annexe « Programme de technologie du cycle 4 ») ;
+- les **connaissances associées** du BO ;
+- une méthode en 4 étapes adaptée au type de mission et un piège à éviter.
+
+Les données viennent de `app/js/bo_blocs.js` (18 blocs du BO) et `app/js/cours_par_mission.js` (71 fiches générées). Pour les niveaux « Niveau 1/2/3 » (logigrammes) et « Cycle 4 » (volume), les repères de la classe correspondante sont affichés avec une mention explicite. Les anciennes fiches thématiques restent accessibles via `cours.html?theme=…`.
 
 ## Mettre à jour la version en ligne
 

@@ -1,14 +1,34 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiche de cours — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<title>Cours lié à la mission — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
 <nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html">📚 Catalogue</a><a href="professeur.html">🔒 Espace professeur</a></nav>
 </div></header>
 <main class="wrap">
-<p class="fil-ariane"><a href="index.html">Accueil</a> › <a href="catalogue.html">Catalogue</a> › Fiche de cours</p>
-<article class="fiche-complete">
+<p class="fil-ariane"><a href="index.html">Accueil</a> › <a href="catalogue.html">Catalogue</a> › <a id="fil-mission" href="catalogue.html">Mission</a> › Cours lié</p>
+
+<!-- MODE MISSION : fiche détaillée, conforme au BO -->
+<article id="vue-mission" class="fiche-complete" hidden>
+ <span class="section-index" id="m-index">Cours de la mission</span>
+ <h1 id="m-titre" style="font-size:27px">Chargement…</h1>
+ <div class="tags" id="m-tags"></div>
+ <div class="bloc"><h2>🎯 Ce que l'élève doit faire</h2><p id="m-objectif"></p></div>
+ <div class="bloc"><h2>📚 Compétences de fin de cycle travaillées</h2><div id="m-competences"></div></div>
+ <div class="bloc"><h2>📈 Repères de progressivité — niveau <span id="m-niveau-rep"></span></h2><p style="font-size:12px;color:#5B6B80">Repères reproduits mot à mot depuis le BO n°9 du 29/02/2024, annexe « Programme de technologie du cycle 4 ».</p><div id="m-reperes"></div></div>
+ <div class="bloc"><h2>📖 Connaissances associées</h2><div id="m-connaissances"></div></div>
+ <div class="bloc"><h2>🧭 Méthode conseillée</h2><ol id="m-methode"></ol></div>
+ <div class="bloc" style="border-left-color:#D97706;background:#FFF8E8"><h2>⚠️ Piège à éviter</h2><p id="m-piege"></p></div>
+ <div class="btn-row">
+  <a class="btn" id="m-retour" href="catalogue.html">📄 Retour à la fiche mission</a>
+  <a class="btn sec" id="m-atelier" href="index.html#ateliers">🎛️ Ouvrir l'atelier</a>
+  <button class="btn sec" type="button" onclick="window.print()">🖨️ Imprimer</button>
+ </div>
+</article>
+
+<!-- MODE THEME : fiche générale (conservée) -->
+<article id="vue-theme" class="fiche-complete" hidden>
  <span class="section-index" id="c-niveau">Cours lié</span>
  <h1 id="c-titre" style="font-size:27px">Chargement…</h1>
  <p id="c-intro" style="color:#5B6B80"></p>
@@ -21,28 +41,101 @@
  <div class="btn-row"><a class="btn" href="catalogue.html">📚 Retour au catalogue</a><button class="btn sec" onclick="window.print()" type="button">🖨️ Imprimer la fiche</button></div>
 </article>
 </main>
-<footer class="site-footer"><strong>Centre ECBG</strong> — Fiche de cours · Technologie cycle 4 (BO n°9 du 29/02/2024)</footer>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Cours de technologie cycle 4 · BO n°9 du 29/02/2024</footer>
 <script src="js/missions_data.js"></script>
 <script src="js/cours_lies.js"></script>
+<script src="js/bo_blocs.js"></script>
+<script src="js/cours_par_mission.js"></script>
 <script>
 (function(){
 'use strict';
-var id=new URLSearchParams(location.search).get('theme')||'chaines';
-var c=window.COURS_LIES[id]||window.COURS_LIES.chaines;
 var $ = function(x){return document.getElementById(x);};
-document.title=c.titre+' — Collège ECBG';
-$('c-titre').textContent=c.icone+' '+c.titre;
-$('c-niveau').textContent='Cours lié · '+(c.niveaux.join(' · '));
-$('c-intro').textContent='Fiche de révision conforme au programme de technologie du cycle 4 (BO n°9 du 29/02/2024). Elle accompagne les missions du catalogue associées à ce thème.';
-$('c-objectifs').innerHTML=c.objectifs.map(function(x){return '<li>'+x+'</li>';}).join('');
-$('c-notions').innerHTML=c.notions.map(function(n){return '<p style="margin:0 0 10px"><strong>'+n.t+' :</strong> '+n.d+'</p>';}).join('');
-$('c-methode').innerHTML=c.methode.map(function(x){return '<li>'+x+'</li>';}).join('');
-$('c-exemple').textContent=c.exemple;
-$('c-piege').textContent=c.piege;
-var mots={chaines:'Chaînes',blocs:'blocs',reseau:'Réseau',logigramme:'Logigramme',volume:'volumique'};
-var liees=(window.MISSIONS||[]).filter(function(m){return m.categorie.toLowerCase().indexOf(mots[id].toLowerCase())>=0;}).slice(0,8);
-$('c-missions').innerHTML=liees.map(function(m){
- return '<div class="fiche" style="padding:10px 12px"><h3 style="font-size:14px"><a href="mission.html?id='+m.id+'">'+m.titre+'</a></h3><p style="font-size:12px">'+m.niveau+' · '+m.duree_min+' min · '+m.bareme+' pts</p></div>';
-}).join('');
+var params = new URLSearchParams(location.search), mid = parseInt(params.get('mission'),10);
+var fiche = (window.COURS_PAR_MISSION||[]).filter(function(f){return f.id===mid;})[0];
+
+function methodeSelon(cat){
+ var c=cat.toLowerCase();
+ if(c.indexOf('chaînes')>=0) return [
+  'Lire l’énoncé : repérer les éléments à placer dans la chaîne d’information et dans la chaîne d’énergie.',
+  'Associer chaque élément à sa fonction technique (acquérir, traiter, communiquer / alimenter, distribuer, convertir, transmettre).',
+  'Compléter les deux chaînes dans l’atelier, puis observer la simulation des flux et relever les grandeurs.',
+  'Vérifier avec le code professeur et corriger les fonctions mal placées.'];
+ if(c.indexOf('blocs')>=0) return [
+  'Identifier les données d’entrée (capteurs) et les actions de sortie (actionneurs).',
+  'Décrire le comportement attendu en langage naturel avant d’écrire le programme.',
+  'Glisser les blocs dans l’ordre, régler les capteurs et exécuter la scène animée.',
+  'Comparer le résultat avec le cahier des charges, puis valider avec le code professeur.'];
+ if(c.indexOf('réseau')>=0) return [
+  'Repérer les équipements et leur rôle dans la topologie.',
+  'Attribuer les adresses IPv4, le masque, la passerelle et le DNS cohérents.',
+  'Configurer une règle de pare-feu puis tester avec le ping animé.',
+  'Analyser les réponses obtenues et expliquer un éventuel échec de communication.'];
+ if(c.indexOf('logigramme')>=0) return [
+  'Lister les événements, les conditions et les actions du système.',
+  'Placer les symboles dans les cases en respectant l’ordre logique.',
+  'Tester chaque scénario sur la maquette animée.',
+  'Vérifier que les deux issues OUI/NON mènent à une action correcte.'];
+ return [
+  'Lire la consigne et repérer les formes simples à associer.',
+  'Saisir les cotes en millimètres et les positions X, Y, Z.',
+  'Assembler les formes, ajouter les perçages et lancer l’animation.',
+  'Relever le volume de matière et vérifier l’ordre de grandeur.'];
+}
+var pieges={
+ '5e':'Au niveau 5e, la structure de la chaîne est fournie : l’erreur fréquente est de placer un composant dans la mauvaise fonction.',
+ '4e':'En 4e, on attend l’association de chaque constituant à sa fonction : vérifier les transformations et les flux.',
+ '3e':'En 3e, il faut élaborer soi-même le schéma bloc ou le programme structuré : ne pas recopier un modèle sans l’analyser.',
+ 'Niveau 1':'Niveau 1 : une condition oubliée laisse le système dans un état indéfini.',
+ 'Niveau 2':'Niveau 2 : la régulation doit prendre en compte les contraintes et les exigences, pas seulement la mesure.',
+ 'Niveau 3':'Niveau 3 : les priorités de sécurité doivent être traitées avant les actions normales.',
+ 'Cycle 4':'Vérifier les cotes en millimètres : une confusion cm/mm change le volume d’un facteur 1000.'
+};
+
+if(fiche){
+ document.title='Cours — Mission '+fiche.id+' — Collège ECBG';
+ $('vue-theme').hidden=true;$('vue-mission').hidden=false;
+ $('m-index').textContent='Mission '+fiche.id+' sur 71 · '+fiche.categorie;
+ $('m-titre').textContent=fiche.titre;
+ $('fil-mission').href='mission.html?id='+fiche.id;$('fil-mission').textContent=fiche.titre;
+ $('m-tags').innerHTML='<span class="tag">'+fiche.niveau+'</span><span class="tag">⏱️ '+fiche.duree+' min</span><span class="tag">🎯 '+fiche.bareme+' pts</span>';
+ $('m-objectif').textContent=fiche.description;
+ $('m-competences').innerHTML=fiche.blocs.map(function(b){
+  return '<div class="info" style="margin-bottom:8px"><span>'+b.t+'</span><p style="margin:4px 0 0;font-size:13px">'+b.comp+'</p></div>';
+ }).join('');
+ $('m-niveau-rep').textContent=fiche.niveau;
+ if(fiche.niveau==='Cycle 4'||fiche.niveau.indexOf('Niveau')===0){
+  $('m-reperes').innerHTML='<p style="font-size:12px;color:#5B6B80">Niveau « '+fiche.niveau+' » : repères de 4e proposés à titre de référence (le BO organise ses repères par classe de 5e, 4e et 3e).</p>';
+ }
+ $('m-reperes').innerHTML+=fiche.blocs.map(function(b){
+  var r=(b.rep[fiche.repNiveau]||'').split(' · ').map(function(x){return '<li>'+x+'</li>';}).join('');
+  return '<div class="info" style="margin-bottom:8px"><span>'+b.t+'</span>'+(r?'<ul style="margin:6px 0 0;padding-left:18px;font-size:13px">'+r+'</ul>':'<p style="font-size:12px;color:#5B6B80">Aucun repère spécifique à ce niveau dans le BO pour ce bloc.</p>')+'</div>';
+ }).join('');
+ $('m-connaissances').innerHTML=fiche.blocs.map(function(b){
+  return '<p style="margin:0 0 6px"><strong>'+b.t+' :</strong></p><ul style="margin:0 0 12px;padding-left:18px">'+b.conn.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul>';
+ }).join('');
+ $('m-methode').innerHTML=methodeSelon(fiche.categorie).map(function(x){return '<li>'+x+'</li>';}).join('');
+ $('m-piege').textContent=pieges[fiche.niveau]||pieges['Cycle 4'];
+ $('m-retour').href='mission.html?id='+fiche.id;
+ var ateliers={'Chaînes':'chaines','Blocs':'blocs','Réseau':'reseau','Logigramme':'logigramme','volumique':'volume'};
+ var c=fiche.categorie.toLowerCase(), cle=Object.keys(ateliers).filter(function(k){return c.indexOf(k.toLowerCase())>=0;})[0];
+ $('m-atelier').href=(cle?ateliers[cle]:'index.html')+'.html';
+} else {
+ /* Ancien mode thématique */
+ var id=params.get('theme')||'chaines', c0=(window.COURS_LIES||{})[id]||window.COURS_LIES.chaines;
+ document.title=c0.titre+' — Collège ECBG';
+ $('vue-mission').hidden=true;$('vue-theme').hidden=false;
+ $('c-titre').textContent=c0.icone+' '+c0.titre;
+ $('c-niveau').textContent='Cours lié · '+(c0.niveaux.join(' · '));
+ $('c-intro').textContent='Fiche de révision conforme au programme de technologie du cycle 4 (BO n°9 du 29/02/2024).';
+ $('c-objectifs').innerHTML=c0.objectifs.map(function(x){return '<li>'+x+'</li>';}).join('');
+ $('c-notions').innerHTML=c0.notions.map(function(n){return '<p style="margin:0 0 10px"><strong>'+n.t+' :</strong> '+n.d+'</p>';}).join('');
+ $('c-methode').innerHTML=c0.methode.map(function(x){return '<li>'+x+'</li>';}).join('');
+ $('c-exemple').textContent=c0.exemple;$('c-piege').textContent=c0.piege;
+ var mots={chaines:'Chaînes',blocs:'blocs',reseau:'Réseau',logigramme:'Logigramme',volume:'volumique'};
+ var liees=(window.MISSIONS||[]).filter(function(m){return m.categorie.toLowerCase().indexOf(mots[id].toLowerCase())>=0;}).slice(0,8);
+ $('c-missions').innerHTML=liees.map(function(m){
+  return '<div class="fiche" style="padding:10px 12px"><h3 style="font-size:14px"><a href="cours.html?mission='+m.id+'">'+m.titre+'</a></h3><p style="font-size:12px">Cours détaillé · '+m.niveau+'</p></div>';
+ }).join('');
+}
 })();
 </script></body></html>

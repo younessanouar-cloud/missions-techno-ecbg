@@ -49,10 +49,11 @@
   if (theme !== 'blocs' && (d.indexOf('programme') >= 0 || d.indexOf('microcontrôleur') >= 0)) themes.push('blocs');
   if (theme !== 'reseau' && (d.indexOf('réseau') >= 0 || d.indexOf(' ip ') >= 0)) themes.push('reseau');
   themes = themes.slice(0, 2);
-  $('m-cours').innerHTML = themes.map(function (id) {
-    var c = (window.COURS_LIES || {})[id];
-    return c ? '<a class="btn sec small" href="cours.html?theme=' + id + '">' + c.icone + ' ' + c.titre + '</a>' : '';
-  }).join(' ');
+  $('m-cours').innerHTML = '<a class="btn small" href="cours.html?mission=' + m.id + '">📘 Cours détaillé de la mission (BO n°9 du 29/02/2024)</a> ' +
+    themes.map(function (id) {
+      var c = (window.COURS_LIES || {})[id];
+      return c ? '<a class="btn sec small" href="cours.html?theme=' + id + '">' + c.icone + ' ' + c.titre + '</a>' : '';
+    }).join(' ');
   $('m-reperes').textContent = m.cours_lies && m.cours_lies !== '—'
     ? 'Repères du manuel source : ' + m.cours_lies + ' (numéros indicatifs).'
     : 'Repères du manuel source à préciser selon votre progression annuelle.';
