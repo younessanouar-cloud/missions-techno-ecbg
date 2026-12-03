@@ -20,6 +20,15 @@
     if (c.indexOf('volumique') >= 0) return ['volume.html', '🧊 Atelier Volume 3D'];
     return ['index.html#ateliers', '🎛️ Choisir un atelier'];
   }
+  function idAtelierDe(c) {
+    c = c.toLowerCase();
+    if (c.indexOf('chaînes') >= 0) return 'chaines';
+    if (c.indexOf('blocs') >= 0) return 'blocs';
+    if (c.indexOf('réseau') >= 0) return 'reseau';
+    if (c.indexOf('logigramme') >= 0) return 'logigramme';
+    if (c.indexOf('volumique') >= 0) return 'volume';
+    return 'chaines';
+  }
   document.title = 'Mission ' + m.id + ' — ' + m.titre + ' — Collège ECBG';
   $('m-cat').textContent = 'Mission ' + m.id + ' sur 71 · ' + m.categorie;
   $('m-titre').textContent = m.titre;
@@ -35,9 +44,18 @@
     '<div class="info"><span>Durée indicative</span><strong>' + m.duree_min + ' min</strong></div>' +
     '<div class="info"><span>Barème indicatif</span><strong>' + m.bareme + ' pts</strong></div>' +
     '<div class="info"><span>Atelier associé</span><strong style="font-size:14px">' + ifaceDe(m.categorie)[1] + '</strong></div>';
-  $('m-cours').textContent = m.cours_lies && m.cours_lies !== '—'
-    ? 'Repères de cours : ' + m.cours_lies + ' (numéros indicatifs du manuel de référence).'
-    : 'Repères de cours à préciser selon votre progression annuelle.';
+  var theme = idAtelierDe(m.categorie), themes = [theme], d = m.description.toLowerCase();
+  if (theme !== 'chaines' && (d.indexOf('capteur') >= 0 || d.indexOf('énergie') >= 0)) themes.push('chaines');
+  if (theme !== 'blocs' && (d.indexOf('programme') >= 0 || d.indexOf('microcontrôleur') >= 0)) themes.push('blocs');
+  if (theme !== 'reseau' && (d.indexOf('réseau') >= 0 || d.indexOf(' ip ') >= 0)) themes.push('reseau');
+  themes = themes.slice(0, 2);
+  $('m-cours').innerHTML = themes.map(function (id) {
+    var c = (window.COURS_LIES || {})[id];
+    return c ? '<a class="btn sec small" href="cours.html?theme=' + id + '">' + c.icone + ' ' + c.titre + '</a>' : '';
+  }).join(' ');
+  $('m-reperes').textContent = m.cours_lies && m.cours_lies !== '—'
+    ? 'Repères du manuel source : ' + m.cours_lies + ' (numéros indicatifs).'
+    : 'Repères du manuel source à préciser selon votre progression annuelle.';
   $('m-correction').textContent = m.description;
   $('m-bareme').textContent = 'Total : ' + m.bareme + ' points. Répartir entre : lecture et compréhension de l’énoncé, reconstitution correcte, test et explication, rédaction de la conclusion.';
   var iface = ifaceDe(m.categorie);
@@ -54,5 +72,6 @@
   $('vue-prof').addEventListener('click', function () { vue(true); });
   var pref = null;
   try { pref = sessionStorage.getItem('ecbg_vue_prof'); } catch (e) {}
-  vue(pref === '1');
+  vue(pref === '1' && ProfAuth.estDebloque(idAtelierDe(m.categorie)));
+  ProfAuth.proteger($('vue-prof'), idAtelierDe(m.categorie), 'Code professeur pour ouvrir la correction de cette mission :');
 })();

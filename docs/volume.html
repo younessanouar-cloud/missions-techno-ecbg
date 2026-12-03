@@ -4,7 +4,7 @@
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
-<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=volume">📚 Missions Volume</a><a href="index.html#ateliers">🎛️ Ateliers</a></nav>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=volume">📚 Missions Volume</a><a href="index.html#ateliers">🎛️ Ateliers</a><a href="professeur.html">🔒 Espace professeur</a></nav>
 </div></header>
 <main class="wrap">
 <p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Modélisation Volumique 3D</p>
@@ -44,6 +44,8 @@
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier de modélisation volumique</footer>
 <script src="js/drag.js"></script>
+<script src="js/codes.js"></script>
+<script src="js/auth.js"></script>
 <script>
 (function(){
 'use strict';
@@ -135,5 +137,6 @@ document.getElementById('exemple').onclick=function(){
  dernierAjoute=formes.length-1;rendre();document.getElementById('verdict').textContent='Exemple chargé (vue professeur).';Atelier.toast('Exemple chargé.');
 };
 rendre();
+ProfAuth.proteger(document.getElementById('exemple'), 'volume');
 })();
 </script></body></html>

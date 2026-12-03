@@ -10,6 +10,22 @@ Il reprend l'esprit du portail « Missions Technologie Cycle 4 » observé, avec
 
 Aucune installation, aucun serveur et aucun compte ne sont nécessaires.
 
+## Espace professeur et codes d'atelier
+
+`professeur.html` (lien « 🔒 Espace professeur » dans le menu) est protégé par un **mot de passe maître** : `ECBG2026` par défaut.
+
+- L'espace affiche les **codes des 5 ateliers** ; chaque code débloque la vue professeur / la correction de l'atelier correspondant, y compris dans les fiches de mission.
+- Bouton **🔄 Régénérer** : crée un nouveau code par atelier ; **⬇️ Exporter codes.js** : télécharge le fichier à copier dans `app/js/` avant de relancer `deployer.ps1` pour que les élèves utilisent le nouveau code.
+- **🔑 Changer le mot de passe maître** disponible dans l'espace.
+
+Codes par défaut : `CHAINES26`, `BLOCS26`, `RESEAU26`, `LOGI26`, `VOLUME26`.
+
+⚠️ Site statique sans serveur : cette protection est **pédagogique** (elle évite l'accès par inadvertance), elle n'est pas une sécurité informatique — un élève aguerri peut lire le code dans le fichier `codes.js`.
+
+## Cours liés
+
+Chaque mission propose un ou deux boutons **📘 Cours** vers une fiche de cours (`cours.html?theme=…`) : objectifs du BO, notions essentielles, méthode, exemple et piège classique. Ces fiches couvrent les cinq thèmes (chaînes, blocs, réseau, logigramme, volume 3D) et sont imprimables.
+
 ## Mettre à jour la version en ligne
 
 GitHub Pages publie le dossier `docs/`, qui est une copie de `app/`. Après modification de `app/`, lancer à la racine du projet :

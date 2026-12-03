@@ -4,7 +4,7 @@
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
-<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=logigramme">📚 Missions Logigramme</a><a href="index.html#ateliers">🎛️ Ateliers</a></nav>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=logigramme">📚 Missions Logigramme</a><a href="index.html#ateliers">🎛️ Ateliers</a><a href="professeur.html">🔒 Espace professeur</a></nav>
 </div></header>
 <main class="wrap">
 <p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Logigramme</p>
@@ -43,6 +43,8 @@
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Logigramme, cycle 4</footer>
 <script src="js/drag.js"></script>
+<script src="js/codes.js"></script>
+<script src="js/auth.js"></script>
 <script>
 (function(){
 'use strict';
@@ -94,5 +96,6 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-scenario]'),functi
  };
 });
 cases=['','','','',''];rendre();
+ProfAuth.proteger(document.getElementById('corriger'), 'logigramme');
 })();
 </script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de cours — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html">📚 Catalogue</a><a href="professeur.html">🔒 Espace professeur</a></nav>
+</div></header>
+<main class="wrap">
+<p class="fil-ariane"><a href="index.html">Accueil</a> › <a href="catalogue.html">Catalogue</a> › Fiche de cours</p>
+<article class="fiche-complete">
+ <span class="section-index" id="c-niveau">Cours lié</span>
+ <h1 id="c-titre" style="font-size:27px">Chargement…</h1>
+ <p id="c-intro" style="color:#5B6B80"></p>
+ <div class="bloc"><h2>🎯 Objectifs du programme</h2><ul id="c-objectifs"></ul></div>
+ <div class="bloc"><h2>📘 Notions essentielles</h2><div id="c-notions"></div></div>
+ <div class="bloc"><h2>🧭 Méthode en 4 étapes</h2><ol id="c-methode"></ol></div>
+ <div class="bloc"><h2>✏️ Exemple</h2><p id="c-exemple"></p></div>
+ <div class="bloc" style="border-left-color:#D97706;background:#FFF8E8"><h2>⚠️ Piège classique</h2><p id="c-piege"></p></div>
+ <div class="bloc"><h2>🛠️ Missions qui travaillent ce cours</h2><div id="c-missions" class="liste"></div></div>
+ <div class="btn-row"><a class="btn" href="catalogue.html">📚 Retour au catalogue</a><button class="btn sec" onclick="window.print()" type="button">🖨️ Imprimer la fiche</button></div>
+</article>
+</main>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Fiche de cours · Technologie cycle 4 (BO n°9 du 29/02/2024)</footer>
+<script src="js/missions_data.js"></script>
+<script src="js/cours_lies.js"></script>
+<script>
+(function(){
+'use strict';
+var id=new URLSearchParams(location.search).get('theme')||'chaines';
+var c=window.COURS_LIES[id]||window.COURS_LIES.chaines;
+var $ = function(x){return document.getElementById(x);};
+document.title=c.titre+' — Collège ECBG';
+$('c-titre').textContent=c.icone+' '+c.titre;
+$('c-niveau').textContent='Cours lié · '+(c.niveaux.join(' · '));
+$('c-intro').textContent='Fiche de révision conforme au programme de technologie du cycle 4 (BO n°9 du 29/02/2024). Elle accompagne les missions du catalogue associées à ce thème.';
+$('c-objectifs').innerHTML=c.objectifs.map(function(x){return '<li>'+x+'</li>';}).join('');
+$('c-notions').innerHTML=c.notions.map(function(n){return '<p style="margin:0 0 10px"><strong>'+n.t+' :</strong> '+n.d+'</p>';}).join('');
+$('c-methode').innerHTML=c.methode.map(function(x){return '<li>'+x+'</li>';}).join('');
+$('c-exemple').textContent=c.exemple;
+$('c-piege').textContent=c.piege;
+var mots={chaines:'Chaînes',blocs:'blocs',reseau:'Réseau',logigramme:'Logigramme',volume:'volumique'};
+var liees=(window.MISSIONS||[]).filter(function(m){return m.categorie.toLowerCase().indexOf(mots[id].toLowerCase())>=0;}).slice(0,8);
+$('c-missions').innerHTML=liees.map(function(m){
+ return '<div class="fiche" style="padding:10px 12px"><h3 style="font-size:14px"><a href="mission.html?id='+m.id+'">'+m.titre+'</a></h3><p style="font-size:12px">'+m.niveau+' · '+m.duree_min+' min · '+m.bareme+' pts</p></div>';
+}).join('');
+})();
+</script></body></html>

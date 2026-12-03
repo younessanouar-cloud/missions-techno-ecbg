@@ -47,6 +47,7 @@
         '</div>' +
         '<div class="btn-row"><a class="btn small" href="mission.html?id=' + m.id + '">📄 Ouvrir la fiche</a>' +
         (interfaceDe(m.categorie) ? '<a class="btn sec small" href="' + interfaceDe(m.categorie) + '.html">🎛️ Atelier</a>' : '') +
+        (interfaceDe(m.categorie) ? '<a class="btn sec small" href="cours.html?theme=' + interfaceDe(m.categorie) + '">📘 Cours</a>' : '') +
         '</div>';
       liste.appendChild(carte);
     });

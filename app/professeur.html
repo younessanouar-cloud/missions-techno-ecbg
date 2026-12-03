@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace professeur — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html">📚 Catalogue</a><a href="professeur.html" aria-current="page">🔒 Espace professeur</a></nav>
+</div></header>
+<main class="wrap">
+<p class="fil-ariane"><a href="index.html">Accueil</a> › Espace professeur</p>
+
+<section id="porte" class="fiche-complete" style="max-width:560px">
+ <span class="section-index">Accès protégé</span>
+ <h1 style="font-size:25px">🔒 Espace professeur</h1>
+ <p style="color:#5B6B80">Réservé à l'enseignant. Les codes d'atelier permettent aux élèves d'ouvrir la vue professeur pour vérifier leur travail.</p>
+ <div class="field"><label for="mdp">Mot de passe professeur</label><input id="mdp" type="password" autocomplete="current-password" placeholder="Mot de passe maître"></div>
+ <div class="btn-row" style="margin-top:14px"><button class="btn" id="entrer" type="button">Entrer</button><button class="btn sec" id="indice" type="button">Mot de passe oublié ?</button></div>
+ <p id="erreur" style="color:#B91C1C;font-weight:700;min-height:20px" aria-live="polite"></p>
+</section>
+
+<section id="tableau" class="fiche-complete" hidden style="max-width:1000px">
+ <span class="section-index">Administration</span>
+ <h1 style="font-size:25px">🎛️ Codes d'accès aux ateliers</h1>
+ <p style="color:#5B6B80">Communiquez un code à l'élève : il débloque la vue professeur et la correction de l'atelier correspondant. Vous pouvez régénérer chaque code.</p>
+ <div id="liste-codes" style="margin:18px 0"></div>
+ <div class="btn-row"><button class="btn" id="export" type="button">⬇️ Exporter codes.js</button><button class="btn sec" id="reset" type="button">↺ Réinitialiser les codes</button><button class="btn sec" id="sortir" type="button">🚪 Quitter l'espace</button></div>
+
+ <div class="bloc" style="margin-top:24px">
+  <h2>🔑 Changer le mot de passe maître</h2>
+  <div class="config">
+   <div class="field"><label for="nouveau">Nouveau mot de passe</label><input id="nouveau" type="password" autocomplete="new-password"></div>
+   <div class="field"><label for="confirmation">Confirmer</label><input id="confirmation" type="password" autocomplete="new-password"></div>
+  </div>
+  <div class="btn-row" style="margin-top:10px"><button class="btn small" id="changer" type="button">Enregistrer</button></div>
+  <p id="msg-maitre" style="font-size:12px;color:#5B6B80"></p>
+ </div>
+
+ <div class="aide" style="margin-top:18px"><span aria-hidden="true">ℹ️</span><div><strong>Important — site statique</strong><br>Les changements sont enregistrés dans <em>ce navigateur</em>. Pour que les élèves utilisent un code régénéré, cliquez sur « Exporter codes.js », remplacez <code>app/js/codes.js</code> dans le projet puis relancez <code>deployer.ps1</code>. Vous pouvez aussi simplement communiquer le code oralement : la vérification se fait dans le navigateur de l'élève à partir du fichier publié.</div></div>
+</section>
+</main>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Espace professeur · Missions technologie cycle 4</footer>
+<script src="js/codes.js"></script>
+<script src="js/auth.js"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){return document.getElementById(id);};
+function afficherTableau(){
+ $('porte').hidden=true;$('tableau').hidden=false;rendre();
+}
+function rendre(){
+ var cfg=ProfAuth.codes(), html='';
+ Object.keys(cfg.ateliers||{}).forEach(function(id){
+  var a=cfg.ateliers[id];
+  html+='<div class="info" style="margin-bottom:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between">'+
+    '<div><span>'+a.nom+'</span><strong style="font-size:20px;letter-spacing:1.5px">'+a.code+'</strong></div>'+
+    '<div class="btn-row"><button class="btn sec small" data-copier="'+id+'" type="button">📋 Copier</button>'+
+    '<button class="btn small" data-regen="'+id+'" type="button">🔄 Régénérer</button></div></div>';
+ });
+ $('liste-codes').innerHTML=html;
+ Array.prototype.forEach.call(document.querySelectorAll('[data-copier]'),function(b){
+  b.onclick=function(){var c=ProfAuth.codes().ateliers[b.dataset.copier].code;
+   if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){if(window.Atelier)Atelier.toast('Code copié : '+c);});
+   else window.prompt('Code à communiquer :',c);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll('[data-regen]'),function(b){
+  b.onclick=function(){
+   var id=b.dataset.regen, cfg=ProfAuth.codes();
+   var alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', tab=new Uint32Array(6);
+   if(crypto.getRandomValues)crypto.getRandomValues(tab); else for(var z=0;z<6;z++)tab[z]=Math.floor(Math.random()*1e6);
+   var code='';for(var i=0;i<6;i++)code+=alphabet[tab[i]%alphabet.length];
+   ProfAuth.sha256(code).then(function(h){cfg.ateliers[id]={nom:cfg.ateliers[id].nom,code:code,hash:h};ProfAuth.enregistrerCodes(cfg);rendre();if(window.Atelier)Atelier.toast('Nouveau code pour '+cfg.ateliers[id].nom+' : '+code);});
+  };
+ });
+}
+$('entrer').onclick=function(){
+ ProfAuth.verifierMaster($('mdp').value).then(function(ok){
+  if(ok){sessionStorage.setItem('ecbg_prof_master','1');afficherTableau();}
+  else $('erreur').textContent='Mot de passe incorrect.';
+ });
+};
+$('mdp').addEventListener('keydown',function(e){if(e.key==='Enter')$('entrer').click();});
+$('indice').onclick=function(){alert('Mot de passe maître par défaut : ECBG2026. Contactez l’enseignant si il a été modifié.');};
+$('sortir').onclick=function(){sessionStorage.removeItem('ecbg_prof_master');$('tableau').hidden=true;$('porte').hidden=false;$('mdp').value='';};
+$('changer').onclick=function(){
+ var a=$('nouveau').value,b=$('confirmation').value;
+ if(a.length<4){$('msg-maitre').textContent='Au moins 4 caractères.';return;}
+ if(a!==b){$('msg-maitre').textContent='Les deux mots de passe ne correspondent pas.';return;}
+ ProfAuth.sha256(a).then(function(h){ProfAuth.enregistrerMaster(h);$('msg-maitre').textContent='Mot de passe maître modifié dans ce navigateur.';$('nouveau').value='';$('confirmation').value='';});
+};
+$('reset').onclick=function(){ProfAuth.reinitialiser();location.reload();};
+$('export').onclick=function(){
+ var cfg=ProfAuth.codes();
+ var txt='/* Codes d\'accès professeur — générés depuis professeur.html */\nwindow.ACCES_PROF = '+JSON.stringify(cfg,null,2)+';\n';
+ var blob=new Blob([txt],{type:'text/javascript;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='codes.js';a.click();
+ if(window.Atelier)Atelier.toast('codes.js téléchargé — remplacez app/js/codes.js puis redéployez.');
+};
+if(sessionStorage.getItem('ecbg_prof_master')==='1')afficherTableau();
+})();
+</script></body></html>

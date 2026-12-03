@@ -13,7 +13,7 @@
     <nav class="site-nav" aria-label="Navigation principale">
       <a href="index.html">🏠 Accueil</a>
       <a href="catalogue.html">📚 Catalogue</a>
-    </nav>
+    <a href="professeur.html">🔒 Espace professeur</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -37,7 +37,7 @@
     <div class="bloc" id="bloc-objectif"><h2>🎯 Objectif de la mission</h2><p id="m-objectif"></p></div>
     <div class="bloc"><h2>🧰 Matériel et préparation</h2><ul><li>Le simulateur de l'atelier correspondant (lien ci-dessous).</li><li>Le cours du cycle 4 relatif à la notion travaillée.</li><li>Une feuille de brouillon pour schématiser et annoter.</li></ul></div>
     <div class="bloc"><h2>🧭 Déroulé proposé</h2><ol><li>Lire l'énoncé et repérer les éléments à compléter.</li><li>Ouvrir l'atelier et reconstituer la chaîne / le programme / la topologie / le logigramme / la pièce.</li><li>Tester le fonctionnement et corriger les erreurs détectées.</li><li>Relever les résultats et rédiger une courte conclusion.</li></ol></div>
-    <div class="bloc"><h2>📚 Cours liés (repères)</h2><p id="m-cours"></p></div>
+    <div class="bloc"><h2>📚 Cours liés</h2><div id="m-cours"></div><p id="m-reperes" style="font-size:12px;color:#5B6B80;margin-top:8px"></p></div>
     <div class="btn-row"><a class="btn" id="m-atelier" href="index.html#ateliers">🎛️ Ouvrir l'atelier correspondant</a></div>
 
     <section class="correction" id="correction">
@@ -52,6 +52,9 @@
 <button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Fiche mission · Programme technologie cycle 4 (BO n°9 du 29/02/2024)</footer>
 <script src="js/missions_data.js"></script>
+<script src="js/codes.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cours_lies.js"></script>
 <script src="js/mission.js"></script>
 </body>
 </html>
