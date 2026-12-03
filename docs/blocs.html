@@ -10,7 +10,9 @@
 <p class="fil-ariane"><a href="index.html">Accueil</a> › Studio Blockly / Scratch</p>
 <div class="atelier">
 <h2>🧩 Studio Blockly / Scratch &amp; simulateur</h2>
-<p class="consigne">Composez un programme en cliquant sur les blocs, réglez le capteur, puis lancez la scène. Le banc de validation vérifie le cahier des charges.</p>
+<p class="consigne">Glissez les blocs dans la programme (ou cliquez-dessus), réglez le capteur, puis lancez la scène animée. Le banc de validation vérifie le cahier des charges.</p>
+<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Glissez les blocs colorés dans « Votre programme » dans le bon ordre.</li><li>Déplacez un bloc dans la séquence pour le réordonner.</li><li>Appuyez sur « Exécuter » : la scène s'anime à chaque étape.</li></ol></div></div>
+<div class="etapes"><span class="etape active">1. Choisir la mission</span><span class="etape">2. Glisser les blocs</span><span class="etape">3. Exécuter et valider</span></div>
 <div class="panneau"><h3>Mission</h3><div class="field" style="max-width:560px"><select id="mission">
 <option value="0">🟢 5e — Le feu piéton automatique</option>
 <option value="1">🔵 4e — Le parking souterrain intelligent</option>
@@ -21,7 +23,13 @@
 <div class="panneau"><h3>Votre programme (ordre d'exécution)</h3><div class="bloc-seq" id="sequence" aria-live="polite"><em style="color:#5B6B80;font-size:13px">Cliquez sur un bloc pour l'ajouter…</em></div>
 <div class="btn-row" style="margin-top:10px"><button class="btn sec small" id="retirer" type="button">↶ Retirer le dernier</button><button class="btn sec small" id="vider" type="button">🗑️ Vider</button></div></div>
 <div class="panneau"><h3>Scène animée et capteurs</h3>
-<div class="scene"><div class="sol"></div><div class="feux"><span class="feu rouge" id="fr"></span><span class="feu vert" id="fv"></span></div><div id="drone" style="position:absolute;left:12%;bottom:70px;font-size:30px">🚁</div></div>
+<div class="scene" id="scene">
+ <div class="sol"></div><div class="nuage">☀️</div><div class="rayon" id="rayon"></div>
+ <div class="feux"><span class="feu rouge" id="fr"></span><span class="feu vert" id="fv"></span></div>
+ <div class="objet" id="drone" style="left:12%;bottom:78px;font-size:30px">🚁</div>
+ <div class="objet" id="pieton" style="left:18%;bottom:26px;font-size:30px">🚶</div>
+ <div class="objet" id="voiture" style="left:72%;bottom:26px;font-size:30px">🚗</div>
+</div>
 <div class="capteurs" style="margin-top:14px">
 <div class="capteur"><label for="lum">Luminosité — <span id="lum-v">40</span> %</label><input id="lum" type="range" min="0" max="100" value="40"></div>
 <div class="capteur"><label for="dist">Distance capteur — <span id="dist-v">120</span> cm</label><input id="dist" type="range" min="0" max="300" value="120"></div>
@@ -33,6 +41,7 @@
 </div></main>
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Studio de programmation par blocs</footer>
+<script src="js/drag.js"></script>
 <script>
 (function(){
 'use strict';
@@ -46,15 +55,30 @@ var blocs=[
  {id:'comparer',t:'distance < 100',c:'b-operator'}
 ];
 var attendus=[['capteur','si','rouge','attendre','vert'],['capteur','comparer','si','avancer','rouge'],['capteur','comparer','si','avancer','attendre']];
-var seq=[], mission=0, timer=null;
+var seq=[], mission=0, timer=null, dragHelper=null;
 var palette=document.getElementById('palette'), zone=document.getElementById('sequence');
 blocs.forEach(function(b){var e=document.createElement('button');e.type='button';e.className='bloc-code '+b.c;e.textContent=b.t;e.dataset.id=b.id;palette.appendChild(e);});
 function rendre(){
  zone.innerHTML='';
  if(!seq.length){zone.innerHTML='<em style="color:#5B6B80;font-size:13px">Cliquez sur un bloc pour l’ajouter…</em>';return;}
- seq.forEach(function(id,i){var b=blocs.filter(function(x){return x.id===id;})[0];var e=document.createElement('span');e.className='bloc-code '+b.c;e.textContent=(i+1)+'. '+b.t;zone.appendChild(e);});
+ seq.forEach(function(id,i){var b=blocs.filter(function(x){return x.id===id;})[0];var e=document.createElement('span');e.className='bloc-code '+b.c;e.dataset.id=id;e.textContent=(i+1)+'. '+b.t;zone.appendChild(e);});
+ if(dragHelper)dragHelper.refresh();
 }
-palette.addEventListener('click',function(e){var b=e.target.closest('.bloc-code');if(!b)return;seq.push(b.dataset.id);rendre();});
+dragHelper=Atelier.drag({
+ source:'#palette .bloc-code, #sequence .bloc-code',
+ target:'#sequence, #sequence .bloc-code',
+ onDrop:function(src,dst){
+  if(src.closest('#sequence')&&dst.classList.contains('bloc-code')){
+   zone.insertBefore(src,dst);
+   seq=Array.prototype.map.call(zone.querySelectorAll('.bloc-code'),function(e){return e.dataset.id;});
+   rendre();Atelier.toast('Bloc déplacé — ordre mis à jour.');
+  } else {
+   seq.push(src.dataset.id);rendre();
+   Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Bloc « '+src.textContent+' » ajouté au programme.');
+  }
+ }
+});
+palette.addEventListener('click',function(e){if(Atelier.justDragged())return;var b=e.target.closest('.bloc-code');if(!b)return;seq.push(b.dataset.id);rendre();Atelier.marquerEtapes('.etape',2,true);});
 document.getElementById('retirer').onclick=function(){seq.pop();rendre();};
 document.getElementById('vider').onclick=function(){seq=[];rendre();};
 document.getElementById('mission').onchange=function(e){mission=+e.target.value;seq=[];rendre();document.getElementById('verdict').textContent='';};
@@ -62,23 +86,34 @@ document.getElementById('mission').onchange=function(e){mission=+e.target.value;
 function etape(i){
  if(i>=seq.length){document.getElementById('journal').innerHTML='▶ Fin du programme — <b>'+seq.length+' blocs exécutés</b>.';return;}
  var id=seq[i], msg='', rouge=false, vert=false;
- if(id==='capteur') msg='Lecture du capteur : luminosité '+document.getElementById('lum').value+' %, distance '+document.getElementById('dist').value+' cm.';
+ Array.prototype.forEach.call(zone.querySelectorAll('.bloc-code'),function(b,k){b.style.outline=k===i?'3px solid #2DD4BF':'none';});
+ if(id==='capteur'){msg='Lecture du capteur : luminosité '+document.getElementById('lum').value+' %, distance '+document.getElementById('dist').value+' cm.';document.getElementById('rayon').classList.add('visible');}
  if(id==='si') msg='Condition évaluée : '+(+document.getElementById('dist').value<100?'vraie':'fausse');
  if(id==='comparer') msg='Comparaison distance < 100 cm : '+(+document.getElementById('dist').value<100?'vraie':'fausse');
- if(id==='rouge'){rouge=true;msg='Feu rouge allumé.';}
- if(id==='vert'){vert=true;msg='Feu vert allumé.';}
- if(id==='attendre') msg='Attente de 2 secondes…';
- if(id==='avancer'){document.getElementById('drone').style.left=Math.min(80,12+10)+'%';msg='Déplacement de 10 cm.';}
+ if(id==='rouge'){rouge=true;msg='Feu rouge allumé : le piéton s’arrête, la voiture passe.';}
+ if(id==='vert'){vert=true;msg='Feu vert allumé : le piéton traverse.';}
+ if(id==='attendre'){msg='Attente de 2 secondes…';document.getElementById('fr').classList.add('pulse');}
+ if(id==='avancer'){var d=document.getElementById('drone');d.style.left=Math.min(75,parseFloat(d.style.left)+12)+'%';d.classList.add('allume');msg='Le drone avance de 10 cm.';}
  document.getElementById('fr').classList.toggle('allume',rouge);document.getElementById('fv').classList.toggle('allume',vert);
+ if(vert)document.getElementById('pieton').style.left='62%';
  document.getElementById('journal').textContent='▶ Étape '+(i+1)+' : '+msg;
- timer=setTimeout(function(){etape(i+1);},700);
+ timer=setTimeout(function(){etape(i+1);},750);
 }
-document.getElementById('executer').onclick=function(){if(timer)clearTimeout(timer);if(!seq.length){document.getElementById('journal').textContent='Ajoutez d’abord des blocs au programme.';return;}etape(0);};
+document.getElementById('executer').onclick=function(){
+ if(timer)clearTimeout(timer);
+ if(!seq.length){document.getElementById('journal').textContent='Ajoutez d’abord des blocs au programme.';return;}
+ ['fr','fv'].forEach(function(id){document.getElementById(id).classList.remove('allume','pulse');});
+ ['drone','pieton','voiture'].forEach(function(id){document.getElementById(id).style.left=({drone:'12%',pieton:'18%',voiture:'72%'})[id];document.getElementById(id).classList.remove('allume');});
+ document.getElementById('rayon').classList.remove('visible');
+ etape(0);Atelier.marquerEtapes('.etape',2,true);
+};
 document.getElementById('verifier').onclick=function(){
  var a=attendus[mission];var ok=seq.length===a.length;
  if(ok)for(var i=0;i<a.length;i++)if(seq[i]!==a[i]){ok=false;break;}
  document.getElementById('verdict').textContent=ok?'✅ Cahier des charges validé : la suite de blocs est correcte.':'⚠️ La suite ne correspond pas encore à celle attendue. Vérifiez l’ordre des blocs et réessayez.';
+ Atelier.toast(ok?'Cahier des charges validé !':'Ordre incorrect — réessayez.','avert');
+ if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
 };
-document.getElementById('corriger').onclick=function(){seq=attendus[mission].slice();rendre();document.getElementById('verdict').textContent='Correction affichée (ordre attendu des blocs).';};
+document.getElementById('corriger').onclick=function(){seq=attendus[mission].slice();rendre();document.getElementById('verdict').textContent='Correction affichée (ordre attendu des blocs).';Atelier.toast('Correction chargée.');};
 })();
 </script></body></html>

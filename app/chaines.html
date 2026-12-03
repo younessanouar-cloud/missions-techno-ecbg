@@ -13,7 +13,9 @@
 <p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Chaînes de fonctionnement</p>
 <div class="atelier">
 <h2>⚡ Banc Chaînes de Fonctionnement</h2>
-<p class="consigne">Cliquez sur une case vide, puis sur un composant de la banque pour le placer. Vérifiez, puis observez la simulation des flux et calculez les grandeurs électriques.</p>
+<p class="consigne">Glissez les composants de la banque dans les cases (ou cliquez une case puis un composant), vérifiez, puis regardez les flux circuler.</p>
+<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Choisissez une mission.</li><li>Glissez un composant dans chaque case des deux chaînes.</li><li>Cliquez sur « Vérifier » : les flux s'animent et les instruments se remplissent.</li></ol></div></div>
+<div class="etapes"><span class="etape active">1. Choisir la mission</span><span class="etape">2. Glisser les composants</span><span class="etape">3. Vérifier et observer</span></div>
 
 <div class="panneau">
 <h3>Choix de la mission</h3>
@@ -45,6 +47,10 @@
 <div class="capteur"><label for="t">Durée t (s) — <span id="t-val">60</span></label><input id="t" type="range" min="10" max="600" step="10" value="60"></div>
 </div>
 <div class="resultat" id="resultat">P = U × I = <b>24 W</b> · E = P × t = <b>1 440 J</b></div>
+<div class="mesures" style="margin-top:12px">
+  <div><span class="chiffre">Puissance</span><div class="jauge"><span id="jauge-p" style="width:20%"></span></div></div>
+  <div><span class="chiffre">Énergie</span><div class="jauge"><span id="jauge-e" style="width:20%"></span></div></div>
+</div>
 </div>
 
 <div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier les chaînes</button><button class="btn sec" id="corriger" type="button">👁️ Afficher la correction (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
@@ -53,6 +59,7 @@
 </main>
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Chaînes de fonctionnement</footer>
+<script src="js/drag.js"></script>
 <script>
 (function(){
 'use strict';
@@ -62,7 +69,7 @@ var missions=[
  {info:['cellule photovoltaïque','carte de commande','gyrophare'], energie:['panneau solaire','batterie','motoréducteur','portail']}
 ];
 var banque=['capteur de vitesse','thermomètre','cellule photovoltaïque','microcontrôleur','carte de commande','variateur','relais','batterie','panneau solaire','moteur électrique','résistance chauffante','motoréducteur','écran LCD','gyrophare','roue','ventilateur','portail'];
-var selection=null, choice=0;
+var selection=null, choice=0, dragHelper=null;
 var info=document.getElementById('chaine-info'), energie=document.getElementById('chaine-energie');
 function fabrique(box,labels,prefix){
  box.innerHTML='';
@@ -77,8 +84,23 @@ function rendre(){fabrique(info,['Acquérir','Traiter','Communiquer'],'info');fa
  var bq=document.getElementById('banque');bq.innerHTML='';
  banque.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='piece';b.textContent=p;b.dataset.piece=p;bq.appendChild(b);});
  document.getElementById('verdict').textContent='';
+ ['chaine-info','chaine-energie'].forEach(function(id,idx){
+  var c=document.getElementById(id);
+  c.classList.remove('animee');
+  var f=document.createElement('span');f.className='flux'+(idx===0?' info':'');
+  f.style.setProperty('--distance',Math.max(80,c.clientWidth-24)+'px');
+  c.appendChild(f);
+ });
+ if(dragHelper)dragHelper.refresh();
+}
+function animerFlux(){
+ ['chaine-info','chaine-energie'].forEach(function(id){document.getElementById(id).classList.add('animee');});
+ document.querySelectorAll('.boite').forEach(function(b,i){
+  setTimeout(function(){b.classList.add('traversee');setTimeout(function(){b.classList.remove('traversee');},600);},i*140);
+ });
 }
 document.addEventListener('click',function(e){
+ if(window.Atelier && Atelier.justDragged())return;
  var boite=e.target.closest('.boite');
  if(boite){
   if(boite.classList.contains('active')){boite.classList.remove('active');return;}
@@ -97,7 +119,17 @@ document.addEventListener('click',function(e){
  }
  document.querySelectorAll('.boite').forEach(function(x){x.classList.remove('active');});
 });
-function initialiser(){selection=null;rendre();}
+function initialiser(){selection=null;rendre();document.querySelectorAll('.etape').forEach(function(e,i){e.classList.toggle('active',i===0);e.classList.remove('fait');});}
+dragHelper=Atelier.drag({
+ source:'#banque .piece',
+ target:'.boite',
+ onDrop:function(src,dst){
+  dst.dataset.rempli=src.dataset.piece;dst.textContent=src.dataset.piece;
+  dst.classList.add('remplie');dst.classList.remove('ok','active');
+  Atelier.marquerEtapes('.etape',2,true);
+  Atelier.toast('« '+src.dataset.piece+' » placé dans '+dst.dataset.placeholder+'.');
+ }
+});
 document.getElementById('mission').addEventListener('change',function(e){choice=parseInt(e.target.value,10);initialiser();});
 document.getElementById('effacer').addEventListener('click',initialiser);
 document.getElementById('corriger').addEventListener('click',function(){
@@ -105,17 +137,22 @@ document.getElementById('corriger').addEventListener('click',function(){
   b.dataset.rempli=b.dataset.attendu;b.textContent=b.dataset.attendu;b.classList.add('remplie');
  });
  document.getElementById('verdict').textContent='Correction affichée : ce sont les réponses attendues pour cette mission.';
+ animerFlux();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Correction chargée : observez les flux.');
 });
 document.getElementById('verifier').addEventListener('click',function(){
  var ok=0,total=0;
  document.querySelectorAll('.boite').forEach(function(b){total++;var bon=(b.dataset.rempli||'').trim()===b.dataset.attendu.trim();if(bon){ok++;b.classList.add('ok');}else b.classList.remove('ok');});
- document.getElementById('verdict').textContent=ok===total?'✅ Bravo ! Les deux chaînes sont correctes.':(ok+' réponses correctes sur '+total+'. Corrigez les cases en rouge logique puis revérifiez.');
+ document.getElementById('verdict').textContent=ok===total?'✅ Bravo ! Les deux chaînes sont correctes.':(ok+' réponses correctes sur '+total+'. Corrigez les cases puis revérifiez.');
+ if(ok===total){animerFlux();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Chaînes correctes : les flux circulent !');}
+ else Atelier.toast('Pas encore : '+ok+' bonnes réponses sur '+total+'.','avert');
 });
 ['u','i','t'].forEach(function(id){
  document.getElementById(id).addEventListener('input',function(){
   var u=+document.getElementById('u').value,i=+document.getElementById('i').value,t=+document.getElementById('t').value;
   document.getElementById('u-val').textContent=u;document.getElementById('i-val').textContent=i;document.getElementById('t-val').textContent=t;
   document.getElementById('resultat').innerHTML='P = U × I = <b>'+(u*i)+' W</b> · E = P × t = <b>'+(u*i*t)+' J</b>';
+  document.getElementById('jauge-p').style.width=Math.min(100,u*i/4.8)+'%';
+  document.getElementById('jauge-e').style.width=Math.min(100,(u*i*t)/288)+'%';
  });
 });
 initialiser();

@@ -10,13 +10,21 @@
 <p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Modélisation Volumique 3D</p>
 <div class="atelier">
 <h2>🧊 Atelier Modélisation Volumique 3D</h2>
-<p class="consigne">Ajoutez des formes cotées au millimètre, placez-les en X, Y et en élévation Z, creusez des perçages, puis relevez le volume de matière calculé.</p>
+<p class="consigne">Glissez une forme dans la vue 3D (ou utilisez le formulaire), déplacez les pièces à la souris, puis regardez l'assemblage s'animer et le volume se calculer.</p>
+<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Glissez « Parallélépipède » ou « Cylindre » dans la vue 3D.</li><li>Saisissez les cotes en mm puis cliquez « Ajouter la forme ».</li><li>Déplacez une pièce directement dans la vue, puis lancez l'animation d'assemblage.</li></ol></div></div>
+<div class="etapes"><span class="etape active">1. Choisir la mission</span><span class="etape">2. Glisser et coter les formes</span><span class="etape">3. Animer et mesurer</span></div>
 <div class="panneau"><h3>Mission</h3><div class="field" style="max-width:620px"><select id="mission">
 <option value="0">Mission 1 — 🪑 Les cales de meuble</option>
 <option value="1">Mission 3 — 📱 Le support de smartphone</option>
 <option value="2">Mission 4 — 🪙 Le jeton de caddie porte-clés</option>
 </select></div></div>
-<div class="panneau"><h3>Créer une forme</h3>
+<div class="panneau"><h3>Glisser une forme dans la vue 3D</h3>
+<div class="banc" id="palette-formes">
+<button type="button" class="piece" data-type="boite">📦 Parallélépipède</button>
+<button type="button" class="piece" data-type="cylindre">⭕ Cylindre / perçage</button>
+</div>
+<p style="font-size:12px;color:#5B6B80;margin-top:8px">Déposez la forme dans la vue : sa position X/Y est calculée automatiquement.</p></div>
+<div class="panneau"><h3>Créer une forme (cotes précises)</h3>
 <div class="config">
 <div class="field"><label for="type">Forme</label><select id="type"><option value="boite">Parallélépipède</option><option value="cylindre">Cylindre (perçage)</option></select></div>
 <div class="field"><label for="l">Longueur X (mm)</label><input id="l" type="number" min="1" max="300" value="60"></div>
@@ -25,7 +33,7 @@
 <div class="field"><label for="x">Position X (mm)</label><input id="x" type="number" min="0" max="300" value="10"></div>
 <div class="field"><label for="y">Position Y (mm)</label><input id="y" type="number" min="0" max="300" value="10"></div>
 </div>
-<div class="btn-row" style="margin-top:12px"><button class="btn" id="ajouter" type="button">＋ Ajouter la forme</button><button class="btn sec" id="vider" type="button">🗑️ Tout effacer</button></div></div>
+<div class="btn-row" style="margin-top:12px"><button class="btn" id="ajouter" type="button">＋ Ajouter la forme</button><button class="btn sec" id="animer" type="button">▶️ Animer l'assemblage</button><button class="btn sec" id="tourner" type="button">🔄 Rotation</button><button class="btn sec" id="vider" type="button">🗑️ Tout effacer</button></div></div>
 <div class="panneau"><h3>Vue 3D (projection isométrique simplifiée)</h3><div class="vue3d"><svg id="vue" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" aria-label="Vue isométrique des formes"></svg></div></div>
 <div class="panneau"><h3>Mesures et volume de matière</h3>
 <div class="mesures" id="mesures"></div>
@@ -35,21 +43,45 @@
 </div></main>
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier de modélisation volumique</footer>
+<script src="js/drag.js"></script>
 <script>
 (function(){
 'use strict';
-var formes=[], mission=0;
+var formes=[], mission=0, rotation=0, dernierAjoute=-1;
 var svg=document.getElementById('vue');
+var NS='http://www.w3.org/2000/svg';
 function vol(f){return f.type==='cylindre'?Math.PI*Math.pow(f.l/2,2)*f.h:f.l*f.p*f.h;}
 function rendre(){
  svg.innerHTML='<line x1="0" y1="240" x2="600" y2="240" stroke="#B8C8DE" stroke-width="2"/><text x="12" y="262" font-size="12" fill="#5B6B80">X →</text><text x="540" y="262" font-size="12" fill="#5B6B80">↑ Z</text>';
  formes.forEach(function(f,i){
   var x=90+f.x*1.5, y=210-f.y*0.7-(f.h*0.6), w=f.l*1.5, h=f.h*0.9, prof=f.p*0.45;
   var pts=(x+','+y+' '+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+prof)+','+(y-prof/2));
-  svg.innerHTML+='<polygon points="'+pts+'" fill="#3D7BFF" fill-opacity=".18" stroke="#2563EB" stroke-width="2"/>';
-  svg.innerHTML+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#2563EB" fill-opacity=".35" stroke="#0A1628" stroke-width="2"/>';
-  svg.innerHTML+='<polygon points="'+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+w+prof)+','+(y+h-prof/2)+' '+(x+w)+','+(y+h)+'" fill="#0A1628" fill-opacity=".28" stroke="#0A1628" stroke-width="2"/>';
-  svg.innerHTML+='<text x="'+(x+4)+'" y="'+(y+h-6)+'" font-size="11" fill="#0A1628">'+f.l+' × '+f.p+' × '+f.h+' mm</text>';
+  var g=document.createElementNS(NS,'g');
+  g.setAttribute('data-index',i);
+  if(i===dernierAjoute)g.setAttribute('class','forme-nouvelle');
+  g.innerHTML='<polygon points="'+pts+'" fill="#3D7BFF" fill-opacity=".18" stroke="#2563EB" stroke-width="2"/>'+
+   '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#2563EB" fill-opacity=".35" stroke="#0A1628" stroke-width="2"/>'+
+   '<polygon points="'+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+w+prof)+','+(y+h-prof/2)+' '+(x+w)+','+(y+h)+'" fill="#0A1628" fill-opacity=".28" stroke="#0A1628" stroke-width="2"/>'+
+   '<text x="'+(x+4)+'" y="'+(y+h-6)+'" font-size="11" fill="#0A1628">'+f.l+' × '+f.p+' × '+f.h+' mm</text>';
+  svg.appendChild(g);
+ });
+ /* Déplacement des pièces directement dans la vue */
+ Array.prototype.forEach.call(svg.querySelectorAll('g[data-index]'),function(g){
+  var idx=+g.getAttribute('data-index'), depart=null;
+  g.style.cursor='grab';g.style.touchAction='none';
+  g.addEventListener('pointerdown',function(e){depart={x:e.clientX,y:e.clientY};g.style.cursor='grabbing';});
+  g.addEventListener('pointermove',function(e){
+   if(!depart)return;
+   g.style.transform='translate('+(e.clientX-depart.x)+'px,'+(e.clientY-depart.y)+'px)';
+  });
+  g.addEventListener('pointerup',function(e){
+   if(!depart)return;
+   var r=svg.getBoundingClientRect(), echelle=600/r.width;
+   formes[idx].x=Math.max(0,Math.min(120,formes[idx].x+(e.clientX-depart.x)/1.5*echelle));
+   formes[idx].y=Math.max(0,Math.min(120,formes[idx].y-(e.clientY-depart.y)/0.7*echelle));
+   depart=null;rendre();
+   Atelier.toast('Pièce '+(idx+1)+' déplacée : X='+Math.round(formes[idx].x)+' mm, Y='+Math.round(formes[idx].y)+' mm.');
+  });
  });
  var total=formes.reduce(function(s,f){return s+vol(f);},0);
  document.getElementById('resultat').innerHTML='Volume total : <b>'+Math.round(total)+' mm³</b> = <b>'+(total/1000).toFixed(2)+' cm³</b>';
@@ -59,19 +91,48 @@ function rendre(){
  Array.prototype.forEach.call(document.querySelectorAll('[data-supprimer]'),function(b){b.onclick=function(){formes.splice(+b.dataset.supprimer,1);rendre();};});
 }
 function lire(id){return +document.getElementById(id).value;}
-document.getElementById('ajouter').onclick=function(){
- formes.push({type:document.getElementById('type').value,l:lire('l'),p:lire('p'),h:lire('h'),x:lire('x'),y:lire('y')});rendre();
+function ajouter(){var idx=formes.length;
+ formes.push({type:document.getElementById('type').value,l:lire('l'),p:lire('p'),h:lire('h'),x:lire('x'),y:lire('y')});
+ dernierAjoute=idx;rendre();Atelier.marquerEtapes('.etape',2,true);
  document.getElementById('verdict').textContent='Forme ajoutée. Volume recalculé.';
+ Atelier.toast('Forme ajoutée : '+Math.round(vol(formes[idx]))+' mm³.');
+}
+Atelier.drag({
+ source:'#palette-formes .piece', target:'#vue',
+ onDrop:function(src){
+  var r=svg.getBoundingClientRect(), d=Atelier.dernierDrop||{x:r.left+r.width/2,y:r.top+r.height/2};
+  document.getElementById('type').value=src.dataset.type;
+  document.getElementById('x').value=Math.max(0,Math.min(120,Math.round((d.x-r.left)/r.width*130)));
+  document.getElementById('y').value=Math.max(0,Math.min(120,Math.round((r.bottom-d.y)/r.height*90)));
+  ajouter();
+ }
+});
+document.getElementById('ajouter').onclick=ajouter;
+document.getElementById('vider').onclick=function(){formes=[];dernierAjoute=-1;rendre();};
+document.getElementById('mission').onchange=function(e){mission=+e.target.value;formes=[];dernierAjoute=-1;rendre();};
+document.getElementById('tourner').onclick=function(){
+ rotation=rotation===0?12:rotation===12?-12:0;
+ svg.style.transition='transform .5s ease';svg.style.transformOrigin='50% 55%';
+ svg.style.transform='rotate('+rotation+'deg) scale(.94)';
+ Atelier.toast(rotation===0?'Vue de face.':'Perspective '+rotation+'°.','avert');
 };
-document.getElementById('vider').onclick=function(){formes=[];rendre();};
-document.getElementById('mission').onchange=function(e){mission=+e.target.value;formes=[];rendre();};
+document.getElementById('animer').onclick=function(){
+ var groupes=svg.querySelectorAll('g[data-index]');
+ if(!groupes.length){Atelier.toast('Ajoutez d’abord une forme.','avert');return;}
+ Array.prototype.forEach.call(groupes,function(g){g.style.opacity='0';g.classList.remove('forme-nouvelle');});
+ groupes.forEach(function(g,i){setTimeout(function(){g.style.opacity='1';g.classList.add('forme-nouvelle');},i*450);});
+ Atelier.toast('Assemblage animé : '+groupes.length+' pièces.');
+ document.getElementById('verdict').textContent='Assemblage en cours… le volume est recalculé à chaque pièce.';
+};
 document.getElementById('verifier').onclick=function(){
- var min=[2,3,1][mission]||2;
- document.getElementById('verdict').textContent=formes.length>=min?'✅ Mission réalisée : '+formes.length+' formes placées, volume calculé.':'⚠️ Ajoutez au moins '+min+' formes pour cette mission avant de vérifier.';
+ var min=[2,3,1][mission]||2, ok=formes.length>=min;
+ document.getElementById('verdict').textContent=ok?'✅ Mission réalisée : '+formes.length+' formes placées, volume calculé.':'⚠️ Ajoutez au moins '+min+' formes pour cette mission avant de vérifier.';
+ Atelier.toast(ok?'Mission validée !':'Il manque des pièces.','avert');
+ if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
 };
 document.getElementById('exemple').onclick=function(){
  formes=mission===2?[{type:'boite',l:30,p:25,h:4,x:10,y:10},{type:'cylindre',l:8,p:8,h:4,x:15,y:12}]:[{type:'boite',l:60,p:40,h:12,x:10,y:10},{type:'boite',l:40,p:30,h:8,x:70,y:20}];
- rendre();document.getElementById('verdict').textContent='Exemple chargé (vue professeur).';
+ dernierAjoute=formes.length-1;rendre();document.getElementById('verdict').textContent='Exemple chargé (vue professeur).';Atelier.toast('Exemple chargé.');
 };
 rendre();
 })();

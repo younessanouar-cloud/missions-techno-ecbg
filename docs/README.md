@@ -48,6 +48,18 @@ Les missions sont réparties ainsi : chaînes 21 · blocs 21 · réseau 12 · lo
 - Fil d'Ariane, sommaire, retour en haut, compteur de missions affiché en direct.
 - Données séparées du code : une seule modification du JSON met à jour tout le site.
 
+## Ateliers interactifs : manipulation et animations
+
+Les cinq ateliers partagent `js/drag.js` (glisser-déposer à la souris **et au tactile**, avec un repli « cliquer pour sélectionner ») et un système de messages éphémères :
+
+- **Chaînes** : glisser les composants dans les cases → flux animés, jauges de puissance et d'énergie.
+- **Blocs** : glisser les blocs dans la séquence, les réordonner par glisser → scène animée (soleil, piéton, feux, drone) avec surlignage de l'étape en cours.
+- **Réseau** : glisser les équipements pour réorganiser la topologie → paquets animés, équipements qui clignotent au ping, règle de pare-feu effective.
+- **Logigramme** : glisser les symboles dans les cases → maquette animée (store, réfrigérateur, micro-ondes) selon le scénario choisi.
+- **Volume 3D** : glisser une forme dans la vue, déplacer les pièces à la souris, animer l'assemblage, incliner la perspective, calcul du volume en direct.
+
+Respect de `prefers-reduced-motion` : les animations sont désactivées automatiquement si le système le demande.
+
 ## Cadre pédagogique
 
 Programme de technologie du cycle 4 : **BO n°9 du 29/02/2024**. Les durées et barèmes sont indicatifs et doivent être ajustés par l'enseignant. Les ateliers sont des simplifications pédagogiques autonomes : ils ne remplacent pas les logiciels professionnels, ils servent à comprendre et à vérifier les notions du programme.

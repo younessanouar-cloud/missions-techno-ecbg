@@ -10,7 +10,9 @@
 <p class="fil-ariane"><a href="index.html">Accueil</a> › Simulateur Réseau Mini-Filius</p>
 <div class="atelier">
 <h2>🌐 Simulateur Réseau « Mini-Filius Web »</h2>
-<p class="consigne">Cliquez sur un équipement pour le configurer (IPv4, masque, passerelle, DNS), ajoutez une règle de pare-feu, puis lancez un ping animé pour tester la connectivité.</p>
+<p class="consigne">Cliquez sur un équipement pour le configurer, glissez les équipements pour réorganiser la topologie, puis lancez un ping : les paquets circulent et les équipements réagissent.</p>
+<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Sélectionnez un équipement et réglez son adresse IPv4.</li><li>Choisissez une règle de pare-feu.</li><li>Lancez le ping : la barre animée montre les paquets et les équipements clignotent.</li></ol></div></div>
+<div class="etapes"><span class="etape active">1. Sélectionner un équipement</span><span class="etape">2. Configurer l'adressage</span><span class="etape">3. Tester avec le ping</span></div>
 <div class="panneau"><h3>Topologie — salle de technologie</h3>
 <div class="topologie" id="topologie"></div>
 <p style="font-size:12px;color:#5B6B80">Poste A · Commutateur · Routeur / pare-feu · Serveur · Poste B</p></div>
@@ -26,12 +28,14 @@
 </div>
 <div class="panneau"><h3>Terminal virtuel</h3>
 <div class="resultat" id="terminal">ping 192.168.10.20<br><span style="color:#2DD4BF">∼ en attente d'un test…</span></div>
+<div class="ping-track" id="ping-track" hidden><span></span></div>
 <div class="btn-row" style="margin-top:12px"><button class="btn" id="ping" type="button">▶ ping 192.168.10.20</button><button class="btn sec" id="auto" type="button">🛠️ Configurer le réseau (prof)</button></div></div>
 <div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier la configuration</button><button class="btn sec" id="tracert" type="button">🔎 tracert</button></div>
 <p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
 </div></main>
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Simulateur réseau pédagogique</footer>
+<script src="js/drag.js"></script>
 <script>
 (function(){
 'use strict';
@@ -47,8 +51,19 @@ function rendre(){
  });
  selectionner(selection);
 }
+Atelier.drag({
+ source:'#topologie .noeud', target:'#topologie .noeud',
+ onDrop:function(src,dst){
+  if(src===dst)return;
+  topo.insertBefore(src,dst);
+  var ordre=Array.prototype.map.call(topo.querySelectorAll('.noeud'),function(n){return n.dataset.id;});
+  noeuds.sort(function(a,b){return ordre.indexOf(a.id)-ordre.indexOf(b.id);});
+  rendre();Atelier.toast('Topologie réorganisée.');
+ }
+});
 function selectionner(id){
  selection=id;
+ Atelier.marquerEtapes('.etape',0,false);
  document.getElementById('selection').textContent='Équipement sélectionné : '+noeuds.filter(function(n){return n.id===id;})[0].n;
  var c=configs[id];
  document.getElementById('ip').value=c[0];document.getElementById('masque').value=c[1];document.getElementById('passerelle').value=c[2];document.getElementById('dns').value=c[3];
@@ -56,17 +71,20 @@ function selectionner(id){
 }
 function rendreHaut(){Array.prototype.forEach.call(topo.querySelectorAll('.noeud'),function(b){b.classList.toggle('selectionne',b.dataset.id===selection);});}
 topo.addEventListener('click',function(e){var b=e.target.closest('.noeud');if(b)selectionner(b.dataset.id);});
-['ip','masque','passerelle','dns'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){configs[selection][['ip','masque','passerelle','dns'].indexOf(id)]=this.value;});});
-document.getElementById('regle').onchange=function(){regles.r=this.value;};
+['ip','masque','passerelle','dns'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){configs[selection][['ip','masque','passerelle','dns'].indexOf(id)]=this.value;Atelier.marquerEtapes('.etape',1,true);});});
+document.getElementById('regle').onchange=function(){regles.r=this.value;Atelier.marquerEtapes('.etape',1,true);};
 function valide(ip){return /^(\d{1,3}\.){3}\d{1,3}$/.test(ip)&&ip.split('.').every(function(x){return +x<=255;});}
 document.getElementById('ping').onclick=function(){
  var t=document.getElementById('terminal');var cible='192.168.10.20';
  t.innerHTML='<div>ping '+cible+' (192.168.10.20) : 56 octets de données</div>';
+ var track=document.getElementById('ping-track');track.hidden=false;
  var i=0;var int=setInterval(function(){
   i++;
   var bloc=regles.r==='denyall';
   t.innerHTML+='<div>'+(bloc?'<span style="color:#EF4444">Délai dépassé — paquet bloqué par le pare-feu.</span>':'<span style="color:#2DD4BF">Réponse de '+cible+' : ttl=64 temps='+(1+i)+' ms <span class="packet">●</span></span>')+'</div>';
-  if(i>=4){clearInterval(int);t.innerHTML+='<div>'+(bloc?'❌ 0 paquet reçu, 100 % perdu.':'✅ 4 paquets reçus, 0 % perdu.')+'</div>';}
+  var n=topo.querySelectorAll('.noeud');if(n[i%n.length]){n[i%n.length].classList.add('allume');setTimeout(function(){n[i%n.length]&&n[i%n.length].classList.remove('allume');},700);}
+  if(i>=4){clearInterval(int);t.innerHTML+='<div>'+(bloc?'❌ 0 paquet reçu, 100 % perdu.':'✅ 4 paquets reçus, 0 % perdu.')+'</div>';
+   Atelier.marquerEtapes('.etape',2,true);Atelier.toast(bloc?'Paquets bloqués par le pare-feu.':'Ping réussi : 4 réponses reçues.',bloc?'erreur':null);}
  },500);
 };
 document.getElementById('tracert').onclick=function(){
@@ -75,6 +93,7 @@ document.getElementById('tracert').onclick=function(){
 document.getElementById('verifier').onclick=function(){
  var ok=valide(configs.a[0])&&valide(configs.srv[0])&&valide(configs.b[0])&&configs.a[2]==='192.168.10.1'&&configs.srv[0]==='192.168.10.20';
  document.getElementById('verdict').textContent=ok?'✅ Adressage cohérent : même sous-réseau 192.168.10.0/24, passerelle correcte.':'⚠️ Vérifiez les adresses IPv4 et la passerelle : les postes doivent être dans le même sous-réseau que le serveur.';
+ Atelier.toast(ok?'Adressage valide !':'Adressage à corriger.','avert');
 };
 document.getElementById('auto').onclick=function(){
  Object.keys(configs).forEach(function(k){configs[k]=['192.168.10.'+({a:10,sw:'—',r:1,srv:20,b:11}[k]),'255.255.255.0',k==='r'?'—':'192.168.10.1','8.8.8.8'];});
