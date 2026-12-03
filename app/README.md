@@ -3,12 +3,22 @@
 Site statique pédagogique pour le collège du centre ECBG (matière technologie, cycle 4).
 Il reprend l'esprit du portail « Missions Technologie Cycle 4 » observé, avec **les 71 missions intégrales** et cinq ateliers interactifs simplifiés mais fonctionnels.
 
-## Lancer le site
+## Utiliser le site
 
-- Double-cliquez sur `Lancer_Missions_Techno_ECBG.bat` (à la racine du projet),
-- ou ouvrez directement `app/index.html` dans un navigateur récent.
+- **En ligne (élèves) :** https://younessanouar-cloud.github.io/missions-techno-ecbg/ — fonctionne sur ordinateur, tablette et téléphone, sans compte.
+- **En local (enseignant) :** double-cliquez sur `Lancer_Missions_Techno_ECBG.bat` (à la racine du projet), ou ouvrez directement `app/index.html`.
 
-Aucune installation, aucun serveur, aucun compte et aucune connexion Internet ne sont nécessaires. Le site fonctionne hors ligne.
+Aucune installation, aucun serveur et aucun compte ne sont nécessaires. La version locale fonctionne hors ligne.
+
+## Mettre à jour la version en ligne
+
+GitHub Pages publie le dossier `docs/`, qui est une copie de `app/`. Après modification de `app/`, lancer à la racine du projet :
+
+```
+powershell -ExecutionPolicy Bypass -File deployer.ps1
+```
+
+Le script synchronise `app/` → `docs/`, commit et pousse ; la mise en ligne prend ensuite ~1 minute.
 
 ## Ce qui est inclus
 
