@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "name": "gcormi.forge.apps.education.fr",
+  "request": "Reconstruire pour le COLLÈGE du centre ECBG (Pithiviers), matière TECHNOLOGIE (cycle 4), un site équivalent au portail « Missions Technologie Cycle 4 » observé, avec des améliorations d'ergonomie et de structure. Site de référence : https://gcormi.forge.apps.education.fr/missions-techno/index.html ; catalogue : .../catalogue.html. Les captures du portail sont dans reference/.\n\n⚠️ EXIGENCE ABSOLUE — LES 71 MISSIONS : le fichier donnees/missions_71.json contient LES 71 MISSIONS extraites intégralement du catalogue source (id, catégorie, niveau, titre, description, durée, barème, cours liés, slug). donnees/CATALOGUE_COMPLET.md en est la liste lisible. TOUTES doivent être présentes et accessibles dans le site reconstruit : aucune mission omise, aucune remplacée par un exemple générique. Vérifier à la fin que le catalogue affiche exactement 71 missions et que chaque fiche est consultable.\n\nFIDÉLITÉ PÉDAGOGIQUE — conserver l'esprit du modèle : un portail qui donne accès à 5 interfaces interactives autocorrigées + un catalogue complet de missions :\n1. ⚡ Banc Chaînes de Fonctionnement : synoptique interactif, chaîne d'information (Acquérir → Traiter → Communiquer) et chaîne d'énergie (Alimenter → Distribuer → Convertir → Transmettre), simulation des flux et mesures U, I, P, E.\n2. 🧩 Studio Blockly/Scratch : programmation par blocs (couleurs Scratch 3), scène animée, capteurs réglables, validation automatique du cahier des charges.\n3. 🌐 Simulateur Réseau « Mini-Filius » : topologie interactive, configuration IPv4/masque/passerelle/DNS, règles de pare-feu, terminal avec ping animé.\n4. 🔀 Atelier Logigramme : compléter ou dessiner des logigrammes avec symboles et flèches, test sur maquette animée, 3 niveaux (Découverte/Réguler/Concevoir).\n5. 🧊 Atelier Modélisation Volumique 3D : formes cotées en mm, positions X/Y et élévation, perçages, calcul du volume de matière, missions dédiées.\nChaque mission du catalogue doit pouvoir ouvrir sa fiche (sujet élève + correction professeur) et être reliée à l'interface correspondante quand c'est pertinent.\n\nADAPTATION ECBG : identité « Centre ECBG » (palette bleu nuit/bleu, sobre) à la place de l'identité source ; tout en français ; public = élèves de collège 5e/4e/3e et professeur. Référence pédagogique : BO n°9 du 29/02/2024 (programme technologie cycle 4). Ne pas inventer de notions hors BO. Les barèmes/durées du catalogue sont indicatifs et ajustables.\n\nAMÉLIORATIONS D'ERGONOMIE (demande explicite) : navigation claire par niveau (5e/4e/3e) ET par interface ; recherche instantanée et filtres combinables (niveau, interface, durée) sur les 71 missions ; fiches de mission uniformes et lisibles (objectif, compétences BO, durée, barème, matériel, étapes, livrables) ; bascule vue élève / vue professeur (corrigés et fiches prof distincts) ; responsive mobile/tablette sans défilement horizontal ; version imprimable propre des fiches ; accessibilité (contrastes, navigation clavier, libellés explicites) ; fil d'Ariane, sommaire, retour en haut ; suivi de progression local.\n\nAMÉLIORATIONS STRUCTURELLES : site statique HTML/CSS/JS autonome, ZÉRO dépendance externe (aucun CDN, aucune bibliothèque à télécharger) — implémenter des versions simplifiées mais réellement fonctionnelles des 5 interfaces en JavaScript natif, SVG/Canvas ; contenu séparé du code dans des fichiers JSON faciles à mettre à jour (déjà commencé avec donnees/missions_71.json, à recopier dans app/) ; code commenté en français ; README d'utilisation pour l'enseignant (lancement, mise à jour des missions, impression).\n\nMieux vaut cinq interfaces simples mais fonctionnelles et 71 fiches réelles qu'une façade : la priorité absolue est l'intégralité des missions et la facilité d'usage quotidienne.",
+  "target": {
+    "kind": "website",
+    "url": "https://gcormi.forge.apps.education.fr/missions-techno/index.html"
+  },
+  "stack": "",
+  "status": "new",
+  "note": "",
+  "created_ms": 1796290894824,
+  "updated_ms": 1796290894824,
+  "checks": [],
+  "agent_session": null,
+  "allowed_actions": [],
+  "last_reply": "",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false,
+  "start_files": [
+    "donnees"
+  ]
+}

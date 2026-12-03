@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Volume 3D — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=volume">📚 Missions Volume</a><a href="index.html#ateliers">🎛️ Ateliers</a></nav>
+</div></header>
+<main class="wrap">
+<p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Modélisation Volumique 3D</p>
+<div class="atelier">
+<h2>🧊 Atelier Modélisation Volumique 3D</h2>
+<p class="consigne">Ajoutez des formes cotées au millimètre, placez-les en X, Y et en élévation Z, creusez des perçages, puis relevez le volume de matière calculé.</p>
+<div class="panneau"><h3>Mission</h3><div class="field" style="max-width:620px"><select id="mission">
+<option value="0">Mission 1 — 🪑 Les cales de meuble</option>
+<option value="1">Mission 3 — 📱 Le support de smartphone</option>
+<option value="2">Mission 4 — 🪙 Le jeton de caddie porte-clés</option>
+</select></div></div>
+<div class="panneau"><h3>Créer une forme</h3>
+<div class="config">
+<div class="field"><label for="type">Forme</label><select id="type"><option value="boite">Parallélépipède</option><option value="cylindre">Cylindre (perçage)</option></select></div>
+<div class="field"><label for="l">Longueur X (mm)</label><input id="l" type="number" min="1" max="300" value="60"></div>
+<div class="field"><label for="p">Profondeur Y (mm)</label><input id="p" type="number" min="1" max="300" value="40"></div>
+<div class="field"><label for="h">Hauteur Z (mm)</label><input id="h" type="number" min="1" max="300" value="12"></div>
+<div class="field"><label for="x">Position X (mm)</label><input id="x" type="number" min="0" max="300" value="10"></div>
+<div class="field"><label for="y">Position Y (mm)</label><input id="y" type="number" min="0" max="300" value="10"></div>
+</div>
+<div class="btn-row" style="margin-top:12px"><button class="btn" id="ajouter" type="button">＋ Ajouter la forme</button><button class="btn sec" id="vider" type="button">🗑️ Tout effacer</button></div></div>
+<div class="panneau"><h3>Vue 3D (projection isométrique simplifiée)</h3><div class="vue3d"><svg id="vue" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" aria-label="Vue isométrique des formes"></svg></div></div>
+<div class="panneau"><h3>Mesures et volume de matière</h3>
+<div class="mesures" id="mesures"></div>
+<div class="resultat" id="resultat" style="margin-top:12px">Volume total : <b>0 mm³</b> = <b>0 cm³</b></div></div>
+<div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier la mission</button><button class="btn sec" id="exemple" type="button">👁️ Charger un exemple (prof)</button></div>
+<p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+</div></main>
+<button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier de modélisation volumique</footer>
+<script>
+(function(){
+'use strict';
+var formes=[], mission=0;
+var svg=document.getElementById('vue');
+function vol(f){return f.type==='cylindre'?Math.PI*Math.pow(f.l/2,2)*f.h:f.l*f.p*f.h;}
+function rendre(){
+ svg.innerHTML='<line x1="0" y1="240" x2="600" y2="240" stroke="#B8C8DE" stroke-width="2"/><text x="12" y="262" font-size="12" fill="#5B6B80">X →</text><text x="540" y="262" font-size="12" fill="#5B6B80">↑ Z</text>';
+ formes.forEach(function(f,i){
+  var x=90+f.x*1.5, y=210-f.y*0.7-(f.h*0.6), w=f.l*1.5, h=f.h*0.9, prof=f.p*0.45;
+  var pts=(x+','+y+' '+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+prof)+','+(y-prof/2));
+  svg.innerHTML+='<polygon points="'+pts+'" fill="#3D7BFF" fill-opacity=".18" stroke="#2563EB" stroke-width="2"/>';
+  svg.innerHTML+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#2563EB" fill-opacity=".35" stroke="#0A1628" stroke-width="2"/>';
+  svg.innerHTML+='<polygon points="'+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+w+prof)+','+(y+h-prof/2)+' '+(x+w)+','+(y+h)+'" fill="#0A1628" fill-opacity=".28" stroke="#0A1628" stroke-width="2"/>';
+  svg.innerHTML+='<text x="'+(x+4)+'" y="'+(y+h-6)+'" font-size="11" fill="#0A1628">'+f.l+' × '+f.p+' × '+f.h+' mm</text>';
+ });
+ var total=formes.reduce(function(s,f){return s+vol(f);},0);
+ document.getElementById('resultat').innerHTML='Volume total : <b>'+Math.round(total)+' mm³</b> = <b>'+(total/1000).toFixed(2)+' cm³</b>';
+ document.getElementById('mesures').innerHTML=formes.length?formes.map(function(f,i){
+  return '<div class="info"><span>'+(f.type==='cylindre'?'Perçage ø':'Forme '+(i+1))+'</span><strong>'+Math.round(vol(f))+' mm³</strong><button class="btn sec small" data-supprimer="'+i+'" type="button" style="margin-top:6px">Supprimer</button></div>';
+ }).join(''):'<p style="color:#5B6B80">Aucune forme pour le moment.</p>';
+ Array.prototype.forEach.call(document.querySelectorAll('[data-supprimer]'),function(b){b.onclick=function(){formes.splice(+b.dataset.supprimer,1);rendre();};});
+}
+function lire(id){return +document.getElementById(id).value;}
+document.getElementById('ajouter').onclick=function(){
+ formes.push({type:document.getElementById('type').value,l:lire('l'),p:lire('p'),h:lire('h'),x:lire('x'),y:lire('y')});rendre();
+ document.getElementById('verdict').textContent='Forme ajoutée. Volume recalculé.';
+};
+document.getElementById('vider').onclick=function(){formes=[];rendre();};
+document.getElementById('mission').onchange=function(e){mission=+e.target.value;formes=[];rendre();};
+document.getElementById('verifier').onclick=function(){
+ var min=[2,3,1][mission]||2;
+ document.getElementById('verdict').textContent=formes.length>=min?'✅ Mission réalisée : '+formes.length+' formes placées, volume calculé.':'⚠️ Ajoutez au moins '+min+' formes pour cette mission avant de vérifier.';
+};
+document.getElementById('exemple').onclick=function(){
+ formes=mission===2?[{type:'boite',l:30,p:25,h:4,x:10,y:10},{type:'cylindre',l:8,p:8,h:4,x:15,y:12}]:[{type:'boite',l:60,p:40,h:12,x:10,y:10},{type:'boite',l:40,p:30,h:8,x:70,y:20}];
+ rendre();document.getElementById('verdict').textContent='Exemple chargé (vue professeur).';
+};
+rendre();
+})();
+</script></body></html>

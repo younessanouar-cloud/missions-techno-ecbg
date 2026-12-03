@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Logigramme — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=logigramme">📚 Missions Logigramme</a><a href="index.html#ateliers">🎛️ Ateliers</a></nav>
+</div></header>
+<main class="wrap">
+<p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Logigramme</p>
+<div class="atelier">
+<h2>🔀 Atelier Logigramme &amp; simulateur</h2>
+<p class="consigne">Complétez les cases vides en cliquant sur un symbole, puis testez votre logigramme sur la maquette animée avec les scénarios proposés.</p>
+<div class="panneau"><h3>Mission</h3><div class="field" style="max-width:560px"><select id="mission">
+<option value="0">Niveau 1 — ☀️ Le store de terrasse</option>
+<option value="1">Niveau 2 — ❄️ Le réfrigérateur régulé</option>
+<option value="2">Niveau 3 — 🍲 Le four à micro-ondes</option>
+</select></div></div>
+<div class="panneau"><h3>Symboles disponibles</h3><div class="symboles" id="symboles"></div></div>
+<div class="panneau"><h3>Logigramme — 5 cases</h3><div class="grille-logi" id="grille"></div>
+<p style="font-size:12px;color:#5B6B80">Cliquez une case pour y placer le symbole sélectionné, ou cliquez une case remplie pour l'effacer.</p></div>
+<div class="panneau"><h3>Maquette animée</h3>
+<div class="scene" style="height:170px">
+  <div class="sol"></div>
+  <div id="maquette" style="position:absolute;left:38%;bottom:26px;font-size:54px">🪟</div>
+  <div id="etat" style="position:absolute;right:22px;top:18px;background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700">État : arrêt</div>
+</div>
+<div class="btn-row" style="margin-top:12px">
+<button class="btn small" data-scenario="0">Scénario 1 : soleil présent</button>
+<button class="btn sec small" data-scenario="1">Scénario 2 : soleil absent</button>
+<button class="btn sec small" data-scenario="2">Scénario 3 : consigne portée</button>
+</div>
+<div class="resultat" id="journal" style="margin-top:12px">Choisissez un scénario pour exécuter le logigramme.</div>
+</div>
+<div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier le logigramme</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button><button class="btn sec" id="vider" type="button">↺ Vider</button></div>
+<p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+</div></main>
+<button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Logigramme, cycle 4</footer>
+<script>
+(function(){
+'use strict';
+var symboles=['mesure : luminosité','variable : soleil','condition OUI/NON','action : ouvrir','action : fermer'];
+var attendus=[
+ ['mesure : luminosité','condition OUI/NON','action : ouvrir','action : fermer','variable : soleil'],
+ ['mesure : température','condition OUI/NON','action : démarrer','action : arrêter','variable : consigne'],
+ ['mesure : porte','condition OUI/NON','action : cuire','action : arrêter','variable : temps']
+];
+var choix=null, mission=0, cases=[];
+var pal=document.getElementById('symboles'), grille=document.getElementById('grille');
+function rendre(){
+ pal.innerHTML='';symboles.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='symbole';b.textContent=s;b.dataset.s=s;pal.appendChild(b);});
+ grille.innerHTML='';cases.forEach((v,i)=>{var c=document.createElement('button');c.type='button';c.className='case'+(v?' remplie':'');c.textContent=v||('Case '+(i+1));c.dataset.i=i;grille.appendChild(c);});
+}
+pal.addEventListener('click',function(e){var b=e.target.closest('.symbole');if(b){choix=b.dataset.s;document.getElementById('verdict').textContent='Symbole sélectionné : '+choix+'. Cliquez sur une case.';}});
+grille.addEventListener('click',function(e){var c=e.target.closest('.case');if(!c)return;var i=+c.dataset.i;
+ if(cases[i]&&!choix){cases[i]='';}
+ else if(choix){cases[i]=choix;choix=null;}
+ rendre();
+});
+document.getElementById('mission').onchange=function(e){mission=+e.target.value;cases=['','','','',''];rendre();};
+document.getElementById('vider').onclick=function(){cases=['','','','',''];rendre();};
+document.getElementById('corriger').onclick=function(){cases=attendus[mission].slice();rendre();document.getElementById('verdict').textContent='Correction affichée (vue professeur).';};
+document.getElementById('verifier').onclick=function(){var a=attendus[mission],ok=cases.filter(Boolean).length===a.length;
+ for(var i=0;i<a.length&&ok;i++)if((cases[i]||'').trim()!==a[i].trim())ok=false;
+ document.getElementById('verdict').textContent=ok?'✅ Logigramme correct : les 5 symboles sont bien placés.':'⚠️ Logigramme incomplet ou incorrect. Comparez avec l’énoncé puis revérifiez.';
+};
+Array.prototype.forEach.call(document.querySelectorAll('[data-scenario]'),function(b){
+ b.onclick=function(){
+  var s=+b.dataset.scenario, actif=s!==1;
+  document.getElementById('maquette').textContent=actif?(mission===1?'❄️':mission===2?'🍲':'🪟'):(mission===1?'🌡️':mission===2?'🚪':'🌥️');
+  document.getElementById('etat').textContent='État : '+(actif?'ACTIF':'ARRÊT');
+  var msg=s===0?'Capteur : soleil détecté → condition vraie → action « ouvrir » exécutée.':s===1?'Capteur : soleil absent → condition fausse → action « fermer » exécutée.':'Consigne reçue : la condition change d’état, la sortie bascule.';
+  document.getElementById('journal').innerHTML='▶ '+msg;
+ };
+});
+cases=['','','','',''];rendre();
+})();
+</script></body></html>

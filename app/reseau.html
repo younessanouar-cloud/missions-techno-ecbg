@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Réseau Mini-Filius — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=reseau">📚 Missions Réseau</a><a href="index.html#ateliers">🎛️ Ateliers</a></nav>
+</div></header>
+<main class="wrap">
+<p class="fil-ariane"><a href="index.html">Accueil</a> › Simulateur Réseau Mini-Filius</p>
+<div class="atelier">
+<h2>🌐 Simulateur Réseau « Mini-Filius Web »</h2>
+<p class="consigne">Cliquez sur un équipement pour le configurer (IPv4, masque, passerelle, DNS), ajoutez une règle de pare-feu, puis lancez un ping animé pour tester la connectivité.</p>
+<div class="panneau"><h3>Topologie — salle de technologie</h3>
+<div class="topologie" id="topologie"></div>
+<p style="font-size:12px;color:#5B6B80">Poste A · Commutateur · Routeur / pare-feu · Serveur · Poste B</p></div>
+<div class="panneau"><h3>Configuration de l'équipement sélectionné</h3>
+<p id="selection" style="font-weight:700;color:#2563EB"></p>
+<div class="config">
+<div class="field"><label for="ip">Adresse IPv4</label><input id="ip" type="text" value="192.168.10.10"></div>
+<div class="field"><label for="masque">Masque</label><input id="masque" type="text" value="255.255.255.0"></div>
+<div class="field"><label for="passerelle">Passerelle</label><input id="passerelle" type="text" value="192.168.10.1"></div>
+<div class="field"><label for="dns">DNS</label><input id="dns" type="text" value="8.8.8.8"></div>
+</div>
+<div class="field" style="margin-top:12px;max-width:540px"><label for="regle">Règle de pare-feu</label><select id="regle"><option value="allow443">Autoriser HTTPS (443)</option><option value="allow80">Autoriser HTTP (80)</option><option value="block22">Bloquer SSH (22)</option><option value="denyall">Tout bloquer</option></select></div>
+</div>
+<div class="panneau"><h3>Terminal virtuel</h3>
+<div class="resultat" id="terminal">ping 192.168.10.20<br><span style="color:#2DD4BF">∼ en attente d'un test…</span></div>
+<div class="btn-row" style="margin-top:12px"><button class="btn" id="ping" type="button">▶ ping 192.168.10.20</button><button class="btn sec" id="auto" type="button">🛠️ Configurer le réseau (prof)</button></div></div>
+<div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier la configuration</button><button class="btn sec" id="tracert" type="button">🔎 tracert</button></div>
+<p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+</div></main>
+<button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Simulateur réseau pédagogique</footer>
+<script>
+(function(){
+'use strict';
+var noeuds=[{id:'a',n:'🖥️ Poste A',ip:'192.168.10.10'},{id:'sw',n:'🔌 Commutateur',ip:'—'},{id:'r',n:'🌐 Routeur / pare-feu',ip:'192.168.10.1'},{id:'srv',n:'🗄️ Serveur',ip:'192.168.10.20'},{id:'b',n:'💻 Poste B',ip:'192.168.10.11'}];
+var configs={a:['192.168.10.10','255.255.255.0','192.168.10.1','8.8.8.8'],sw:['—','—','—','—'],r:['192.168.10.1','255.255.255.0','—','8.8.8.8'],srv:['192.168.10.20','255.255.255.0','192.168.10.1','8.8.8.8'],b:['192.168.10.11','255.255.255.0','192.168.10.1','8.8.8.8']};
+var selection='a', regles={};
+var topo=document.getElementById('topologie');
+function rendre(){
+ topo.innerHTML='';
+ noeuds.forEach(function(n,i){
+  if(i){var l=document.createElement('span');l.className='lien';topo.appendChild(l);}
+  var b=document.createElement('button');b.type='button';b.className='noeud'+(n.id===selection?' selectionne':'');b.textContent=n.n;b.dataset.id=n.id;topo.appendChild(b);
+ });
+ selectionner(selection);
+}
+function selectionner(id){
+ selection=id;
+ document.getElementById('selection').textContent='Équipement sélectionné : '+noeuds.filter(function(n){return n.id===id;})[0].n;
+ var c=configs[id];
+ document.getElementById('ip').value=c[0];document.getElementById('masque').value=c[1];document.getElementById('passerelle').value=c[2];document.getElementById('dns').value=c[3];
+ rendreHaut();
+}
+function rendreHaut(){Array.prototype.forEach.call(topo.querySelectorAll('.noeud'),function(b){b.classList.toggle('selectionne',b.dataset.id===selection);});}
+topo.addEventListener('click',function(e){var b=e.target.closest('.noeud');if(b)selectionner(b.dataset.id);});
+['ip','masque','passerelle','dns'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){configs[selection][['ip','masque','passerelle','dns'].indexOf(id)]=this.value;});});
+document.getElementById('regle').onchange=function(){regles.r=this.value;};
+function valide(ip){return /^(\d{1,3}\.){3}\d{1,3}$/.test(ip)&&ip.split('.').every(function(x){return +x<=255;});}
+document.getElementById('ping').onclick=function(){
+ var t=document.getElementById('terminal');var cible='192.168.10.20';
+ t.innerHTML='<div>ping '+cible+' (192.168.10.20) : 56 octets de données</div>';
+ var i=0;var int=setInterval(function(){
+  i++;
+  var bloc=regles.r==='denyall';
+  t.innerHTML+='<div>'+(bloc?'<span style="color:#EF4444">Délai dépassé — paquet bloqué par le pare-feu.</span>':'<span style="color:#2DD4BF">Réponse de '+cible+' : ttl=64 temps='+(1+i)+' ms <span class="packet">●</span></span>')+'</div>';
+  if(i>=4){clearInterval(int);t.innerHTML+='<div>'+(bloc?'❌ 0 paquet reçu, 100 % perdu.':'✅ 4 paquets reçus, 0 % perdu.')+'</div>';}
+ },500);
+};
+document.getElementById('tracert').onclick=function(){
+ var t=document.getElementById('terminal');t.innerHTML='<div>tracert 192.168.10.20</div><div>1 &nbsp;&nbsp; &lt;1 ms &nbsp; 192.168.10.1 &nbsp; passerelle</div><div>2 &nbsp;&nbsp; 2 ms &nbsp;&nbsp; 192.168.10.20 &nbsp; serveur</div>';
+};
+document.getElementById('verifier').onclick=function(){
+ var ok=valide(configs.a[0])&&valide(configs.srv[0])&&valide(configs.b[0])&&configs.a[2]==='192.168.10.1'&&configs.srv[0]==='192.168.10.20';
+ document.getElementById('verdict').textContent=ok?'✅ Adressage cohérent : même sous-réseau 192.168.10.0/24, passerelle correcte.':'⚠️ Vérifiez les adresses IPv4 et la passerelle : les postes doivent être dans le même sous-réseau que le serveur.';
+};
+document.getElementById('auto').onclick=function(){
+ Object.keys(configs).forEach(function(k){configs[k]=['192.168.10.'+({a:10,sw:'—',r:1,srv:20,b:11}[k]),'255.255.255.0',k==='r'?'—':'192.168.10.1','8.8.8.8'];});
+ regles.r='allow443';document.getElementById('regle').value='allow443';selectionner('a');
+ document.getElementById('verdict').textContent='Configuration attendue appliquée (vue professeur).';
+};
+rendre();
+})();
+</script></body></html>

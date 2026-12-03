@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche mission — Collège ECBG</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="index.html">🏠 Accueil</a>
+      <a href="catalogue.html">📚 Catalogue</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="fil-ariane"><a href="index.html">Accueil</a> › <a href="catalogue.html">Catalogue</a> › Fiche mission</p>
+  <div class="btn-row" style="justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+    <div class="bascule" role="group" aria-label="Choisir la vue">
+      <button type="button" id="vue-eleve" aria-pressed="true">🎓 Vue élève</button>
+      <button type="button" id="vue-prof" aria-pressed="false">👁️ Vue professeur</button>
+    </div>
+    <div class="btn-row"><a class="btn sec small" href="catalogue.html">← Retour au catalogue</a><button class="btn small" type="button" onclick="window.print()">🖨️ Imprimer</button></div>
+  </div>
+
+  <article class="fiche-complete">
+    <span class="section-index" id="m-cat">Mission</span>
+    <h1 id="m-titre">Chargement…</h1>
+    <div class="tags" id="m-tags"></div>
+    <p id="m-desc" style="color:#34445B"></p>
+
+    <div class="grille-infos" id="m-infos"></div>
+
+    <div class="bloc" id="bloc-objectif"><h2>🎯 Objectif de la mission</h2><p id="m-objectif"></p></div>
+    <div class="bloc"><h2>🧰 Matériel et préparation</h2><ul><li>Le simulateur de l'atelier correspondant (lien ci-dessous).</li><li>Le cours du cycle 4 relatif à la notion travaillée.</li><li>Une feuille de brouillon pour schématiser et annoter.</li></ul></div>
+    <div class="bloc"><h2>🧭 Déroulé proposé</h2><ol><li>Lire l'énoncé et repérer les éléments à compléter.</li><li>Ouvrir l'atelier et reconstituer la chaîne / le programme / la topologie / le logigramme / la pièce.</li><li>Tester le fonctionnement et corriger les erreurs détectées.</li><li>Relever les résultats et rédiger une courte conclusion.</li></ol></div>
+    <div class="bloc"><h2>📚 Cours liés (repères)</h2><p id="m-cours"></p></div>
+    <div class="btn-row"><a class="btn" id="m-atelier" href="index.html#ateliers">🎛️ Ouvrir l'atelier correspondant</a></div>
+
+    <section class="correction" id="correction">
+      <h2 style="color:#0A1628;margin-top:30px">👁️ Espace professeur — correction</h2>
+      <div class="bloc"><h2>✅ Éléments attendus (d'après l'énoncé source)</h2><p id="m-correction"></p></div>
+      <div class="bloc"><h2>📝 Barème indicatif</h2><p id="m-bareme"></p><p style="color:#5B6B80;font-size:12px">Barème indicatif, à ajuster selon vos séances et le niveau de la classe.</p></div>
+      <div class="bloc"><h2>💡 Conseils de mise en œuvre</h2><ul><li>Faire verbaliser la chaîne ou le programme avant de lancer le simulateur.</li><li>Laisser l'élève tester ses hypothèses : l'atelier est autocorrigé.</li><li>Pour une mission de synthèse, prévoir une restitution écrite courte.</li></ul></div>
+      <div class="bloc"><h2>✍️ Compléments de l'enseignant</h2><textarea rows="4" placeholder="Ajoutez ici vos consignes, vos remarques ou la correction détaillée, puis imprimez la fiche."></textarea></div>
+    </section>
+  </article>
+</main>
+<button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Fiche mission · Programme technologie cycle 4 (BO n°9 du 29/02/2024)</footer>
+<script src="js/missions_data.js"></script>
+<script src="js/mission.js"></script>
+</body>
+</html>
