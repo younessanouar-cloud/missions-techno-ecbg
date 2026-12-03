@@ -5,6 +5,8 @@ Il reprend l'esprit du portail « Missions Technologie Cycle 4 » observé, avec
 
 ## Utiliser le site
 
+Tous les liens et identifiants sont aussi récapitulés dans `LIENS_ACCES.md` à la racine du projet.
+
 - **Lien facile à communiquer (élèves) :** **https://is.gd/ecbg_missions**
 - **Lien facile à communiquer (enseignant) :** **https://is.gd/ecbg_prof**
 - Adresses directes correspondantes : https://younessanouar-cloud.github.io/missions-techno-ecbg/ et .../professeur.html — fonctionnent sur ordinateur, tablette et téléphone, sans compte.
