@@ -5,7 +5,11 @@ Il reprend l'esprit du portail « Missions Technologie Cycle 4 » observé, avec
 
 ## Utiliser le site
 
-- **En ligne (élèves) :** https://younessanouar-cloud.github.io/missions-techno-ecbg/ — fonctionne sur ordinateur, tablette et téléphone, sans compte.
+- **Lien facile à communiquer (élèves) :** **https://is.gd/ecbg_missions**
+- **Lien facile à communiquer (enseignant) :** **https://is.gd/ecbg_prof**
+- Adresses directes correspondantes : https://younessanouar-cloud.github.io/missions-techno-ecbg/ et .../professeur.html — fonctionnent sur ordinateur, tablette et téléphone, sans compte.
+
+Liens de secours (TinyURL) : https://tinyurl.com/25ympdpw (élèves) et https://tinyurl.com/28snwhuh (enseignant).
 - **En local (enseignant) :** double-cliquez sur `Lancer_Missions_Techno_ECBG.bat` (à la racine du projet), ou ouvrez directement `app/index.html`.
 
 Aucune installation, aucun serveur et aucun compte ne sont nécessaires.
