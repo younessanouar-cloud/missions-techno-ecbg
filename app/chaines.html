@@ -24,6 +24,7 @@
 <option value="1">🔵 4e — La serre maraîchère automatisée</option>
 <option value="2">🟣 3e — Le portail coulissant solaire</option>
 </select></div>
+<p id="mission-info" style="font-size:13px;color:#5B6B80;margin-top:8px"></p>
 </div>
 
 <div class="panneau">
@@ -121,7 +122,18 @@ document.addEventListener('click',function(e){
  }
  document.querySelectorAll('.boite').forEach(function(x){x.classList.remove('active');});
 });
-function initialiser(){selection=null;rendre();document.querySelectorAll('.etape').forEach(function(e,i){e.classList.toggle('active',i===0);e.classList.remove('fait');});}
+var PRESMES=[
+ {u:12,i:2,t:60,info:'5e — trottinette : piles puis variateur et moteur ; premières mesures U, I, P, E.'},
+ {u:24,i:3,t:90,info:'4e — serre : repérer les transformations d’énergie et les flux au sein de l’OST.'},
+ {u:48,i:5,t:120,info:'3e — portail solaire : élaborer le schéma bloc et relever les grandeurs.'}
+];
+function appliquerMission(){
+ var p=PRESMES[choice];
+ document.getElementById('mission-info').textContent=p.info;
+ document.getElementById('u').value=p.u;document.getElementById('i').value=p.i;document.getElementById('t').value=p.t;
+ ['u','i','t'].forEach(function(id){document.getElementById(id).dispatchEvent(new Event('input'));});
+}
+function initialiser(){selection=null;rendre();appliquerMission();document.querySelectorAll('.etape').forEach(function(e,i){e.classList.toggle('active',i===0);e.classList.remove('fait');});}
 dragHelper=Atelier.drag({
  source:'#banque .piece',
  target:'.boite',

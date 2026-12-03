@@ -10,31 +10,26 @@
 <p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Logigramme</p>
 <div class="atelier">
 <h2>🔀 Atelier Logigramme &amp; simulateur</h2>
-<p class="consigne">Glissez les symboles dans les cases (ou cliquez un symbole puis une case), puis lancez un scénario : la maquette s'anime et exécute votre logigramme.</p>
-<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Glissez un symbole dans chaque case vide.</li><li>Cliquez sur « Vérifier » pour contrôler l'ordre.</li><li>Essayez les trois scénarios : la maquette réagit à votre dessin.</li></ol></div></div>
-<div class="etapes"><span class="etape active">1. Choisir la mission</span><span class="etape">2. Glisser les symboles</span><span class="etape">3. Tester les scénarios</span></div>
-<div class="panneau"><h3>Mission</h3><div class="field" style="max-width:560px"><select id="mission">
+<p class="consigne">Choisissez le niveau, glissez les symboles dans les cases, puis lancez un scénario : la maquette du niveau s'anime et exécute votre logigramme.</p>
+<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Choisissez le niveau : symboles attendus et maquette changent.</li><li>Glissez un symbole dans chaque case vide.</li><li>Testez les trois scénarios : la maquette réagit à votre dessin.</li></ol></div></div>
+<div class="etapes"><span class="etape active">1. Choisir le niveau</span><span class="etape">2. Glisser les symboles</span><span class="etape">3. Tester les scénarios</span></div>
+<div class="panneau"><h3>Niveau</h3><div class="field" style="max-width:560px"><select id="mission">
 <option value="0">Niveau 1 — ☀️ Le store de terrasse</option>
 <option value="1">Niveau 2 — ❄️ Le réfrigérateur régulé</option>
 <option value="2">Niveau 3 — 🍲 Le four à micro-ondes</option>
-</select></div></div>
+</select></div><p id="mission-info" style="font-size:13px;color:#5B6B80;margin-top:8px"></p></div>
 <div class="panneau"><h3>Symboles disponibles</h3><div class="symboles" id="symboles"></div></div>
 <div class="panneau"><h3>Logigramme — 5 cases</h3><div class="grille-logi" id="grille"></div>
-<p style="font-size:12px;color:#5B6B80">Cliquez une case pour y placer le symbole sélectionné, ou cliquez une case remplie pour l'effacer.</p></div>
-<div class="panneau"><h3>Maquette animée</h3>
+<p style="font-size:12px;color:#5B6B80">Cliquez une case pour y placer le symbole sélectionné, ou glissez-le directement.</p></div>
+<div class="panneau"><h3>Maquette animée — <span id="maquette-nom">Store de terrasse</span></h3>
 <div class="scene" style="height:170px">
-  <div class="sol"></div>
-  <div class="rayon" id="rayon" style="top:32px"></div>
+  <div class="sol"></div><div class="rayon" id="rayon" style="top:32px"></div>
   <div id="maquette" class="objet store" style="left:38%;bottom:26px;font-size:54px">🪟</div>
   <div id="compresseur" class="objet compresseur" style="left:12%;bottom:30px;font-size:40px">❄️</div>
   <div id="micro" class="objet micro-onde" style="left:68%;bottom:30px;font-size:40px">🍲</div>
   <div id="etat" style="position:absolute;right:22px;top:18px;background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700">État : arrêt</div>
 </div>
-<div class="btn-row" style="margin-top:12px">
-<button class="btn small" data-scenario="0">Scénario 1 : soleil présent</button>
-<button class="btn sec small" data-scenario="1">Scénario 2 : soleil absent</button>
-<button class="btn sec small" data-scenario="2">Scénario 3 : consigne portée</button>
-</div>
+<div class="btn-row" style="margin-top:12px" id="scenarios"></div>
 <div class="resultat" id="journal" style="margin-top:12px">Choisissez un scénario pour exécuter le logigramme.</div>
 </div>
 <div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier le logigramme</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button><button class="btn sec" id="vider" type="button">↺ Vider</button></div>
@@ -48,54 +43,78 @@
 <script>
 (function(){
 'use strict';
-var symboles=['mesure : luminosité','variable : soleil','condition OUI/NON','action : ouvrir','action : fermer'];
-var attendus=[
- ['mesure : luminosité','condition OUI/NON','action : ouvrir','action : fermer','variable : soleil'],
- ['mesure : température','condition OUI/NON','action : démarrer','action : arrêter','variable : consigne'],
- ['mesure : porte','condition OUI/NON','action : cuire','action : arrêter','variable : temps']
+var SCENES=[
+ {nom:'Store de terrasse', info:'Niveau 1 : une condition simple (soleil / pas de soleil) commande l’ouverture du store.',
+  symboles:['mesure : luminosité','variable : soleil','condition OUI/NON','action : ouvrir','action : fermer'],
+  attendus:['mesure : luminosité','condition OUI/NON','action : ouvrir','action : fermer','variable : soleil'],
+  maquette:'store', scenarios:['☀️ Soleil présent','🌥️ Soleil absent','🔁 Nouvelle consigne'],
+  message:['Capteur : soleil détecté → condition vraie → store ouvert.','Capteur : soleil absent → condition fausse → store fermé.','La consigne change : la sortie bascule.']},
+ {nom:'Réfrigérateur régulé', info:'Niveau 2 : la température et la consigne déterminent le démarrage du compresseur, avec alarme de porte ouverte.',
+  symboles:['mesure : température','variable : consigne','condition OUI/NON','action : démarrer','action : arrêter'],
+  attendus:['mesure : température','condition OUI/NON','action : démarrer','action : arrêter','variable : consigne'],
+  maquette:'frigo', scenarios:['🚪 Porte ouverte','🌡️ Température trop haute','✅ Consigne atteinte'],
+  message:['Porte ouverte : alarme, le compresseur s’arrête.','Température au-dessus de la consigne : compresseur en marche.','Consigne atteinte : compresseur arrêté, froid maintenu.']},
+ {nom:'Four à micro-ondes', info:'Niveau 3 : dessinez le logigramme complet avec priorité à la sécurité de la porte et au temps restant.',
+  symboles:['mesure : porte','variable : temps','condition OUI/NON','action : cuire','action : arrêter'],
+  attendus:['mesure : porte','condition OUI/NON','action : cuire','action : arrêter','variable : temps'],
+  maquette:'four', scenarios:['🚪 Porte fermée + marche','⏱️ Temps écoulé','⚠️ Porte ouverte en cours'],
+  message:['Porte fermée et bouton pressé : cuisson autorisée.','Temps écoulé : la cuisson s’arrête.','Sécurité prioritaire : ouverture de la porte → arrêt immédiat.']}
 ];
-var choix=null, mission=0, cases=[], dragHelper=null;
+var mission=0, choix=null, cases=[], dragHelper=null;
 var pal=document.getElementById('symboles'), grille=document.getElementById('grille');
+function s(){return SCENES[mission];}
 function rendre(){
- pal.innerHTML='';symboles.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='symbole';b.textContent=s;b.dataset.s=s;pal.appendChild(b);});
- grille.innerHTML='';cases.forEach((v,i)=>{var c=document.createElement('button');c.type='button';c.className='case'+(v?' remplie':'');c.textContent=v||('Case '+(i+1));c.dataset.i=i;grille.appendChild(c);});
+ pal.innerHTML='';s().symboles.forEach(function(sym){var b=document.createElement('button');b.type='button';b.className='symbole';b.textContent=sym;b.dataset.s=sym;pal.appendChild(b);});
+ grille.innerHTML='';cases.forEach(function(v,i){var c=document.createElement('button');c.type='button';c.className='case'+(v?' remplie':'');c.textContent=v||('Case '+(i+1));c.dataset.i=i;grille.appendChild(c);});
  if(dragHelper)dragHelper.refresh();
 }
-dragHelper=Atelier.drag({
- source:'#symboles .symbole', target:'#grille .case',
- onDrop:function(src,dst){var i=+dst.dataset.i;cases[i]=src.dataset.s;choix=null;rendre();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Symbole « '+src.dataset.s+' » placé en case '+(i+1)+'.');}
-});
-pal.addEventListener('click',function(e){var b=e.target.closest('.symbole');if(b){choix=b.dataset.s;document.getElementById('verdict').textContent='Symbole sélectionné : '+choix+'. Cliquez sur une case.';}});
+dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case',onDrop:function(src,dst){
+ var i=+dst.dataset.i;cases[i]=src.dataset.s;choix=null;rendre();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Symbole « '+src.dataset.s+' » en case '+(i+1)+'.');
+}});
+pal.addEventListener('click',function(e){if(Atelier.justDragged())return;var b=e.target.closest('.symbole');if(b){choix=b.dataset.s;Atelier.toast('Symbole sélectionné : '+choix);}});
 grille.addEventListener('click',function(e){if(Atelier.justDragged())return;var c=e.target.closest('.case');if(!c)return;var i=+c.dataset.i;
- if(cases[i]&&!choix){cases[i]='';}
- else if(choix){cases[i]=choix;choix=null;}
- rendre();
+ if(cases[i]&&!choix){cases[i]='';}else if(choix){cases[i]=choix;choix=null;}
+ rendre();Atelier.marquerEtapes('.etape',2,true);
 });
-document.getElementById('mission').onchange=function(e){mission=+e.target.value;cases=['','','','',''];rendre();};
-document.getElementById('vider').onclick=function(){cases=['','','','',''];rendre();};
-document.getElementById('corriger').onclick=function(){cases=attendus[mission].slice();rendre();document.getElementById('verdict').textContent='Correction affichée (vue professeur).';};
-document.getElementById('verifier').onclick=function(){var a=attendus[mission],ok=cases.filter(Boolean).length===a.length;
+function chargerMission(){
+ var sc=s();cases=['','','','',''];choix=null;rendre();
+ document.getElementById('mission-info').textContent=sc.info;
+ document.getElementById('maquette-nom').textContent=sc.nom;
+ document.getElementById('verdict').textContent='';
+ document.getElementById('journal').textContent='Scénarios du niveau « '+sc.nom+' » prêts.';
+ var box=document.getElementById('scenarios');box.innerHTML='';
+ sc.scenarios.forEach(function(label,i){var b=document.createElement('button');b.type='button';b.className='btn small'+(i?' sec':'');b.dataset.scenario=i;b.textContent=label;box.appendChild(b);});
+ Array.prototype.forEach.call(box.querySelectorAll('[data-scenario]'),function(b){b.onclick=function(){jouer(+b.dataset.scenario);};});
+ ['maquette','compresseur','micro','rayon'].forEach(function(id){document.getElementById(id).style.display='none';});
+ if(sc.maquette==='store'){document.getElementById('maquette').style.display='';document.getElementById('rayon').style.display='';}
+ else if(sc.maquette==='frigo'){document.getElementById('compresseur').style.display='';}
+ else {document.getElementById('micro').style.display='';}
+ document.getElementById('etat').textContent='État : arrêt';
+ document.querySelectorAll('.etape').forEach(function(e,i){e.classList.toggle('active',i===0);e.classList.remove('fait');});
+}
+function jouer(scenario){
+ var sc=s(),maq=document.getElementById('maquette'),comp=document.getElementById('compresseur'),micro=document.getElementById('micro');
+ maq.classList.remove('ouvert');comp.classList.remove('vitesse');micro.classList.remove('lumineux');document.getElementById('rayon').classList.remove('visible');
+ var actif=true;
+ if(sc.maquette==='store'){
+  actif=scenario!==1;maq.textContent='🪟';maq.classList.toggle('ouvert',actif);document.getElementById('rayon').classList.toggle('visible',actif);
+ }
+ if(sc.maquette==='frigo'){actif=scenario===1;comp.classList.toggle('vitesse',actif);}
+ if(sc.maquette==='four'){actif=scenario===0;micro.classList.toggle('lumineux',actif);}
+ document.getElementById('etat').textContent='État : '+(actif?'ACTIF':'ARRÊT');
+ document.getElementById('journal').innerHTML='▶ '+sc.message[scenario];
+ Atelier.marquerEtapes('.etape',2,true);Atelier.toast(sc.message[scenario]);
+}
+document.getElementById('vider').onclick=function(){cases=['','','','',''];choix=null;rendre();};
+ProfAuth.proteger(document.getElementById('corriger'),'logigramme');
+document.getElementById('corriger').addEventListener('click',function(){cases=s().attendus.slice();rendre();document.getElementById('verdict').textContent='Correction affichée pour '+s().nom+' (vue professeur).';Atelier.toast('Correction chargée.');});
+document.getElementById('verifier').onclick=function(){var a=s().attendus,ok=cases.filter(Boolean).length===a.length;
  for(var i=0;i<a.length&&ok;i++)if((cases[i]||'').trim()!==a[i].trim())ok=false;
- document.getElementById('verdict').textContent=ok?'✅ Logigramme correct : les 5 symboles sont bien placés.':'⚠️ Logigramme incomplet ou incorrect. Comparez avec l’énoncé puis revérifiez.';
+ document.getElementById('verdict').textContent=ok?'✅ Logigramme correct pour « '+s().nom+' » : les 5 symboles sont bien placés.':'⚠️ Logigramme incomplet ou incorrect pour « '+s().nom+' ».';
  Atelier.toast(ok?'Logigramme validé !':'Logigramme à corriger.','avert');
  if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
 };
-Array.prototype.forEach.call(document.querySelectorAll('[data-scenario]'),function(b){
- b.onclick=function(){
-  var s=+b.dataset.scenario, actif=s!==1;
-  var maq=document.getElementById('maquette'), comp=document.getElementById('compresseur'), micro=document.getElementById('micro'), rayon=document.getElementById('rayon');
-  maq.textContent=mission===0?'🪟':mission===1?'🧊':'🍲';
-  maq.classList.toggle('ouvert',actif&&mission===0);
-  comp.classList.toggle('vitesse',actif&&mission===1);
-  micro.classList.toggle('lumineux',actif&&mission===2);
-  rayon.classList.toggle('visible',actif&&mission===0);
-  document.getElementById('etat').textContent='État : '+(actif?'ACTIF':'ARRÊT');
-  var msg=s===0?'Capteur : soleil détecté → condition vraie → action « ouvrir » exécutée.':s===1?'Capteur : soleil absent → condition fausse → action « fermer » exécutée.':'Consigne reçue : la condition change d’état, la sortie bascule.';
-  document.getElementById('journal').innerHTML='▶ '+msg;
-  Atelier.marquerEtapes('.etape',2,true);Atelier.toast(actif?'Action exécutée : '+msg:'Action inverse exécutée.');
- };
-});
-cases=['','','','',''];rendre();
-ProfAuth.proteger(document.getElementById('corriger'), 'logigramme');
+document.getElementById('mission').onchange=function(e){mission=+e.target.value;chargerMission();Atelier.toast('Niveau chargé : '+s().nom);};
+chargerMission();
 })();
 </script></body></html>

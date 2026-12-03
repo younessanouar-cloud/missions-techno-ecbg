@@ -10,6 +10,7 @@
   --rayon:14px; --ombre:0 4px 18px rgba(10,22,40,.08);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--encre);background:var(--fond);line-height:1.55}
 a{color:var(--bleu);text-decoration:none}
 a:hover{text-decoration:underline}

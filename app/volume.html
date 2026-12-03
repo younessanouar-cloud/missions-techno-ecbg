@@ -127,13 +127,17 @@ document.getElementById('animer').onclick=function(){
  document.getElementById('verdict').textContent='Assemblage en cours… le volume est recalculé à chaque pièce.';
 };
 document.getElementById('verifier').onclick=function(){
- var min=[2,3,1][mission]||2, ok=formes.length>=min;
+ var min=[2,3,2][mission]||2, ok=formes.length>=min;
  document.getElementById('verdict').textContent=ok?'✅ Mission réalisée : '+formes.length+' formes placées, volume calculé.':'⚠️ Ajoutez au moins '+min+' formes pour cette mission avant de vérifier.';
  Atelier.toast(ok?'Mission validée !':'Il manque des pièces.','avert');
  if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
 };
 document.getElementById('exemple').onclick=function(){
- formes=mission===2?[{type:'boite',l:30,p:25,h:4,x:10,y:10},{type:'cylindre',l:8,p:8,h:4,x:15,y:12}]:[{type:'boite',l:60,p:40,h:12,x:10,y:10},{type:'boite',l:40,p:30,h:8,x:70,y:20}];
+ formes=mission===2
+  ? [{type:'boite',l:30,p:25,h:4,x:10,y:10},{type:'cylindre',l:8,p:8,h:4,x:15,y:12}]
+  : mission===1
+   ? [{type:'boite',l:50,p:35,h:8,x:10,y:10},{type:'boite',l:50,p:10,h:45,x:10,y:45},{type:'boite',l:12,p:30,h:8,x:38,y:50}]
+   : [{type:'boite',l:60,p:40,h:12,x:10,y:10},{type:'boite',l:40,p:30,h:8,x:70,y:20}];
  dernierAjoute=formes.length-1;rendre();document.getElementById('verdict').textContent='Exemple chargé (vue professeur).';Atelier.toast('Exemple chargé.');
 };
 rendre();
