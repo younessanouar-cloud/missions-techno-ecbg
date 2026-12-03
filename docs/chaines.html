@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Chaînes — Collège ECBG</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=chaines">📚 Missions Chaînes</a><a href="index.html#ateliers">🎛️ Ateliers</a></nav>
+</div></header>
+<main class="wrap">
+<p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Chaînes de fonctionnement</p>
+<div class="atelier">
+<h2>⚡ Banc Chaînes de Fonctionnement</h2>
+<p class="consigne">Cliquez sur une case vide, puis sur un composant de la banque pour le placer. Vérifiez, puis observez la simulation des flux et calculez les grandeurs électriques.</p>
+
+<div class="panneau">
+<h3>Choix de la mission</h3>
+<div class="field" style="max-width:520px"><select id="mission">
+<option value="0">🟢 5e — La trottinette électrique urbaine</option>
+<option value="1">🔵 4e — La serre maraîchère automatisée</option>
+<option value="2">🟣 3e — Le portail coulissant solaire</option>
+</select></div>
+</div>
+
+<div class="panneau">
+<h3>Chaîne d'information : Acquérir → Traiter → Communiquer</h3>
+<div class="chaine" id="chaine-info"></div>
+<h3 style="margin-top:18px">Chaîne d'énergie : Alimenter → Distribuer → Convertir → Transmettre</h3>
+<div class="chaine" id="chaine-energie"></div>
+</div>
+
+<div class="panneau">
+<h3>Banque de composants</h3>
+<div class="banc" id="banque"></div>
+<p style="font-size:12px;color:#5B6B80;margin-top:10px">Astuce : cliquez une case puis un composant. Cliquez une case remplie pour la vider.</p>
+</div>
+
+<div class="panneau">
+<h3>Instruments de mesure</h3>
+<div class="capteurs">
+<div class="capteur"><label for="u">Tension U (V) — <span id="u-val">12</span></label><input id="u" type="range" min="1" max="48" value="12"></div>
+<div class="capteur"><label for="i">Intensité I (A) — <span id="i-val">2</span></label><input id="i" type="range" min="1" max="20" value="2"></div>
+<div class="capteur"><label for="t">Durée t (s) — <span id="t-val">60</span></label><input id="t" type="range" min="10" max="600" step="10" value="60"></div>
+</div>
+<div class="resultat" id="resultat">P = U × I = <b>24 W</b> · E = P × t = <b>1 440 J</b></div>
+</div>
+
+<div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier les chaînes</button><button class="btn sec" id="corriger" type="button">👁️ Afficher la correction (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
+<p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+</div>
+</main>
+<button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Chaînes de fonctionnement</footer>
+<script>
+(function(){
+'use strict';
+var missions=[
+ {info:['capteur de vitesse','microcontrôleur','moteur électrique'], energie:['batterie','variateur','moteur','roue']},
+ {info:['thermomètre','microcontrôleur','écran LCD'], energie:['batterie','relais',' résistance chauffante','ventilateur']},
+ {info:['cellule photovoltaïque','carte de commande','gyrophare'], energie:['panneau solaire','batterie','motoréducteur','portail']}
+];
+var banque=['capteur de vitesse','thermomètre','cellule photovoltaïque','microcontrôleur','carte de commande','variateur','relais','batterie','panneau solaire','moteur électrique','résistance chauffante','motoréducteur','écran LCD','gyrophare','roue','ventilateur','portail'];
+var selection=null, choice=0;
+var info=document.getElementById('chaine-info'), energie=document.getElementById('chaine-energie');
+function fabrique(box,labels,prefix){
+ box.innerHTML='';
+ labels.forEach(function(label,i){
+  if(i) {var f=document.createElement('span');f.className='fleche';f.textContent='→';box.appendChild(f);}
+  var b=document.createElement('button');b.type='button';b.className='boite';b.dataset.index=i;
+  b.dataset.prefix=prefix;b.dataset.attendu=missions[choice][prefix][i];
+  b.dataset.placeholder=label;b.textContent=label;box.appendChild(b);
+ });
+}
+function rendre(){fabrique(info,['Acquérir','Traiter','Communiquer'],'info');fabrique(energie,['Alimenter','Distribuer','Convertir','Transmettre'],'energie');
+ var bq=document.getElementById('banque');bq.innerHTML='';
+ banque.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='piece';b.textContent=p;b.dataset.piece=p;bq.appendChild(b);});
+ document.getElementById('verdict').textContent='';
+}
+document.addEventListener('click',function(e){
+ var boite=e.target.closest('.boite');
+ if(boite){
+  if(boite.classList.contains('active')){boite.classList.remove('active');return;}
+  document.querySelectorAll('.boite').forEach(function(x){x.classList.remove('active');});
+  if(boite.dataset.rempli){boite.dataset.rempli='';boite.textContent=boite.dataset.placeholder;boite.classList.remove('remplie','ok');}
+  else boite.classList.add('active');
+  return;
+ }
+ var piece=e.target.closest('.piece');
+ if(piece){
+  var cible=document.querySelector('.boite.active');
+  if(!cible){document.getElementById('verdict').textContent='Choisissez d’abord une case à remplir.';return;}
+  cible.dataset.rempli=piece.dataset.piece;cible.textContent=piece.dataset.piece;cible.classList.add('remplie');cible.classList.remove('ok','active');
+  document.getElementById('verdict').textContent='';
+  return;
+ }
+ document.querySelectorAll('.boite').forEach(function(x){x.classList.remove('active');});
+});
+function initialiser(){selection=null;rendre();}
+document.getElementById('mission').addEventListener('change',function(e){choice=parseInt(e.target.value,10);initialiser();});
+document.getElementById('effacer').addEventListener('click',initialiser);
+document.getElementById('corriger').addEventListener('click',function(){
+ document.querySelectorAll('.boite').forEach(function(b){
+  b.dataset.rempli=b.dataset.attendu;b.textContent=b.dataset.attendu;b.classList.add('remplie');
+ });
+ document.getElementById('verdict').textContent='Correction affichée : ce sont les réponses attendues pour cette mission.';
+});
+document.getElementById('verifier').addEventListener('click',function(){
+ var ok=0,total=0;
+ document.querySelectorAll('.boite').forEach(function(b){total++;var bon=(b.dataset.rempli||'').trim()===b.dataset.attendu.trim();if(bon){ok++;b.classList.add('ok');}else b.classList.remove('ok');});
+ document.getElementById('verdict').textContent=ok===total?'✅ Bravo ! Les deux chaînes sont correctes.':(ok+' réponses correctes sur '+total+'. Corrigez les cases en rouge logique puis revérifiez.');
+});
+['u','i','t'].forEach(function(id){
+ document.getElementById(id).addEventListener('input',function(){
+  var u=+document.getElementById('u').value,i=+document.getElementById('i').value,t=+document.getElementById('t').value;
+  document.getElementById('u-val').textContent=u;document.getElementById('i-val').textContent=i;document.getElementById('t-val').textContent=t;
+  document.getElementById('resultat').innerHTML='P = U × I = <b>'+(u*i)+' W</b> · E = P × t = <b>'+(u*i*t)+' J</b>';
+ });
+});
+initialiser();
+})();
+</script>
+</body></html>

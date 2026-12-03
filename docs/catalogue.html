@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue des 71 missions — Collège ECBG</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-badge" aria-hidden="true">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="index.html">🏠 Accueil</a>
+      <a href="catalogue.html" aria-current="page">📚 Les 71 missions</a>
+      <a href="index.html#ateliers">🎛️ Ateliers</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="fil-ariane"><a href="index.html">Accueil</a> › Catalogue des missions</p>
+  <div class="section-head"><div><span class="section-index">Catalogue</span><h1 style="margin:0;font-size:29px;color:#0A1628">Les 71 missions</h1><p>Recherchez, filtrez, ouvrez une fiche. Toutes les missions du site de référence sont présentes.</p></div></div>
+
+  <div class="toolbar" role="search">
+    <div class="field"><label for="q">Rechercher</label><input id="q" type="search" placeholder="Ex. trottinette, pare-feu, volume…" autocomplete="off"></div>
+    <div class="field"><label for="f-niveau">Niveau</label><select id="f-niveau"><option value="">Tous les niveaux</option><option value="5e">5e</option><option value="4e">4e</option><option value="3e">3e</option><option value="Niveau 1">Niveau 1 · Découverte</option><option value="Niveau 2">Niveau 2 · Réguler</option><option value="Niveau 3">Niveau 3 · Concevoir</option><option value="Cycle 4">Cycle 4 (série unique)</option></select></div>
+    <div class="field"><label for="f-iface">Atelier</label><select id="f-iface"><option value="">Tous les ateliers</option><option value="chaines">⚡ Chaînes</option><option value="blocs">🧩 Blocs</option><option value="reseau">🌐 Réseau</option><option value="logigramme">🔀 Logigramme</option><option value="volume">🧊 Volume 3D</option></select></div>
+    <div class="field"><label for="f-duree">Durée max.</label><select id="f-duree"><option value="">Toutes</option><option value="30">30 min</option><option value="45">45 min</option></select></div>
+    <div class="field"><span class="compteur" id="compteur" aria-live="polite">71 missions</span><button class="btn sec small" id="reset" type="button">Réinitialiser</button></div>
+  </div>
+
+  <div class="pills" aria-label="Filtres rapides niveau">
+    <button class="pill" type="button" data-niveau="">Toutes</button>
+    <button class="pill" type="button" data-niveau="5e">🟢 5e</button>
+    <button class="pill" type="button" data-niveau="4e">🔵 4e</button>
+    <button class="pill" type="button" data-niveau="3e">🟣 3e</button>
+    <button class="pill" type="button" data-niveau="Cycle 4">🧊 Série unique</button>
+  </div>
+
+  <div class="liste" id="liste" aria-live="polite"></div>
+</main>
+<button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Catalogue complet des missions technologie du cycle 4</footer>
+<script src="js/missions_data.js"></script>
+<script src="js/catalogue.js"></script>
+</body>
+</html>
