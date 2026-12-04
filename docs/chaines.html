@@ -62,6 +62,7 @@
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Chaînes de fonctionnement</footer>
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
+<script src="js/scenes_par_mission.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -142,6 +143,20 @@ Couleurs.surveiller({
   idBanque:'piece', idCible:'rempli',
   famille:function(el){return Couleurs.dans(el.dataset.placeholder || el.dataset.piece || el.textContent);}
 });
+/* Ouverture depuis une fiche mission : ?mission=N charge la scène de cette fiche. */
+(function(){
+  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+  var sm=(window.SCENES_MISSION||{})[id];
+  if(!sm||sm.atelier!=='chaines')return;
+  missions=[{info:sm.info,energie:sm.energie}];
+  PRESMES[0].info=sm.presentation;
+  choice=0;
+  var sel=document.getElementById('mission');
+  if(sel){
+    sel.innerHTML='';var o=document.createElement('option');o.value='0';
+    o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
+  }
+})();
 dragHelper=Atelier.drag({
  source:'#banque .piece',
  target:'.boite',

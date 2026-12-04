@@ -60,7 +60,7 @@
   $('m-correction').textContent = m.description;
   $('m-bareme').textContent = 'Total : ' + m.bareme + ' points. Répartir entre : lecture et compréhension de l’énoncé, reconstitution correcte, test et explication, rédaction de la conclusion.';
   var iface = ifaceDe(m.categorie);
-  $('m-atelier').href = iface[0];
+  $('m-atelier').href = iface[0] + '?mission=' + m.id;
   $('m-atelier').textContent = iface[1];
 
   function vue(prof) {

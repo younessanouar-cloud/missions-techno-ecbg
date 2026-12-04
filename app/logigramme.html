@@ -39,6 +39,7 @@
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Logigramme, cycle 4</footer>
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
+<script src="js/scenes_par_mission.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -75,6 +76,20 @@ Couleurs.surveiller({
   banque:'#symboles .symbole', cible:'#grille .case', racine:'#symboles, #grille',
   famille:function(el){return Couleurs.dans(el.dataset.s || el.textContent);}
 });
+/* Ouverture depuis une fiche mission : ?mission=N charge la scène de cette fiche. */
+(function(){
+  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+  var sm=(window.SCENES_MISSION||{})[id];
+  if(!sm||sm.atelier!=='logigramme')return;
+  var base=SCENES[sm.template]||SCENES[0];
+  SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
+  mission=0;
+  var sel=document.getElementById('mission');
+  if(sel){
+    sel.innerHTML='';var o=document.createElement('option');o.value='0';
+    o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
+  }
+})();
 dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case',onDrop:function(src,dst){
  var i=+dst.dataset.i;cases[i]=src.dataset.s;choix=null;rendre();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Symbole « '+src.dataset.s+' » en case '+(i+1)+'.');
 }});

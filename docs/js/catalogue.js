@@ -46,7 +46,7 @@
           '<span class="tag">🎯 ' + m.bareme + ' pts</span>' +
         '</div>' +
         '<div class="btn-row"><a class="btn small" href="mission.html?id=' + m.id + '">📄 Ouvrir la fiche</a>' +
-        (interfaceDe(m.categorie) ? '<a class="btn sec small" href="' + interfaceDe(m.categorie) + '.html">🎛️ Atelier</a>' : '') +
+        (interfaceDe(m.categorie) ? '<a class="btn sec small" href="' + interfaceDe(m.categorie) + '.html?mission=' + m.id + '">🎛️ Atelier</a>' : '') +
         '<a class="btn sec small" href="cours.html?mission=' + m.id + '">📘 Cours détaillé</a>' +
         '</div>';
       liste.appendChild(carte);

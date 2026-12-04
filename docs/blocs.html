@@ -46,6 +46,7 @@
 <footer class="site-footer"><strong>Centre ECBG</strong> — Studio de programmation par blocs</footer>
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
+<script src="js/scenes_par_mission.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -101,6 +102,20 @@ Couleurs.surveiller({
   idBanque:'id', idCible:'id', toutPositionne:true,
   famille:Couleurs.familleBloc
 });
+/* Ouverture depuis une fiche mission : ?mission=N charge la scène de cette fiche. */
+(function(){
+  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+  var sm=(window.SCENES_MISSION||{})[id];
+  if(!sm||sm.atelier!=='blocs')return;
+  var base=SCENES[sm.template]||SCENES[0];
+  SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
+  mission=0;
+  var sel=document.getElementById('mission');
+  if(sel){
+    sel.innerHTML='';var o=document.createElement('option');o.value='0';
+    o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
+  }
+})();
 dragHelper=Atelier.drag({
  source:'#palette .bloc-code, #sequence .bloc-code',
  target:'#sequence, #sequence .bloc-code',

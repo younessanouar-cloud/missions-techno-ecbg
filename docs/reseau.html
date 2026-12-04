@@ -43,6 +43,7 @@
 <footer class="site-footer"><strong>Centre ECBG</strong> — Simulateur réseau pédagogique</footer>
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
+<script src="js/scenes_par_mission.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -85,6 +86,20 @@ Couleurs.surveiller({
   cible:'#topologie .noeud', racine:'#topologie', positionne:false,
   famille:function(el){return Couleurs.dans(el.dataset.id);}
 });
+/* Ouverture depuis une fiche mission : ?mission=N charge la scène de cette fiche. */
+(function(){
+  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+  var sm=(window.SCENES_MISSION||{})[id];
+  if(!sm||sm.atelier!=='reseau')return;
+  var base=SCENES[sm.template]||SCENES[0];
+  SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
+  mission=0;
+  var sel=document.getElementById('mission');
+  if(sel){
+    sel.innerHTML='';var o=document.createElement('option');o.value='0';
+    o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
+  }
+})();
 Atelier.drag({source:'#topologie .noeud',target:'#topologie .noeud',onDrop:function(src,dst){
  if(src===dst)return;topo.insertBefore(src,dst);
  var ordre=Array.prototype.map.call(topo.querySelectorAll('.noeud'),function(n){return n.dataset.id;});
