@@ -109,6 +109,8 @@ Couleurs.surveiller({
   if(!sm||sm.atelier!=='blocs')return;
   var base=SCENES[sm.template]||SCENES[0];
   SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
+  /* L'ordre des blocs attendus dépend de l'énoncé de la fiche. */
+  if(sm.attendu)SCENES[0].attendu=sm.attendu;
   mission=0;
   var sel=document.getElementById('mission');
   if(sel){

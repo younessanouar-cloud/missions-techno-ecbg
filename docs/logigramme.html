@@ -83,6 +83,11 @@ Couleurs.surveiller({
   if(!sm||sm.atelier!=='logigramme')return;
   var base=SCENES[sm.template]||SCENES[0];
   SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
+  /* Les symboles et la maquette sont ceux de CETTE fiche, pas du niveau. */
+  if(sm.symboles){
+    SCENES[0].symboles=sm.symboles;SCENES[0].attendus=sm.attendus;
+    SCENES[0].maquette=sm.maquette;
+  }
   mission=0;
   var sel=document.getElementById('mission');
   if(sel){

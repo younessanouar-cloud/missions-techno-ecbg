@@ -149,6 +149,10 @@ Couleurs.surveiller({
   var sm=(window.SCENES_MISSION||{})[id];
   if(!sm||sm.atelier!=='chaines')return;
   missions=[{info:sm.info,energie:sm.energie}];
+  /* La banque doit contenir les composants de CETTE fiche, sinon l'élève
+     ne peut pas compléter les chaînes (mission 8 : photorésistance, moteur
+     tubulaire, tube d'enroulement… absents de la banque générique). */
+  if(sm.banque && sm.banque.length) banque=sm.banque;
   PRESMES[0].info=sm.presentation;
   choice=0;
   var sel=document.getElementById('mission');
