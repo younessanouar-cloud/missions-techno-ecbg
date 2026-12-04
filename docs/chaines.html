@@ -61,6 +61,7 @@
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Chaînes de fonctionnement</footer>
 <script src="js/drag.js"></script>
+<script src="js/couleurs.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -134,6 +135,13 @@ function appliquerMission(){
  ['u','i','t'].forEach(function(id){document.getElementById(id).dispatchEvent(new Event('input'));});
 }
 function initialiser(){selection=null;rendre();appliquerMission();document.querySelectorAll('.etape').forEach(function(e,i){e.classList.toggle('active',i===0);e.classList.remove('fait');});}
+/* Couleurs : famille dans la banque, vert menthe une fois posé, emplacement grisé.
+   L'observation du DOM couvre aussi le repli clic et la correction professeur. */
+Couleurs.surveiller({
+  banque:'#banque .piece', cible:'.boite', racine:'#banque, #chaine-info, #chaine-energie',
+  idBanque:'piece', idCible:'rempli',
+  famille:function(el){return Couleurs.dans(el.dataset.placeholder || el.dataset.piece || el.textContent);}
+});
 dragHelper=Atelier.drag({
  source:'#banque .piece',
  target:'.boite',

@@ -257,3 +257,30 @@ footer.site-footer strong{color:#fff}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+
+/* ============================================================
+   COULEURS DES MODULES — familles, positionné, banque utilisée (04/12)
+   ============================================================ */
+/* 1. Banque : liseré + bordure de la famille de fonction */
+.fam-coloriee{border-color:var(--fam-couleur,#9DB4D8)!important;box-shadow:inset 5px 0 0 var(--fam-couleur,#9DB4D8)}
+/* 2. Simulateur : vert menthe dès que le module est en place */
+.fam-coloriee.positionne,.positionne{
+  background:var(--menthe)!important;border-color:var(--menthe)!important;
+  color:#083F39!important;box-shadow:inset 5px 0 0 #0A6B4A!important;font-weight:800
+}
+/* 3. Banque : l'emplacement se grise quand le module est utilisé (réversible) */
+.utilise,.fam-coloriee.utilise{
+  background:#E9EDF3!important;border-color:#B8C2D0!important;color:#98A5B6!important;
+  box-shadow:none!important;opacity:.7;cursor:not-allowed
+}
+/* La validation professorale garde toujours la priorité sur le vert menthe */
+.boite.ok,.case.ok,.bloc-code.ok,.piece.ok{
+  background:#E7F8F1!important;border-color:#0E9F6E!important;color:#0A6B4A!important;
+  box-shadow:none!important;opacity:1
+}
+/* Réseau : sélection et attaquant restent lisibles malgré la couleur de famille */
+.noeud.selectionne:not(.attaquant){background:var(--bleu)!important;color:#fff!important;box-shadow:none!important}
+.noeud.attaquant{background:#FEECEC!important;border-color:#DC2626!important;color:#B91C1C!important;box-shadow:none!important}
+/* Volume : la forme déposée prend la couleur d'état via --fam-couleur */
+.vue3d g[data-type] polygon:first-of-type{fill:var(--fam-couleur,#3D7BFF);fill-opacity:.22;stroke:var(--fam-couleur,#2563EB)}
+.vue3d g[data-type] rect{fill:var(--fam-couleur,#2563EB);fill-opacity:.35;stroke:var(--fam-couleur,#0A1628)}

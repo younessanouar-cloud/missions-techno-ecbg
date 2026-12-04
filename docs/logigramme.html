@@ -38,6 +38,7 @@
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Logigramme, cycle 4</footer>
 <script src="js/drag.js"></script>
+<script src="js/couleurs.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -68,6 +69,12 @@ function rendre(){
  grille.innerHTML='';cases.forEach(function(v,i){var c=document.createElement('button');c.type='button';c.className='case'+(v?' remplie':'');c.textContent=v||('Case '+(i+1));c.dataset.i=i;grille.appendChild(c);});
  if(dragHelper)dragHelper.refresh();
 }
+/* mesure / variable / condition / action colorés dans la banque, vert menthe
+   une fois en case, emplacement grisé tant qu'il est utilisé. */
+Couleurs.surveiller({
+  banque:'#symboles .symbole', cible:'#grille .case', racine:'#symboles, #grille',
+  famille:function(el){return Couleurs.dans(el.dataset.s || el.textContent);}
+});
 dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case',onDrop:function(src,dst){
  var i=+dst.dataset.i;cases[i]=src.dataset.s;choix=null;rendre();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Symbole « '+src.dataset.s+' » en case '+(i+1)+'.');
 }});

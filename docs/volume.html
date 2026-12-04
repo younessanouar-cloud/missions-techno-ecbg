@@ -44,6 +44,7 @@
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier de modélisation volumique</footer>
 <script src="js/drag.js"></script>
+<script src="js/couleurs.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -60,6 +61,7 @@ function rendre(){
   var pts=(x+','+y+' '+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+prof)+','+(y-prof/2));
   var g=document.createElementNS(NS,'g');
   g.setAttribute('data-index',i);
+  g.setAttribute('data-type',f.type);
   if(i===dernierAjoute)g.setAttribute('class','forme-nouvelle');
   g.innerHTML='<polygon points="'+pts+'" fill="#3D7BFF" fill-opacity=".18" stroke="#2563EB" stroke-width="2"/>'+
    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#2563EB" fill-opacity=".35" stroke="#0A1628" stroke-width="2"/>'+
@@ -99,6 +101,13 @@ function ajouter(){var idx=formes.length;
  document.getElementById('verdict').textContent='Forme ajoutée. Volume recalculé.';
  Atelier.toast('Forme ajoutée : '+Math.round(vol(formes[idx]))+' mm³.');
 }
+/* Parallélépipède / cylindre colorés dans la banque, vert menthe dans la vue
+   3D, emplacement grisé tant qu'une forme de ce type est présente. */
+Couleurs.surveiller({
+  banque:'#palette-formes .piece', cible:'#vue g[data-type]', racine:'#palette-formes, #vue',
+  idBanque:'type', idCible:'type', toutPositionne:true,
+  famille:function(el){return Couleurs.dans(el.dataset.type);}
+});
 Atelier.drag({
  source:'#palette-formes .piece', target:'#vue',
  onDrop:function(src){

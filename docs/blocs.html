@@ -45,6 +45,7 @@
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Studio de programmation par blocs</footer>
 <script src="js/drag.js"></script>
+<script src="js/couleurs.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -93,6 +94,13 @@ function rendre(){
  seq.forEach(function(id,i){var b=blocs.filter(function(x){return x.id===id;})[0];var e=document.createElement('span');e.className='bloc-code '+b.c;e.dataset.id=id;e.textContent=(i+1)+'. '+b.t;zone.appendChild(e);});
  if(dragHelper)dragHelper.refresh();
 }
+/* Famille Scratch conservée dans la palette, vert menthe dans le programme,
+   emplacement grisé tant que le bloc est utilisé (réversible). */
+Couleurs.surveiller({
+  banque:'#palette .bloc-code', cible:'#sequence .bloc-code', racine:'#palette, #sequence',
+  idBanque:'id', idCible:'id', toutPositionne:true,
+  famille:Couleurs.familleBloc
+});
 dragHelper=Atelier.drag({
  source:'#palette .bloc-code, #sequence .bloc-code',
  target:'#sequence, #sequence .bloc-code',

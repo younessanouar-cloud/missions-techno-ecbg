@@ -42,6 +42,7 @@
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Simulateur réseau pédagogique</footer>
 <script src="js/drag.js"></script>
+<script src="js/couleurs.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -77,6 +78,13 @@ function rendre(){
  });
  selectionner(selection);
 }
+/* Pas de banque séparée ici : chaque équipement garde la couleur de son rôle
+   (terminal, commutateur, routeur, serveur, attaquant). La sélection et
+   l'attaquant restent prioritaires via le CSS. */
+Couleurs.surveiller({
+  cible:'#topologie .noeud', racine:'#topologie', positionne:false,
+  famille:function(el){return Couleurs.dans(el.dataset.id);}
+});
 Atelier.drag({source:'#topologie .noeud',target:'#topologie .noeud',onDrop:function(src,dst){
  if(src===dst)return;topo.insertBefore(src,dst);
  var ordre=Array.prototype.map.call(topo.querySelectorAll('.noeud'),function(n){return n.dataset.id;});
