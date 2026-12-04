@@ -58,13 +58,25 @@
  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Logigramme',info:'',symboles:[],attendus:[]};
  var sc=(window.LOGI_SCENES||{})[id]||{maquette:'store',titre:sm.nom,icone:'🔀',scenarios:[],messages:[],fleches:false,cases:5};
- var cases=new Array(sc.cases||5).fill(''), valides={}, dragHelper=null;
+ var cases=new Array(nbCases()).fill(''), valides={}, dragHelper=null;
  var $=function(x){return document.getElementById(x);};
  function lg(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ function nbCases(){return (sm.symboles||[]).length||sc.cases||5;}
+ function normaliser(t){return String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+ function reinitialiserScenarios(){valides={};rendreScenarios();}
 
+ function ordreMelange(n){
+  var idx=[],graine=((id||1)*2654435761)%4294967296;
+  function rnd(){graine=(graine*1103515245+12345)%2147483648;return graine/2147483648;}
+  for(var i=0;i<n;i++)idx.push(i);
+  for(var k=n-1;k>0;k--){var t=Math.floor(rnd()*(k+1)),tmp=idx[k];idx[k]=idx[t];idx[t]=tmp;}
+  if(n>1&&idx.every(function(v,i){return v===i;}))idx.push(idx.shift());
+  return idx;
+ }
  function rendreSymboles(){
-  $('symboles').innerHTML=(sm.symboles||[]).map(function(s,i){
-    return '<button type="button" class="symbole" data-i="'+i+'">'+lg(s)+'</button>';
+  var ordre=ordreMelange((sm.symboles||[]).length);
+  $('symboles').innerHTML=ordre.map(function(orig){
+    return '<button type="button" class="symbole" data-i="'+orig+'">'+lg((sm.symboles||[])[orig])+'</button>';
   }).join('');
   $('symboles').querySelectorAll('.symbole').forEach(function(b){
     b.onclick=function(){if(window.Atelier&&Atelier.justDragged())return;poser(+this.dataset.i);};
@@ -73,7 +85,7 @@
  }
  function poser(i){
   var j=cases.indexOf('');if(j<0)return;
-  cases[j]=(sm.symboles||[])[i]||'';rendreGrille();Atelier.marquerEtapes('.etape',1,true);
+  cases[j]=(sm.symboles||[])[i]||'';reinitialiserScenarios();rendreGrille();Atelier.marquerEtapes('.etape',1,true);
  }
  function rendreGrille(){
   var html='';
@@ -82,7 +94,7 @@
     html+='<div class="case-logi'+(v?' remplie':'')+'" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'+lg(v||'Case '+(i+1))+'</div>';
   });
   $('grille').innerHTML=html;
-  $('grille').querySelectorAll('.case-logi').forEach(function(c){c.onclick=function(){cases[+this.dataset.i]='';rendreGrille();};});
+  $('grille').querySelectorAll('.case-logi').forEach(function(c){c.onclick=function(){cases[+this.dataset.i]='';reinitialiserScenarios();rendreGrille();};});
   if(dragHelper)dragHelper.refresh();
  }
  function rendreScenarios(){
@@ -95,23 +107,27 @@
   var s=sc.scenarios[i];
   if(!s)return;
   remettreMaquette();
-  var condition=cases.filter(function(c){return c&&c.indexOf('condition')>=0;})[0];
-  var action=cases.filter(function(c){return c&&c.indexOf('action')>=0;})[0];
-  var mesure=cases.filter(function(c){return c&&c.indexOf('mesure')>=0;})[0];
-  var ok=!!(condition&&action&&mesure);
+  var att=sm.attendus||[];
+  var ordreOK=att.length===cases.length&&cases.every(function(c,k){return c===att[k];});
+  var cible=normaliser(s.action||'');
+  var actionOK=false;
+  if(ordreOK&&cible){
+   for(var k=0;k<cases.length;k++){
+    if(normaliser(cases[k]).indexOf(cible)>=0){actionOK=true;break;}
+   }
+  }
+  var ok=ordreOK&&(!cible||actionOK);
   var msg=(sc.messages||[])[i]||s.nom;
-  $('journal').innerHTML+='\n'+lg(s.nom)+' → '+(ok?'✅ logigramme complet':'❌ il manque mesure / condition / action');
+  $('journal').innerHTML+='\n'+lg(s.nom)+' → '+(ok?'✅ logigramme correct pour ce scénario':'❌ il manque la mesure, la variable, la condition ou l’action « '+lg(s.action||'')+' »');
   if(ok){
-    valides[i]=true;
-    $('etat-maquette').textContent=msg;
-    $('maquette').classList.add('actif');
-    $('objet-maquette').textContent=sc.icone||'🏠';
-    var cls=(s.action||'').replace(/[^a-z]/gi,'');
-    $('etat-maquette').textContent=msg+' — action : '+s.action;
-    Atelier.toast('Scénario validé : '+s.action,'ok');
+   valides[i]=true;
+   $('maquette').classList.add('actif');
+   $('objet-maquette').textContent=sc.icone||'🏠';
+   $('etat-maquette').textContent=msg+' — action : '+s.action;
+   Atelier.toast('Scénario validé : '+s.action,'ok');
   } else {
-    $('etat-maquette').textContent='Logigramme incomplet — action non déclenchée.';
-    Atelier.toast('Placez une mesure, une condition et une action.','avert');
+   $('etat-maquette').textContent='Logigramme incomplet — action non déclenchée.';
+   Atelier.toast('Le scénario ne correspond pas au logigramme placé.','avert');
   }
   rendreScenarios();Atelier.marquerEtapes('.etape',2,true);
  }
@@ -126,7 +142,7 @@
   else Atelier.toast('Logigramme incomplet.','avert');
  }
  function reset(){
-  cases=new Array(sc.cases||5).fill('');valides={};
+  cases=new Array(nbCases()).fill('');valides={};
   $('journal').textContent='Placez les symboles, puis lancez un scénario.';$('verdict').textContent='';
   remettreMaquette();rendreGrille();rendreScenarios();
  }
@@ -136,15 +152,18 @@
  };
  dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case-logi',onDrop:function(src,dst){
    var i=+dst.dataset.i, j=+(src.dataset.i||0);
-   cases[i]=(sm.symboles||[])[j]||'';rendreGrille();Atelier.marquerEtapes('.etape',1,true);
+   cases[i]=(sm.symboles||[])[j]||'';reinitialiserScenarios();rendreGrille();Atelier.marquerEtapes('.etape',1,true);
  }});
- $('titre-grille').textContent='Logigramme — '+(sc.cases||5)+' cases'+(sc.fleches?' avec flèches':'');
+ $('titre-grille').textContent='Logigramme — '+nbCases()+' cases'+(sc.fleches?' avec flèches':'');
  $('mission-info').textContent=sm.info||sc.titre;
- $('vider-cases').onclick=function(){cases=new Array(sc.cases||5).fill('');rendreGrille();};
+ $('vider-cases').onclick=function(){cases=new Array(nbCases()).fill('');reinitialiserScenarios();rendreGrille();};
  $('verifier').onclick=verifier;$('effacer').onclick=reset;
  $('corriger').onclick=function(){
-  cases=(sm.attendus||[]).slice();rendreGrille();
-  $('verdict').textContent='Correction affichée : '+sc.titre+' — '+((sc.scenarios||[]).length)+' scénarios à relancer.';
+  cases=(sm.attendus||[]).slice();valides={};
+  $('journal').textContent='Correction professeur — les scénarios sont rejoués sur la maquette.';
+  remettreMaquette();rendreGrille();
+  (sc.scenarios||[]).forEach(function(s,i){jouer(i);});
+  $('verdict').textContent='Correction affichée : '+sc.titre+' — '+((sc.scenarios||[]).length)+' scénarios validés.';
  };
  rendreSymboles();rendreGrille();rendreScenarios();remettreMaquette();
  Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:sm.niveau||'',categorie:sm.categorie||''});

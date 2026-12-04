@@ -162,3 +162,28 @@ window.BLOCS_SCENES = {
     effects: "La voiture applique une hiérarchie de priorités : piéton, feu, puis obstacle."
   }
 };
+
+/* Maquettes par mission : rôles affichés dans la scène animée (voir ROLES dans blocs.html). */
+window.BLOCS_MAQUETTES = {
+  22: ["feu","voiture","pieton","passage"],
+  23: ["lampe","personne"],
+  24: ["moteur","tapis","caissiere","article"],
+  25: ["barriere","voiture","feu"],
+  26: ["ventilateur","plante","thermometre"],
+  27: ["essuieglace","parebrise"],
+  28: ["balance","trappe"],
+  29: ["voyant","personne"],
+  30: ["barriere","afficheur","voiture"],
+  31: ["canette","afficheur","trappe"],
+  32: ["sirene","porte"],
+  33: ["radiateur","climatiseur","thermometre"],
+  34: ["portail","voiture","voyant"],
+  35: ["lampe","personne"],
+  36: ["vanne","plante"],
+  37: ["robot","ligne"],
+  38: ["coffre","sirene"],
+  39: ["cabine"],
+  40: ["drone","colis"],
+  41: ["batterie","voiture"],
+  42: ["voiture","pieton","feu"]
+};

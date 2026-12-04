@@ -13,7 +13,10 @@
 .noeud-card.type-borne{border-radius:50%}
 .noeud-card.casse{border-color:#F59E0B;background:#FFFBEB}
 .noeud-card small{display:block;font-weight:500;opacity:.8;margin-top:3px;font-size:10px}
+.noeud-card .role-select{margin-top:6px;width:100%;font-size:11px;border-radius:6px;border:1px solid #B8C6DA;padding:3px;font-weight:700}
+.noeud-card.selectionne .role-select{color:#14213A}
 .lien-item{display:inline-flex;align-items:center;gap:4px;background:#EDF3FF;color:#1A237E;border-radius:999px;padding:4px 9px;font-size:11px;margin:3px}
+.lien-item .type-select{font-size:11px;border-radius:6px;border:1px solid #B8C6DA;padding:2px 4px;font-weight:700;color:#14213A}
 .lien-item.casse{background:#FEECEC;color:#B91C1C;cursor:pointer}
 .regle-ligne{display:flex;gap:7px;align-items:center;margin:6px 0;font-size:12px}
 .regle-ligne select,.regle-ligne input{border:1px solid #B8C6DA;border-radius:7px;padding:5px 7px;font-size:12px}
@@ -21,6 +24,12 @@
 .terminal .ok{color:#2DD4BF}.terminal .ko{color:#FCA5A5}.terminal .info{color:#FFD166}
 .json{background:#0A1628;color:#2DD4BF;border-radius:10px;padding:12px;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap}
 .cadenas{font-size:22px}
+.extra-ligne{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:7px 0;font-size:12px;font-weight:700}
+.extra-ligne input,.extra-ligne select{border:1px solid #B8C6DA;border-radius:7px;padding:5px 7px;font-size:12px;font-weight:600}
+.extra-ligne input[type=text]{width:190px}
+.mdp-indice{font-size:11px;font-weight:600;line-height:1.7;margin-top:4px}
+.mdp-indice span{display:inline-block;margin-right:9px}
+.mdp-indice .faux{color:#B91C1C}.mdp-indice .vrai{color:#047857}
 </style>
 </head>
 <body>
@@ -32,7 +41,7 @@
  <h1>🌐 Simulateur Réseau — mission</h1>
  <p class="consigne" id="mission-info">Ouvrez une mission depuis sa fiche.</p>
  <div class="etapes"><span class="etape active">1. Observer la topologie</span><span class="etape">2. Configurer</span><span class="etape">3. Tester et valider</span></div>
- <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Cliquez sur un équipement pour modifier son adresse IP, son masque, sa passerelle ou son DNS.</li><li>Réparez les liens coupés et choisissez les règles du pare-feu.</li><li>Lancez un ping, un tracert ou une requête selon la mission, puis vérifiez.</li></ol></div></div>
+ <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Identifiez chaque équipement (menu sous la carte) et, si la mission le demande, le type de chaque liaison.</li><li>Cliquez sur un équipement pour modifier son adresse IP, son masque, sa passerelle ou son DNS, puis appliquez.</li><li>Réparez les liens coupés, réglez le pare-feu et les options demandées (protocole, API, mot de passe, JSON).</li><li>Lancez le ou les tests demandés (ping, tracert, HTTP, API, attaque) puis vérifiez la mission.</li></ol></div></div>
 
  <div class="panneau"><h3>Topologie de la mission</h3><div class="topologie" id="topologie"></div>
   <div id="liens" style="margin-top:8px"></div></div>
@@ -47,13 +56,13 @@
  </div>
  <div class="panneau"><h3>Règles du pare-feu / services</h3><div id="regles"></div>
   <div class="btn-row" style="margin-top:8px"><button class="btn sec small" id="ajouter-regle" type="button">＋ Ajouter une règle</button></div></div>
+ <div class="panneau"><h3>Options de la mission</h3><div id="options-http"></div></div>
  <div class="panneau"><h3>Outils de test</h3>
   <div class="btn-row"><button class="btn small" id="ping" type="button">📡 Ping / tester</button>
    <button class="btn sec small" id="tracert" type="button">🧭 Tracert (sauts)</button>
    <button class="btn sec small" id="http" type="button">🌍 Requête HTTP/HTTPS</button>
    <button class="btn sec small" id="api" type="button">🔌 API GET/POST</button>
    <button class="btn sec small" id="attaque" type="button">⚠️ Tester une attaque SSH</button></div>
-  <div id="options-http" style="margin-top:10px"></div>
   <div class="terminal" id="terminal" style="margin-top:10px">Terminal prêt.</div>
   <div id="resultat-api" style="margin-top:10px"></div>
  </div>
@@ -78,29 +87,67 @@
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Réseau',info:''};
  var sc=(window.RESEAU_SCENES||{})[id]||{
    titre:sm.nom,noeuds:[{id:'poste',nom:'🖥️ Poste',type:'poste',ip:'192.168.10.10',masque:'255.255.255.0',passerelle:'192.168.10.1',dns:''}],
-   liens:[],regles:[],objectif:sm.info||'',attendu:{cible:'192.168.10.10',masque:'255.255.255.0',passerelle:'192.168.10.1'}
+   liens:[],regles:[],objectif:sm.info||'',attendu:{cible:'192.168.10.10'}
  };
- var noeuds=sc.noeuds.map(function(n){return Object.assign({},n);});
- var liens=sc.liens.map(function(l){return {type:l,casse:l==='cassé'};});
- var regles=sc.regles.map(function(r){return Object.assign({},r);});
- var selection=0, attaqueOK=false, pingOK=false, httpOK=false, apiOK=false;
+ var att=sc.attendu||{};
+ var ROLE_LABEL={poste:'Poste',commutateur:'Commutateur',routeur:'Routeur',borne:'Borne Wi-Fi',serveur:'Serveur'};
+ var TYPE_LABEL={RJ45:'Câble RJ45',WiFi:'Ondes radio (WiFi)',fibre:'Fibre optique'};
+ var noeuds=[], liens=[], regles=[], selection=0;
+ var tests={ping:false,tracert:false,http:{},api:false,attaque:false};
+ var httpResult=false, apiResult=false, extras={mdp:'',alertes:'',cle:''};
  var $=function(x){return document.getElementById(x);};
  function lg(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ function ipValide(v){return /^\d{1,3}(\.\d{1,3}){3}$/.test(String(v||''));}
 
+ function initLiens(){
+  return (sc.liens||[]).map(function(l){
+   if(typeof l==='string') return {type:(l==='cassé'?'RJ45':l),label:'',casse:(l==='cassé')};
+   return {type:l.type||'RJ45',label:l.label||'',casse:!!l.casse};
+  });
+ }
+ function initNoeuds(){return (sc.noeuds||[]).map(function(n){return Object.assign({},n);});}
+ function initRegles(){return (sc.regles||[]).map(function(r){return Object.assign({},r);});}
+
+ /* ---------- Topologie ---------- */
  function rendreNoeuds(){
   $('topologie').innerHTML=noeuds.map(function(n,i){
-    return '<div class="noeud-card type-'+lg(n.type)+(i===selection?' selectionne':'')+(n.type==='attaquant'?' attaquant':'')+(n.casse?' casse':'')+'" data-i="'+i+'">'+
-      lg(n.nom)+'<small>'+lg(n.ip||'—')+'</small></div>';
+   var t=n.role||n.type||'poste';
+   var cls='noeud-card type-'+lg(t)+(i===selection?' selectionne':'')+(n.type==='attaquant'?' attaquant':'')+(n.casse?' casse':'');
+   var sel='';
+   if(att.roles){
+    var opts=['<option value="">— rôle ? —</option>'].concat(Object.keys(ROLE_LABEL).map(function(r){
+     return '<option value="'+r+'"'+((n.role||'')===r?' selected':'')+'>'+ROLE_LABEL[r]+'</option>';
+    })).join('');
+    sel='<select class="role-select" data-role="'+i+'" aria-label="Rôle de l’équipement">'+opts+'</select>';
+   }
+   return '<div class="'+cls+'" data-i="'+i+'">'+lg(n.nom)+'<small>'+lg(n.ip||'—')+'</small>'+sel+'</div>';
   }).join('<span class="lien">—</span>');
   $('topologie').querySelectorAll('.noeud-card').forEach(function(el){
-    el.onclick=function(){selection=+this.dataset.i;rendreNoeuds();rendreChamps();};
+   el.onclick=function(ev){
+    if(ev.target&&ev.target.closest&&ev.target.closest('.role-select'))return;
+    selection=+this.dataset.i;rendreNoeuds();rendreChamps();
+   };
   });
+  $('topologie').querySelectorAll('.role-select').forEach(function(el){
+   el.onclick=function(ev){ev.stopPropagation();};
+   el.onchange=function(){noeuds[+this.dataset.role].role=this.value;};
+  });
+  rendreLiens();
+ }
+ function rendreLiens(){
   $('liens').innerHTML=liens.map(function(l,i){
-    return '<span class="lien-item'+(l.casse?' casse':'')+'" data-i="'+i+'">'+(l.casse?'🔌 Câble débranché (cliquer pour rebrancher)':lg(l.type))+'</span>';
+   if(l.casse) return '<span class="lien-item casse" data-i="'+i+'">🔌 '+(l.label?lg(l.label)+' — ':'')+'câble débranché (cliquer pour rebrancher)</span>';
+   var type = att.types
+     ? '<select class="type-select" data-type="'+i+'" aria-label="Type de la liaison '+i+'"><option value="">— type ? —</option>'+
+       Object.keys(TYPE_LABEL).map(function(tp){return '<option value="'+tp+'"'+(l.type===tp?' selected':'')+'>'+TYPE_LABEL[tp]+'</option>';}).join('')+'</select>'
+     : lg(TYPE_LABEL[l.type]||l.type);
+   return '<span class="lien-item">'+(l.label?lg(l.label)+' — ':'')+type+'</span>';
   }).join('');
   $('liens').querySelectorAll('.casse').forEach(function(el){el.onclick=function(){liens[+this.dataset.i].casse=false;log('🔌 Câble rebranché.','ok');rendreNoeuds();};});
+  $('liens').querySelectorAll('.type-select').forEach(function(el){el.onchange=function(){liens[+this.dataset.type].type=this.value;};});
  }
 
+ /* ---------- Configuration ---------- */
  function rendreChamps(){
   var n=noeuds[selection]||{};
   ['ip','masque','passerelle','dns'].forEach(function(k){$(k).value=n[k]||'';});
@@ -108,118 +155,264 @@
  function appliquer(){
   var n=noeuds[selection];if(!n)return;
   ['ip','masque','passerelle','dns'].forEach(function(k){n[k]=$(k).value.trim();});
-  log('Configuration appliquée à '+n.nom+'.','ok');
+  log('Configuration appliquée à '+n.nom+' : '+n.ip+' / '+n.masque+' / '+n.passerelle+' / '+n.dns,'ok');
   rendreNoeuds();Atelier.marquerEtapes('.etape',1,true);
  }
  function rendreRegles(){
   $('regles').innerHTML=regles.map(function(r,i){
-    return '<div class="regle-ligne"><span>Port</span><input type="number" value="'+lg(r.port)+'" data-r="'+i+'" data-k="port" style="width:75px">'+
-     '<select data-r="'+i+'" data-k="action"><option value="allow"'+(r.action==='allow'?' selected':'')+'>Autoriser</option><option value="block"'+(r.action==='block'?' selected':'')+'>Bloquer</option></select>'+
-     '<span>depuis</span><input type="text" value="'+lg(r.source)+'" data-r="'+i+'" data-k="source" style="width:110px">'+
-     '<button class="seq-btn" data-suppr="'+i+'">×</button></div>';
+   return '<div class="regle-ligne"><span>Port</span><input type="number" value="'+lg(r.port)+'" data-r="'+i+'" data-k="port" style="width:75px">'+
+    '<select data-r="'+i+'" data-k="action"><option value="allow"'+(r.action==='allow'?' selected':'')+'>Autoriser</option><option value="block"'+(r.action==='block'?' selected':'')+'>Bloquer</option></select>'+
+    '<span>depuis</span><input type="text" value="'+lg(r.source)+'" data-r="'+i+'" data-k="source" style="width:110px">'+
+    '<button class="seq-btn" data-suppr="'+i+'">×</button></div>';
   }).join('');
   $('regles').querySelectorAll('[data-r]').forEach(function(el){el.onchange=function(){regles[+this.dataset.r][this.dataset.k]=this.value;};});
   $('regles').querySelectorAll('[data-suppr]').forEach(function(el){el.onclick=function(){regles.splice(+this.dataset.suppr,1);rendreRegles();};});
  }
  function log(txt,classe){var t=$('terminal');t.innerHTML+='\n<span class="'+(classe||'info')+'">'+lg(txt)+'</span>';t.scrollTop=t.scrollHeight;}
 
- function cibleAtteinte(){
-  var c=sc.attendu.cible||'';
-  var present=noeuds.some(function(n){return n.casse===true;})||liens.some(function(l){return l.casse;});
-  if(present)return false;
-  var poste=noeuds[0]||{};
-  var bonMasque=(sc.attendu.masque===undefined||poste.masque===sc.attendu.masque);
-  var bonIP=(sc.attendu.ip===undefined||poste.ip===sc.attendu.ip);
-  var bonPasserelle=(sc.attendu.passerelle===undefined||poste.passerelle===sc.attendu.passerelle);
-  var bonDNS=(sc.attendu.dns===undefined||noeuds.some(function(n){return n.dns===sc.attendu.dns;}));
-  return bonMasque&&bonIP&&bonPasserelle&&bonDNS;
+ /* ---------- Attendus ---------- */
+ function ipsUniques(){
+  var set={},bad=false;
+  noeuds.forEach(function(n){if(!ipValide(n.ip))return;if(set[n.ip])bad=true;set[n.ip]=1;});
+  return !bad;
  }
-
- function ping(){
-  var ok=cibleAtteinte();
-  pingOK=ok;
-  log('📡 Ping vers '+(sc.attendu.cible||'serveur')+' :',ok?'ok':'ko');
-  for(var i=1;i<=4;i++)log('  Paquet '+i+' : '+(ok?'ttl=64 temps='+(1+i)+' ms':'délai dépassé'),ok?'ok':'ko');
-  log(ok?'✅ 4 paquets reçus, 0 % perdu.':'❌ 0 paquet reçu, 100 % perdu.',ok?'ok':'ko');
+ function noeudsOK(){
+  var attN=att.noeuds||{};
+  for(var key in attN){
+   var n=noeuds.filter(function(x){return x.id===key;})[0];
+   if(!n) return false;
+   for(var k in attN[key]) if(String(n[k]==null?'':n[k])!==String(attN[key][k])) return false;
+  }
+  var p=noeuds[0]||{};
+  if(att.ip!==undefined && p.ip!==att.ip) return false;
+  if(att.masque!==undefined && p.masque!==att.masque) return false;
+  if(att.passerelle!==undefined && p.passerelle!==att.passerelle) return false;
+  if(att.dns!==undefined && p.dns!==att.dns) return false;
+  if(att.unique && !ipsUniques()) return false;
+  return true;
  }
- function tracert(){
-  var hops=sc.hops||[noeuds[0]&&noeuds[0].passerelle,sc.attendu.cible].filter(Boolean);
-  hops.forEach(function(h,i){log((i+1)+'  '+(i?Math.round((i+1)*1.4):'<1')+' ms  '+h,'info');});
-  log('🧭 '+hops.length+' sauts jusqu\'à la cible.','ok');
+ function rolesOK(){
+  if(!att.roles)return true;
+  for(var key in att.roles){
+   var n=noeuds.filter(function(x){return x.id===key;})[0];
+   if(!n||n.role!==att.roles[key]) return false;
+  }
+  return true;
+ }
+ function cableOK(){
+  return !liens.some(function(l){return l.casse;}) && !noeuds.some(function(n){return n.casse;});
+ }
+ function liensOK(){
+  if(att.types){
+   for(var i=0;i<att.types.length;i++) if(String((liens[i]||{}).type||'')!==att.types[i]) return false;
+  }
+  if(att.liaisons!==undefined){
+   var n=liens.filter(function(l){return !l.casse;}).length;
+   if(n!==att.liaisons) return false;
+  }
+  return true;
  }
  function reglesOK(){
-  if(!sc.attendu.regles)return true;
-  return Object.keys(sc.attendu.regles).every(function(port){
-    var r=regles.filter(function(x){return String(x.port)===String(port);})[0];
-    return r&&r.action===sc.attendu.regles[port];
+  if(!att.regles)return true;
+  return Object.keys(att.regles).every(function(port){
+   var r=regles.filter(function(x){return String(x.port)===String(port);})[0];
+   return r&&r.action===att.regles[port];
   });
+ }
+ function communicationOK(){return cableOK()&&noeudsOK()&&rolesOK()&&liensOK();}
+
+ /* ---------- Outils ---------- */
+ function ping(){
+  var ok=communicationOK();
+  tests.ping=ok;
+  log('📡 Ping vers '+(att.cible||'serveur')+' :',ok?'ok':'ko');
+  if(ok && att.noeuds && att.noeuds.poste && att.noeuds.poste.dns)
+   log('🔎 Résolution DNS : '+att.cible+' → nom du serveur trouvé.','info');
+  for(var i=1;i<=4;i++)log('  Paquet '+i+' : '+(ok?'ttl=64 temps='+(1+i)+' ms':'délai dépassé'),ok?'ok':'ko');
+  log(ok?'✅ 4 paquets reçus, 0 % perdu.':'❌ 0 paquet reçu, 100 % perdu — vérifiez câbles, rôles, adresses et types de liaison.',ok?'ok':'ko');
+ }
+ function tracert(){
+  var hops=sc.hops||[noeuds[0]&&noeuds[0].passerelle,att.cible].filter(Boolean);
+  tests.tracert=communicationOK()&&(att.sauts==null||hops.length===att.sauts);
+  hops.forEach(function(h,i){log((i+1)+'  '+(i?Math.round((i+1)*1.4):'<1')+' ms  '+h,'info');});
+  if(!cableOK())log('❌ Câble débranché : le tracert ne peut pas sortir du poste.','ko');
+  else log('🧭 '+hops.length+' saut(s)'+(att.sauts!=null?' — attendu : '+att.sauts:'')+' jusqu’à '+att.cible+'.',tests.tracert?'ok':'ko');
+ }
+ function http(){
+  var choix=$('proto-http')?$('proto-http').value:'';
+  if(!choix){log('🌍 Choisissez d’abord un protocole (HTTP ou HTTPS).','ko');httpResult=false;return;}
+  var port=(choix==='https')?443:80;
+  tests.http[choix]=true;
+  httpResult=reglesOK()&&(att.port===undefined||String(port)===String(att.port));
+  log('🌍 Requête '+(choix==='https'?'HTTPS (443)':'HTTP (80)')+' → '+(att.cible||'serveur'),httpResult?'ok':'ko');
+  if(choix==='http'){
+   $('resultat-api').innerHTML='<div class="terminal">🔓 HTTP — paquet capturé : « utilisateur=demo ; mot de passe=azerty » circule EN CLAIR.</div>';
+   log('🔓 HTTP : n’importe quel espion du réseau lit le mot de passe.','ko');
+  }else{
+   var bloc='<div class="cadenas">🔒 HTTPS : données chiffrées — cadenas fermé, mot de passe illisible.</div>';
+   if(sc.json)bloc+='<div class="json" style="margin-top:8px">'+lg(JSON.stringify(sc.json,null,2))+'</div>';
+   $('resultat-api').innerHTML=bloc;
+   log(httpResult?'✅ Connexion sécurisée : le cadenas est fermé.':'❌ Connexion refusée par le pare-feu ou mauvais port.',httpResult?'ok':'ko');
+  }
+ }
+ function api(){
+  var meth=$('meth-api')?$('meth-api').value:'';
+  var ep=($('endpoint')?$('endpoint').value:'').trim();
+  apiResult=!!meth&&!!ep&&(!att.methode||meth===att.methode)&&(!att.endpoint||ep===att.endpoint);
+  log('🔌 '+meth+' '+ep+' → '+(att.cible||'API'),apiResult?'ok':'ko');
+  if(apiResult){
+   $('resultat-api').innerHTML='<div class="json">'+lg(JSON.stringify(sc.json||{temperature:21.5},null,2))+'</div>';
+   log('✅ 200 OK — réponse JSON reçue.','ok');
+  }else{
+   $('resultat-api').innerHTML='<div class="terminal">Réponse 404 / 405 — vérifiez la méthode et l’endpoint.</div>';
+   log('❌ Réponse 404 / 405 — vérifiez la méthode et l’endpoint.','ko');
+  }
  }
  function attaque(){
   var r=regles.filter(function(x){return String(x.port)==='22';})[0];
-  attaqueOK=!!(r&&r.action==='block');
-  log('⚠️ Tentative SSH (port 22) depuis 203.0.113.7 : '+(attaqueOK?'BLOQUÉE par le pare-feu.':'acceptée — faille !'),attaqueOK?'ok':'ko');
- }
- function http(){
-  var choix=$('proto-http')?$('proto-http').value:'https';
-  httpOK=(sc.attendu.port===undefined||String(choix==='https'?443:80)===String(sc.attendu.port))&&reglesOK();
-  log('🌍 Requête '+(choix==='https'?'HTTPS (443)':'HTTP (80)')+' → '+(sc.attendu.cible||'serveur'),httpOK?'ok':'ko');
-  log(httpOK?'✅ Connexion sécurisée — cadenas 🔒 affiché.':'❌ Connexion refusée ou non chiffrée.',httpOK?'ok':'ko');
-  $('resultat-api').innerHTML=httpOK?'<div class="cadenas">🔒 Données chiffrées — mot de passe protégé.</div>':'';
- }
- function api(){
-  var meth=$('meth-api')?$('meth-api').value:'GET';
-  var ep=($('endpoint')?$('endpoint').value:'').trim();
-  apiOK=(!sc.attendu.methode||meth===sc.attendu.methode)&&(!sc.attendu.endpoint||ep===sc.attendu.endpoint);
-  log('🔌 '+meth+' '+ep+' → '+(sc.attendu.cible||'API'),apiOK?'ok':'ko');
-  var cle=lg(sc.attendu.cle||'temperature'), val=lg(sc.attendu.alertes?sc.attendu.alertes+' alertes':'21,5');
-  $('resultat-api').innerHTML=apiOK
-    ? '<div class="json">{\\n  "'+cle+'": '+val+',\\n  "unite": "'+(sc.attendu.cle?'°C':'')+'"\\n}</div>'
-    : '<div class="terminal">Réponse 404 — vérifiez la méthode et l\'endpoint.</div>';
- }
- function options(){
-  if(id===48||id===50||id===51||id===52||id===54){
-    $('options-http').innerHTML='<label style="font-size:12px;font-weight:700">Protocole : </label><select id="proto-http"><option value="http">HTTP (80)</option><option value="https" selected>HTTPS (443)</option></select>';
-  }
-  if(id===53){
-    $('options-http').innerHTML='<label style="font-size:12px;font-weight:700">Méthode : </label><select id="meth-api"><option>GET</option><option>POST</option></select>'+
-      ' <label style="font-size:12px;font-weight:700">Endpoint : </label><input id="endpoint" value="/meteo" style="width:120px">';
-  }
+  tests.attaque=!!(r&&r.action==='block');
+  log('⚠️ Tentative SSH (port 22) depuis 203.0.113.7 : '+(tests.attaque?'BLOQUÉE par le pare-feu.':'acceptée — faille !'),tests.attaque?'ok':'ko');
  }
 
- function verifier(){
-  var ok=cibleAtteinte()&&reglesOK();
-  if(sc.attendu.attaque!==undefined&&sc.attaque===true)ok=ok&&attaqueOK;
-  if(sc.attendu.port!==undefined)ok=ok&&httpOK;
-  if(sc.attendu.methode!==undefined)ok=ok&&apiOK;
-  if(sc.attendu.sauts!==undefined)ok=ok&&pingOK;
-  $('verdict').textContent=ok?'✅ Mission réussie : la communication et les règles sont correctes.':'❌ Vérifiez la configuration, les liens et les règles avant de re-tester.';
-  if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Mission réseau validée !');}
-  else Atelier.toast('Mission non validée — utilisez les outils de test.','avert');
+ /* ---------- Options propres à la mission ---------- */
+ function options(){
+  var h='';
+  if(att.port!==undefined){
+   h+='<div class="extra-ligne"><label for="proto-http">Protocole :</label><select id="proto-http">'+
+      '<option value="">— choisir —</option>'+
+      '<option value="http">HTTP (80)</option><option value="https">HTTPS (443)</option></select></div>';
+  }
+  if(att.methode!==undefined||att.endpoint!==undefined){
+   h+='<div class="extra-ligne"><label for="meth-api">Méthode :</label><select id="meth-api">'+
+      '<option value="">— choisir —</option><option value="GET">GET</option><option value="POST">POST</option></select>'+
+      '<label for="endpoint">Endpoint :</label><input id="endpoint" type="text" value="" placeholder="/… (à écrire)" style="width:150px"></div>';
+  }
+  if(att.cle!==undefined){
+   var keys=Object.keys(sc.json||{temperature:0});
+   h+='<div class="extra-ligne"><label for="cle-json">Dans la réponse JSON, quelle clé contient la température ?</label><select id="cle-json">'+
+      '<option value="">— choisir —</option>'+keys.map(function(k){return '<option value="'+lg(k)+'">'+lg(k)+'</option>';}).join('')+'</select></div>';
+  }
+  if(att.alertes!==undefined){
+   h+='<div class="extra-ligne"><label for="nb-alertes">Nombre d’alertes dans le bilan JSON :</label><input id="nb-alertes" type="number" min="0" value="" style="width:80px"></div>';
+  }
+  if(att.mdpRobuste){
+   h+='<div class="extra-ligne"><label for="mdp">Mot de passe à tester :</label><input id="mdp" type="text" value="" placeholder="saisir un mot de passe" autocomplete="off"></div>'+
+      '<div class="mdp-indice" id="mdp-indice"></div>';
+  }
+  $('options-http').innerHTML=h||'<p class="consigne">Aucune option supplémentaire : configurez la topologie, les liens et le pare-feu.</p>';
+  if($('proto-http'))$('proto-http').onchange=function(){httpResult=false;};
+  if($('meth-api'))$('meth-api').onchange=function(){apiResult=false;};
+  if($('endpoint'))$('endpoint').oninput=function(){apiResult=false;};
+  if($('cle-json'))$('cle-json').onchange=function(){extras.cle=this.value;};
+  if($('nb-alertes'))$('nb-alertes').oninput=function(){extras.alertes=this.value;};
+  if($('mdp'))$('mdp').oninput=function(){extras.mdp=this.value;majIndiceMdp();};
+  majIndiceMdp();
  }
+ function mdpCriteres(v){
+  return [
+   {ok:String(v||'').length>=12, txt:'12 caractères'},
+   {ok:/[a-z]/.test(v)&&/[A-Z]/.test(v), txt:'majuscule + minuscule'},
+   {ok:/\d/.test(v), txt:'un chiffre'},
+   {ok:/[^A-Za-z0-9]/.test(v), txt:'un caractère spécial'}
+  ];
+ }
+ function mdpRobuste(v){return mdpCriteres(v).every(function(c){return c.ok;});}
+ function majIndiceMdp(){
+  var box=$('mdp-indice');if(!box)return;
+  if(!extras.mdp){box.innerHTML='';return;}
+  box.innerHTML=mdpCriteres(extras.mdp).map(function(c){return '<span class="'+(c.ok?'vrai':'faux')+'">'+(c.ok?'✔':'✘')+' '+c.txt+'</span>';}).join('');
+ }
+
+ /* ---------- Vérification ---------- */
+ function manques(){
+  var m=[];
+  if(!cableOK())m.push('un câble est encore débranché');
+  if(!noeudsOK())m.push('une adresse, un masque, une passerelle ou un DNS est incorrect');
+  if(att.unique && !ipsUniques())m.push('deux équipements partagent la même adresse IP');
+  if(!rolesOK())m.push('des rôles d’équipement restent à identifier');
+  if(!liensOK())m.push('des liaisons ou leurs types sont incorrects');
+  if(!reglesOK())m.push('les règles du pare-feu ne sont pas correctes');
+  if(att.ping && !tests.ping)m.push('lancez un ping réussi vers '+att.cible);
+  if(att.tracert && !tests.tracert)m.push('lancez un tracert complet jusqu’à la cible');
+  if(att.port!==undefined && !httpResult)m.push('testez le bon protocole (port '+att.port+')');
+  if(att.compare && !att.compare.every(function(p){return tests.http[p];}))m.push('comparez d’abord HTTP puis HTTPS');
+  if(att.methode!==undefined && !apiResult)m.push('méthode et endpoint de l’API incorrects');
+  if(att.cle!==undefined && extras.cle!==att.cle)m.push('identifiez la clé JSON qui contient la température');
+  if(att.mdpRobuste && !mdpRobuste(extras.mdp))m.push('le mot de passe ne respecte pas les 4 critères');
+  if(att.alertes!==undefined && String(extras.alertes)!==String(att.alertes))m.push('nombre d’alertes mal lu dans le JSON');
+  if(att.attaque && !tests.attaque)m.push('testez l’attaque SSH pour vérifier qu’elle est bloquée');
+  return m;
+ }
+ function verifier(){
+  var m=manques(), ok=m.length===0;
+  $('verdict').textContent=ok
+   ? '✅ Mission réussie : configuration, liaisons, règles et tests sont corrects.'
+   : '❌ Il reste '+m.length+' point(s) : '+m.slice(0,3).join(' · ')+(m.length>3?' …':'');
+  if(ok){
+   Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Mission réseau validée !');
+   if(att.roles){noeuds.forEach(function(n){if(att.roles[n.id])n.nom=ROLE_LABEL[att.roles[n.id]];});rendreNoeuds();}
+  }else Atelier.toast('Mission non validée — utilisez les outils de test.','avert');
+ }
+
+ /* ---------- Correction et réinitialisation ---------- */
  function corriger(){
-  var n=noeuds[0];n.ip=sc.attendu.ip||n.ip;n.masque=sc.attendu.masque||n.masque;
-  n.passerelle=sc.attendu.passerelle||n.passerelle;
-  if(sc.attendu.dns)n.dns=sc.attendu.dns;
-  if(sc.attendu.regles){regles=Object.keys(sc.attendu.regles).map(function(p){return {port:+p,action:sc.attendu.regles[p],source:'*'};});}
+  var attN=att.noeuds||{};
+  for(var key in attN){
+   var n=noeuds.filter(function(x){return x.id===key;})[0];
+   if(n)for(var k in attN[key])n[k]=attN[key][k];
+  }
+  var p=noeuds[0]||{};
+  if(att.ip!==undefined)p.ip=att.ip;
+  if(att.masque!==undefined)p.masque=att.masque;
+  if(att.passerelle!==undefined)p.passerelle=att.passerelle;
+  if(att.dns!==undefined)p.dns=att.dns;
+  if(att.unique&&!ipsUniques()){
+   var vus={};noeuds.forEach(function(n){if(!ipValide(n.ip))return;while(vus[n.ip]){var q=n.ip.split('.');q[3]=String(+q[3]+1);n.ip=q.join('.');}vus[n.ip]=1;});
+  }
+  if(att.roles)for(var r in att.roles){var nn=noeuds.filter(function(x){return x.id===r;})[0];if(nn)nn.role=att.roles[r];}
+  if(att.types)att.types.forEach(function(t,i){if(liens[i])liens[i].type=t;});
   liens.forEach(function(l){l.casse=false;});
   noeuds.forEach(function(n){n.casse=false;});
-  rendreNoeuds();rendreChamps();rendreRegles();
+  if(att.regles)regles=Object.keys(att.regles).map(function(port){return {port:+port,action:att.regles[port],source:'*'};});
+  if(att.mdpRobuste)extras.mdp='Mission-2026!ECBG';
+  if(att.alertes!==undefined)extras.alertes=String(att.alertes);
+  if(att.cle!==undefined)extras.cle=att.cle;
+  rendreNoeuds();rendreChamps();rendreRegles();options();
+  if($('proto-http')&&att.port!==undefined)$('proto-http').value=(String(att.port)==='443'?'https':'http');
+  if($('meth-api')&&att.methode)$('meth-api').value=att.methode;
+  if($('endpoint')&&att.endpoint)$('endpoint').value=att.endpoint;
+  if($('cle-json')&&att.cle)$('cle-json').value=att.cle;
+  if($('nb-alertes')&&att.alertes!==undefined)$('nb-alertes').value=att.alertes;
+  if($('mdp'))$('mdp').value=extras.mdp;
+  majIndiceMdp();
+  tests.ping=true;tests.tracert=true;tests.attaque=true;
+  tests.http={};if(att.compare)att.compare.forEach(function(p){tests.http[p]=true;});
+  if(att.port!==undefined)tests.http[String(att.port)==='443'?'https':'http']=true;
+  httpResult=att.port!==undefined;apiResult=att.methode!==undefined;
+  log('👁️ Correction affichée : '+sc.objectif,'info');
   $('verdict').textContent='Correction affichée : '+sc.objectif;
  }
  function reset(){
-  noeuds=sc.noeuds.map(function(n){return Object.assign({},n);});
-  liens=sc.liens.map(function(l){return {type:l,casse:l==='cassé'};});
-  regles=sc.regles.map(function(r){return Object.assign({},r);});
-  selection=0;pingOK=httpOK=apiOK=attaqueOK=false;
+  noeuds=initNoeuds();liens=initLiens();regles=initRegles();selection=0;
+  tests={ping:false,tracert:false,http:{},api:false,attaque:false};
+  httpResult=apiResult=false;extras={mdp:'',alertes:'',cle:''};
   $('terminal').textContent='Terminal prêt.';$('resultat-api').innerHTML='';$('verdict').textContent='';
-  rendreNoeuds();rendreChamps();rendreRegles();
+  rendreNoeuds();rendreChamps();rendreRegles();options();
  }
 
  window.ETAT_SCHEMA=function(){
   return 'Mission : '+sm.nom+'\n'+
-   noeuds.map(function(n){return n.nom+' — IP '+(n.ip||'—')+' / masque '+(n.masque||'—')+' / passerelle '+(n.passerelle||'—');}).join('\n')+'\n'+
-   'Règles : '+(regles.map(function(r){return 'port '+r.port+' '+r.action+' ('+r.source+')';}).join(', ')||'aucune')+'\n'+
-   'Liens : '+(liens.map(function(l){return l.casse?'câble débranché':l.type;}).join(', ')||'—');
+   noeuds.map(function(n){
+    return n.nom+(n.role?' ('+ROLE_LABEL[n.role]+')':'')+' — IP '+(n.ip||'—')+' / masque '+(n.masque||'—')+' / passerelle '+(n.passerelle||'—')+(n.dns?' / DNS '+n.dns:'');
+   }).join('\n')+'\n'+
+   'Liaisons : '+(liens.map(function(l,i){return (l.label?l.label+' : ':'')+(l.casse?'débranché':(TYPE_LABEL[l.type]||l.type));}).join(' · ')||'—')+'\n'+
+   'Pare-feu : '+(regles.map(function(r){return 'port '+r.port+' '+r.action+' ('+r.source+')';}).join(', ')||'aucune règle')+'\n'+
+   'Tests : ping '+(tests.ping?'OK':'à faire')+' · tracert '+(tests.tracert?'OK':'à faire')+
+     (att.port!==undefined?' · '+(String(att.port)==='443'?'HTTPS':'HTTP')+' '+(httpResult?'OK':'à faire'):'')+
+     (att.methode!==undefined?' · API '+(apiResult?'OK':'à faire'):'')+
+     (att.attaque?' · attaque '+(tests.attaque?'bloquée':'à tester'):'')+'\n'+
+   'Réponses : '+(att.cle!==undefined?'clé JSON = '+(extras.cle||'—'):'')+((att.alertes!==undefined)?(att.cle!==undefined?' · ':'')+'alertes = '+(extras.alertes||'—'):'')+
+     (att.mdpRobuste?' · mot de passe robuste = '+(mdpRobuste(extras.mdp)?'oui':'non'):'');
  };
 
  $('mission-info').textContent=sm.info||sc.objectif;
@@ -227,8 +420,8 @@
  $('http').onclick=http;$('api').onclick=api;$('attaque').onclick=attaque;
  $('verifier').onclick=verifier;$('effacer').onclick=reset;
  $('ajouter-regle').onclick=function(){regles.push({port:443,action:'allow',source:'*'});rendreRegles();};
- $('corriger').onclick=function(){corriger();};
- options();reset();
+ $('corriger').onclick=corriger;
+ reset();
  Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:sm.niveau||'',categorie:sm.categorie||''});
  ProfAuth.proteger($('corriger'),'reseau');
 })();

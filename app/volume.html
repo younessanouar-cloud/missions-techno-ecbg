@@ -101,32 +101,152 @@
   formes.push({type:type,l:type==='cylindre'?40:60,p:type==='cylindre'?40:40,h:type==='cylindre'?2.3:12,x:10,y:10,z:0,operation:'+',orientation:'debout',nom:type==='cylindre'?'Cylindre':'Parallélépipède'});
   rendreFormes();dessiner();Atelier.marquerEtapes('.etape',1,true);
  }
- function verifier(){
-  var o=sc.objectif||{}, ok=false, detail='';
-  if(o.dimension==='volume'){var v=Math.round(total()*100)/100;ok=Math.abs(v-(o.valeur||0))<=(o.tolerance||0.1);detail='volume '+v+' mm³ (attendu '+(o.valeur||0)+')';}
-  else if(o.dimension==='hauteur'){var h=Math.round(hauteur()*10)/10;ok=Math.abs(h-o.valeur)<=(o.tolerance||5);detail='hauteur '+h+' mm (attendu '+o.valeur+')';}
-  else if(o.dimension==='ecart'){
-    var pos=formes.filter(function(f){return f.operation!=='-';});
-    var e=pos.length>=2?Math.abs((pos[1].x||0)-((pos[0].x||0)+(pos[0].l||0))):0;
-    ok=Math.abs(e-o.valeur)<=(o.tolerance||0.5);detail='écart X '+Math.round(e*10)/10+' mm (attendu '+o.valeur+')';
+  function pos(){return formes.filter(function(f){return f.operation!=='-';});}
+  function neg(){return formes.filter(function(f){return f.operation==='-';});}
+  function prox(a,b,t){return Math.abs(a-b)<=(t==null?0.5:t);}
+  function centre(f,ax){return ax==='x'?f.x+f.l/2:f.y+f.p/2;}
+  function dans(f,g,t){t=t==null?0.5:t;return f.x>=g.x-t&&f.y>=g.y-t&&f.x+f.l<=g.x+g.l+t&&f.y+f.p<=g.y+g.p+t;}
+  function poses(){
+    var p=pos(),out=[];
+    p.forEach(function(a){p.forEach(function(b){
+      if(a===b)return;
+      if(prox(b.z,a.z+a.h,0.6)&&dans(b,a,0.6))out.push([a,b]);
+    });});
+    return out;
   }
-  else if(o.dimension==='epaisseur'){
-    var plus=formes.filter(function(f){return f.operation==='+';})[0], moins=formes.filter(function(f){return f.operation==='-';})[0];
-    var ep=plus&&moins?Math.round(((plus.l-moins.l)/2)*10)/10:0;
-    ok=Math.abs(ep-o.valeur)<=(o.tolerance||0.5);detail='épaisseur '+ep+' mm (attendue '+o.valeur+')';
+  function plusGros(liste){var m=null;liste.forEach(function(f){if(!m||f.l*f.p>m.l*m.p)m=f;});return m;}
+  var REGLES={
+    'deux-pieces':function(){var p=pos();return{ok:p.length===2,msg:'2 pièces en matière (obtenu '+p.length+')'};},
+    'cale-ronde':function(){var ok=pos().some(function(f){return f.type==='cylindre';});return{ok:ok,msg:'cale ronde (cylindre) '+(ok?'présente':'manquante')};},
+    'poteau-sur-base':function(){var ps=poses();return{ok:ps.length>0,msg:ps.length?'poteau posé sur la base':'poteau non posé sur la base'};},
+    'poteau-centre':function(){var ok=poses().some(function(pr){return prox(centre(pr[1],'x'),centre(pr[0],'x'),0.6)&&prox(centre(pr[1],'y'),centre(pr[0],'y'),0.6);});return{ok:ok,msg:'poteau '+(ok?'centré sur la base':'non centré sur la base')};},
+    'trois-pieces':function(){var p=pos();return{ok:p.length===3,msg:'3 pièces en matière (obtenu '+p.length+')'};},
+    'dossier-couche':function(){var ok=pos().some(function(f){return f.orientation==='couché';});return{ok:ok,msg:'dossier en couche '+(ok?'présent':'manquant')};},
+    'bords-occupes':function(){
+      var p=pos(),socle=plusGros(p);
+      if(!socle)return{ok:false,msg:'socle manquant'};
+      var dessus=p.filter(function(f){return f!==socle&&prox(f.z,socle.z+socle.h,0.6);});
+      var fond=dessus.some(function(f){return prox(f.y,socle.y,0.6);});
+      var avant=dessus.some(function(f){return prox(f.y+f.p,socle.y+socle.p,0.6);});
+      return{ok:fond&&avant,msg:'pièces sur les deux bords (fond '+(fond?'oui':'non')+', avant '+(avant?'oui':'non')+')'};
+    },
+    'disque':function(){var ok=pos().some(function(f){return f.type==='cylindre'&&prox(f.h,2.3,0.1);});return{ok:ok,msg:'disque à 2,3 mm d’épaisseur '+(ok?'ok':'manquant')};},
+    'oeillet':function(){
+      var p=pos(),n=neg(),d=p.filter(function(f){return f.type==='cylindre';})[0];
+      if(!d)return{ok:false,msg:'disque manquant'};
+      var h=n.filter(function(f){return f.type==='cylindre';})[0];
+      if(!h)return{ok:false,msg:'œillet (perçage) manquant'};
+      var ok=prox(centre(h,'x'),centre(d,'x'),0.6)&&prox(centre(h,'y'),centre(d,'y'),0.6);
+      return{ok:ok,msg:'œillet '+(ok?'centré sur le disque':'mal placé')};
+    },
+    'fente-20':function(){var ok=neg().some(function(f){return prox(f.l,20,0.5);});return{ok:ok,msg:'fente de 20 mm '+(ok?'ok':'manquante')};},
+    'trou-equidistant':function(){
+      var p=plusGros(pos()),n=neg();
+      if(!p)return{ok:false,msg:'plaque manquante'};
+      var slot=n.filter(function(f){return f.l>f.p;}).sort(function(a,b){return b.l-a.l;})[0];
+      var trou=n.filter(function(f){return f!==slot;})[0];
+      if(!slot||!trou)return{ok:false,msg:'fente ou trou de vis manquant'};
+      var dFente=Math.abs(trou.y-(slot.y+slot.p));
+      var dBord=Math.abs((p.y+p.p)-(trou.y+trou.p));
+      var ok=Math.abs(dFente-dBord)<=0.6&&dFente>0;
+      return{ok:ok,msg:'trou à '+Math.round(dFente*10)/10+' mm de la fente et '+Math.round(dBord*10)/10+' mm du bord'};
+    },
+    'parois-4':function(){
+      var cap=pos()[0],cav=neg()[0];
+      if(!cap||!cav)return{ok:false,msg:'capot ou cavité manquant'};
+      var g=[cav.x-cap.x,cap.x+cap.l-(cav.x+cav.l),cav.y-cap.y,cap.y+cap.p-(cav.y+cav.p)];
+      var ok=g.every(function(d){return prox(d,4,0.3);});
+      return{ok:ok,msg:'parois '+g.map(function(d){return Math.round(d*10)/10;}).join('/')+' mm (4 attendu)'};
+    },
+    'ouies':function(){
+      var cap=plusGros(pos()),n=neg();
+      if(!cap)return{ok:false,msg:'capot manquant'};
+      var cav=n.slice().sort(function(a,b){return (b.l*b.p*b.h)-(a.l*a.p*a.h);})[0];
+      var ouies=n.filter(function(f){return f!==cav;});
+      var avant=ouies.some(function(f){return prox(f.y,cap.y,0.6);});
+      var arriere=ouies.some(function(f){return prox(f.y+f.p,cap.y+cap.p,0.6);});
+      var centres=ouies.every(function(f){return prox(centre(f,'x'),centre(cap,'x'),1);});
+      var ok=ouies.length>=2&&avant&&arriere&&centres;
+      return{ok:ok,msg:'2 ouïes centrées avant/arrière '+(ok?'ok':'incomplètes')};
+    },
+    'cavite-ouverte-bas':function(){
+      var b=pos()[0],n=neg();
+      if(!b)return{ok:false,msg:'boîtier manquant'};
+      var cav=n.filter(function(f){return prox(f.z,b.z,0.1)&&f.z+f.h<b.z+b.h+0.1;})[0];
+      return{ok:!!cav,msg:cav?'cavité ouverte en bas':'cavité non ouverte en bas'};
+    },
+    'trou-bouton':function(){
+      var b=pos()[0],n=neg();
+      if(!b)return{ok:false,msg:'boîtier manquant'};
+      var t=n.filter(function(f){return f.type==='cylindre'&&f.orientation==='debout'&&dans(f,b,0.5)&&prox(f.z+f.h,b.z+b.h,0.5);})[0];
+      return{ok:!!t,msg:t?'trou du bouton traversant le dessus':'trou du bouton manquant'};
+    },
+    'passe-cable':function(){
+      var b=pos()[0],n=neg();
+      if(!b)return{ok:false,msg:'boîtier manquant'};
+      var t=n.filter(function(f){
+        if(f.type!=='cylindre'||f.orientation!=='couché'||!dans(f,b,0.5))return false;
+        if(f.z<b.z-0.5||f.z+f.h>b.z+b.h+0.5)return false;
+        return prox(f.x,b.x,0.5)||prox(f.x+f.l,b.x+b.l,0.5)||prox(f.y,b.y,0.5)||prox(f.y+f.p,b.y+b.p,0.5);
+      })[0];
+      return{ok:!!t,msg:t?'passe-câble couché dans une paroi':'passe-câble manquant'};
+    },
+    'montant-bord':function(){
+      var ok=poses().some(function(pr){
+        var a=pr[0],b=pr[1];
+        return prox(b.x,a.x,0.5)||prox(b.x+b.l,a.x+a.l,0.5)||prox(b.y,a.y,0.5)||prox(b.y+b.p,a.y+a.p,0.5);
+      });
+      return{ok:ok,msg:'montant sur un bord de l’embase '+(ok?'ok':'manquant')};
+    },
+    'trou-axe':function(){
+      var ps=poses(),n=neg(),ok=false;
+      ps.forEach(function(pr){
+        var b=pr[1];
+        n.forEach(function(f){
+          if(f.type==='cylindre'&&f.orientation==='couché'&&dans(f,b,0.5)&&f.z>=b.z-0.5&&f.z+f.h<=b.z+b.h+0.5)ok=true;
+        });
+      });
+      return{ok:ok,msg:'trou d’axe couché dans le montant '+(ok?'ok':'manquant')};
+    },
+    'fente':function(){
+      var p=pos(),base=plusGros(p),n=neg();
+      if(!base)return{ok:false,msg:'embase manquante'};
+      var ok=n.some(function(f){return f.type==='boite'&&dans(f,base,0.5)&&f.z>=base.z-0.5&&f.z+f.h<=base.z+base.h+0.5&&Math.max(f.l,f.p)>=20;});
+      return{ok:ok,msg:'fente de réglage dans l’embase '+(ok?'ok':'manquante')};
+    }
+  };
+  function verifier(){
+    var o=sc.objectif||{}, ok=false, detail='';
+    if(o.dimension==='volume'){var v=Math.round(total()*100)/100;ok=Math.abs(v-(o.valeur||0))<=(o.tolerance||0.1);detail='volume '+v+' mm³ (attendu '+(o.valeur||0)+')';}
+    else if(o.dimension==='hauteur'){var h=Math.round(hauteur()*10)/10;ok=Math.abs(h-o.valeur)<=(o.tolerance||5);detail='hauteur '+h+' mm (attendu '+o.valeur+')';}
+    else if(o.dimension==='ecart'){
+      var posi=pos();
+      var e=posi.length>=2?Math.abs((posi[1].x||0)-((posi[0].x||0)+(posi[0].l||0))):0;
+      ok=Math.abs(e-o.valeur)<=(o.tolerance||0.5);detail='écart X '+Math.round(e*10)/10+' mm (attendu '+o.valeur+')';
+    }
+    else if(o.dimension==='epaisseur'){
+      var plus=pos()[0], moins=neg()[0];
+      var ep=plus&&moins?Math.round(((plus.l-moins.l)/2)*10)/10:0;
+      ok=Math.abs(ep-o.valeur)<=(o.tolerance||0.5);detail='épaisseur '+ep+' mm (attendue '+o.valeur+')';
+    }
+    else if(o.dimension==='association'){
+      ok=formes.length>=sc.minFormes;
+      detail=formes.length+' formes associées (minimum '+sc.minFormes+')';
+    }
+    else if(o.dimension==='cavite'||o.dimension==='fente'){
+      ok=formes.length>=sc.minFormes&&formes.some(function(f){return f.operation==='-';})===true;
+      detail=formes.length+' formes, minimum '+sc.minFormes+', dont '+neg().length+' perçage(s)';
+    } else {ok=formes.length>=sc.minFormes;detail=formes.length+' formes';}
+    var bilans=[];
+    (sc.regles||[]).forEach(function(nom){
+      var r=REGLES[nom]; if(!r)return;
+      var b=r(); bilans.push((b.ok?'✓ ':'✗ ')+b.msg);
+      if(!b.ok)ok=false;
+    });
+    $('verdict').textContent=(ok?'✅ ':'❌ ')+detail+(bilans.length?' · '+bilans.join(' · '):'')+' — '+(o.texte||'');
+    if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Mission volumique validée !');}
+    else Atelier.toast('Objectif non atteint : '+detail,'avert');
   }
-  else if(o.dimension==='association'){
-    ok=formes.length>=sc.minFormes;
-    detail=formes.length+' formes associées (minimum '+sc.minFormes+')';
-  }
-  else if(o.dimension==='cavite'||o.dimension==='fente'){
-    ok=formes.length>=sc.minFormes&&formes.some(function(f){return f.operation==='-';})===true;
-    detail=formes.length+' formes, minimum '+sc.minFormes+', dont '+formes.filter(function(f){return f.operation==='-';}).length+' perçage(s)';
-  } else {ok=formes.length>=sc.minFormes;detail=formes.length+' formes';}
-  $('verdict').textContent=(ok?'✅':'❌ ')+detail+' — '+(o.texte||'');
-  if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Mission volumique validée !');}
-  else Atelier.toast('Objectif non atteint : '+detail,'avert');
- }
  function reset(){formes=[];$('verdict').textContent='';rendreFormes();dessiner();}
  window.ETAT_SCHEMA=function(){
   return 'Mission : '+sm.nom+'\n'+formes.map(function(f,i){return (i+1)+'. '+(f.nom||'Forme')+' '+f.type+' '+f.l+'×'+f.p+'×'+f.h+' mm — X'+(f.x||0)+' Y'+(f.y||0)+' Z'+(f.z||0)+' ('+(f.operation==='-'?'soustrait':'ajouté')+', '+f.orientation+')';}).join('\n')+
