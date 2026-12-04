@@ -1,167 +1,155 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Logigramme — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Logigramme — Missions Technologie ECBG</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.case-logi{min-height:78px;border:2px dashed #9DB4D8;border-radius:9px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:11px;cursor:pointer;position:relative}
+.case-logi.remplie{border-style:solid;border-color:var(--bleu);background:#EDF3FF;font-weight:700}
+.case-logi .num{position:absolute;top:3px;left:6px;font-size:10px;color:#5B6B80}
+.fleche-logi{align-self:center;color:var(--menthe);font-weight:900;font-size:18px}
+.grille-logi{display:grid;grid-template-columns:repeat(5,minmax(90px,1fr));gap:7px;margin:12px 0}
+.maquette-logi{position:relative;height:210px;border-radius:12px;background:linear-gradient(#DCEAFF,#F3F8FF);border:1px solid var(--trait);overflow:hidden;margin:10px 0;display:grid;place-items:center;font-size:56px;transition:all .4s}
+.maquette-logi .etat{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;font-size:13px;font-weight:800;color:#1A237E;background:rgba(255,255,255,.8);border-radius:8px;padding:5px}
+.maquette-logi.actif{box-shadow:inset 0 0 0 6px rgba(45,212,191,.35)}
+.scenario-btn{border:1px solid #B8C6DA;background:#fff;border-radius:9px;padding:8px 10px;font-size:12px;cursor:pointer;margin:4px}
+.scenario-btn.valide{background:#E7F8F1;border-color:#0E9F6E;color:#0A6B4A;font-weight:800}
+.journal-logi{background:#0A1628;color:#D6E4F7;border-radius:10px;padding:11px 14px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;min-height:70px;max-height:180px;overflow:auto}
+@media(max-width:680px){.grille-logi{grid-template-columns:repeat(2,1fr)}.fleche-logi{display:none}}
+</style>
+</head>
 <body>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
-<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=logigramme">📚 Missions Logigramme</a><a href="index.html#ateliers">🎛️ Ateliers</a><a href="professeur.html">🔒 Espace professeur</a></nav>
+ <a class="brand" href="index.html"><img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG"><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+ <nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html">📚 Les 71 missions</a><a href="#atelier">🔀 Atelier</a><a href="professeur.html">🔒 Espace professeur</a></nav>
 </div></header>
-<main class="wrap">
-<p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Logigramme</p>
-<div class="atelier">
-<h2>🔀 Atelier Logigramme &amp; simulateur</h2>
-<p class="consigne">Choisissez le niveau, glissez les symboles dans les cases, puis lancez un scénario : la maquette du niveau s'anime et exécute votre logigramme.</p>
-<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Choisissez le niveau : symboles attendus et maquette changent.</li><li>Glissez un symbole dans chaque case vide.</li><li>Testez les trois scénarios : la maquette réagit à votre dessin.</li></ol></div></div>
-<div class="etapes"><span class="etape active">1. Choisir le niveau</span><span class="etape">2. Glisser les symboles</span><span class="etape">3. Tester les scénarios</span></div>
-<div class="panneau"><h3>Niveau</h3><div class="field" style="max-width:560px"><select id="mission">
-<option value="0">Niveau 1 — ☀️ Le store de terrasse</option>
-<option value="1">Niveau 2 — ❄️ Le réfrigérateur régulé</option>
-<option value="2">Niveau 3 — 🍲 Le four à micro-ondes</option>
-</select></div><p id="mission-info" style="font-size:13px;color:#5B6B80;margin-top:8px"></p></div>
-<div class="panneau"><h3>Symboles disponibles</h3><div class="symboles" id="symboles"></div></div>
-<div class="panneau"><h3>Logigramme — 5 cases</h3><div class="grille-logi" id="grille"></div>
-<p style="font-size:12px;color:#5B6B80">Cliquez une case pour y placer le symbole sélectionné, ou glissez-le directement.</p></div>
-<div class="panneau"><h3>Maquette animée — <span id="maquette-nom">Store de terrasse</span></h3>
-<div class="scene" style="height:170px">
-  <div class="sol"></div><div class="rayon" id="rayon" style="top:32px"></div>
-  <div id="maquette" class="objet store" style="left:38%;bottom:26px;font-size:54px">🪟</div>
-  <div id="compresseur" class="objet compresseur" style="left:12%;bottom:30px;font-size:40px">❄️</div>
-  <div id="micro" class="objet micro-onde" style="left:68%;bottom:30px;font-size:40px">🍲</div>
-  <div id="etat" style="position:absolute;right:22px;top:18px;background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700">État : arrêt</div>
-</div>
-<div class="btn-row" style="margin-top:12px" id="scenarios"></div>
-<div class="resultat" id="journal" style="margin-top:12px">Choisissez un scénario pour exécuter le logigramme.</div>
-</div>
-<div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier le logigramme</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button><button class="btn sec" id="vider" type="button">↺ Vider</button></div>
-<p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
-</div></main>
-<button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
-<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Logigramme, cycle 4</footer>
+<main class="wrap" id="atelier">
+ <h1>🔀 Atelier Logigramme — mission</h1>
+ <p class="consigne" id="mission-info">Ouvrez une mission depuis sa fiche.</p>
+ <div class="etapes"><span class="etape active">1. Lire la situation</span><span class="etape">2. Placer les symboles</span><span class="etape">3. Tester les scénarios</span></div>
+ <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Glissez les symboles de la banque dans les cases dans l'ordre logique.</li><li>Cliquez sur un scénario : le logigramme est évalué et la maquette réagit.</li><li>Corrigez l'ordre jusqu'à ce que tous les scénarios soient validés.</li></ol></div></div>
+
+ <div class="panneau"><h3>Symboles disponibles</h3><div class="symboles" id="symboles"></div></div>
+ <div class="panneau"><h3 id="titre-grille">Logigramme — 5 cases</h3><div class="grille-logi" id="grille"></div>
+  <div class="btn-row"><button class="btn sec small" id="vider-cases" type="button">🗑️ Vider les cases</button></div></div>
+ <div class="panneau"><h3>Scénarios de la mission</h3><div id="scenarios"></div>
+  <div class="maquette-logi" id="maquette"><span id="objet-maquette">🏠</span><span class="etat" id="etat-maquette">Maquette au repos</span></div>
+  <div class="journal-logi" id="journal">Placez les symboles, puis lancez un scénario.</div>
+ </div>
+ <div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier le logigramme</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
+ <p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+</main>
+<button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier logigramme · BO n°9 du 29/02/2024</footer>
+
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
-<script src="js/scenes_par_mission.js"></script>
-<script src="js/rendu.js"></script>
 <script src="js/missions_data.js"></script>
+<script src="js/scenes_par_mission.js"></script>
+<script src="js/logigramme_scenes.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/rendu.js"></script>
 <script>
 (function(){
-'use strict';
-var SCENES=[
- {nom:'Store de terrasse', info:'Niveau 1 : une condition simple (soleil / pas de soleil) commande l’ouverture du store.',
-  symboles:['mesure : luminosité','variable : soleil','condition OUI/NON','action : ouvrir','action : fermer'],
-  attendus:['mesure : luminosité','condition OUI/NON','action : ouvrir','action : fermer','variable : soleil'],
-  maquette:'store', scenarios:['☀️ Soleil présent','🌥️ Soleil absent','🔁 Nouvelle consigne'],
-  message:['Capteur : soleil détecté → condition vraie → store ouvert.','Capteur : soleil absent → condition fausse → store fermé.','La consigne change : la sortie bascule.']},
- {nom:'Réfrigérateur régulé', info:'Niveau 2 : la température et la consigne déterminent le démarrage du compresseur, avec alarme de porte ouverte.',
-  symboles:['mesure : température','variable : consigne','condition OUI/NON','action : démarrer','action : arrêter'],
-  attendus:['mesure : température','condition OUI/NON','action : démarrer','action : arrêter','variable : consigne'],
-  maquette:'frigo', scenarios:['🚪 Porte ouverte','🌡️ Température trop haute','✅ Consigne atteinte'],
-  message:['Porte ouverte : alarme, le compresseur s’arrête.','Température au-dessus de la consigne : compresseur en marche.','Consigne atteinte : compresseur arrêté, froid maintenu.']},
- {nom:'Four à micro-ondes', info:'Niveau 3 : dessinez le logigramme complet avec priorité à la sécurité de la porte et au temps restant.',
-  symboles:['mesure : porte','variable : temps','condition OUI/NON','action : cuire','action : arrêter'],
-  attendus:['mesure : porte','condition OUI/NON','action : cuire','action : arrêter','variable : temps'],
-  maquette:'four', scenarios:['🚪 Porte fermée + marche','⏱️ Temps écoulé','⚠️ Porte ouverte en cours'],
-  message:['Porte fermée et bouton pressé : cuisson autorisée.','Temps écoulé : la cuisson s’arrête.','Sécurité prioritaire : ouverture de la porte → arrêt immédiat.']}
-];
-var mission=0, choix=null, cases=[], dragHelper=null;
-var pal=document.getElementById('symboles'), grille=document.getElementById('grille');
-function s(){return SCENES[mission];}
-function rendre(){
- pal.innerHTML='';s().symboles.forEach(function(sym){var b=document.createElement('button');b.type='button';b.className='symbole';b.textContent=sym;b.dataset.s=sym;pal.appendChild(b);});
- grille.innerHTML='';cases.forEach(function(v,i){var c=document.createElement('button');c.type='button';c.className='case'+(v?' remplie':'');c.textContent=v||('Case '+(i+1));c.dataset.i=i;grille.appendChild(c);});
- if(dragHelper)dragHelper.refresh();
-}
-/* mesure / variable / condition / action colorés dans la banque, vert menthe
-   une fois en case, emplacement grisé tant qu'il est utilisé. */
-Couleurs.surveiller({
-  banque:'#symboles .symbole', cible:'#grille .case', racine:'#symboles, #grille',
-  famille:function(el){return Couleurs.dans(el.dataset.s || el.textContent);}
-});
-/* Ouverture depuis une fiche mission : ?mission=N charge la scène de cette fiche. */
-(function(){
-  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
-  var sm=(window.SCENES_MISSION||{})[id];
-  if(!sm||sm.atelier!=='logigramme')return;
-  var base=SCENES[sm.template]||SCENES[0];
-  SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
-  /* Les symboles et la maquette sont ceux de CETTE fiche, pas du niveau. */
-  if(sm.symboles){
-    SCENES[0].symboles=sm.symboles;SCENES[0].attendus=sm.attendus;
-    SCENES[0].maquette=sm.maquette;
-  }
-  mission=0;
-  var sel=document.getElementById('mission');
-  if(sel){
-    sel.innerHTML='';var o=document.createElement('option');o.value='0';
-    o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
-  }
-})();
-window.ETAT_SCHEMA=function(){
-  return cases.map(function(v,i){
-    return 'Case '+(i+1)+' : '+(v||'(vide)');
-  }).join('\n')||'(logigramme vide)';
-};
-/* Fiche de travail à rendre : noms, schéma réglé, réponse à la situation. */
-(function(){
-  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
-  var sm=(window.SCENES_MISSION||{})[id]||{};
-  var ms=(window.MISSIONS||[]).filter(function(x){return x.id===id;})[0]||{};
-  Rendu.installer({
-    id: id || '',
-    titre: ms.titre || sm.nom || 'Atelier',
-    description: ms.description || sm.presentation || sm.info || '',
-    niveau: ms.niveau || '',
-    categorie: ms.categorie || ''
+ 'use strict';
+ var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+ var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Logigramme',info:'',symboles:[],attendus:[]};
+ var sc=(window.LOGI_SCENES||{})[id]||{maquette:'store',titre:sm.nom,icone:'🔀',scenarios:[],messages:[],fleches:false,cases:5};
+ var cases=new Array(sc.cases||5).fill(''), valides={}, dragHelper=null;
+ var $=function(x){return document.getElementById(x);};
+ function lg(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+ function rendreSymboles(){
+  $('symboles').innerHTML=(sm.symboles||[]).map(function(s,i){
+    return '<button type="button" class="symbole" data-i="'+i+'">'+lg(s)+'</button>';
+  }).join('');
+  $('symboles').querySelectorAll('.symbole').forEach(function(b){
+    b.onclick=function(){if(window.Atelier&&Atelier.justDragged())return;poser(+this.dataset.i);};
   });
-})();
-dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case',onDrop:function(src,dst){
- var i=+dst.dataset.i;cases[i]=src.dataset.s;choix=null;rendre();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Symbole « '+src.dataset.s+' » en case '+(i+1)+'.');
-}});
-pal.addEventListener('click',function(e){if(Atelier.justDragged())return;var b=e.target.closest('.symbole');if(b){choix=b.dataset.s;Atelier.toast('Symbole sélectionné : '+choix);}});
-grille.addEventListener('click',function(e){if(Atelier.justDragged())return;var c=e.target.closest('.case');if(!c)return;var i=+c.dataset.i;
- if(cases[i]&&!choix){cases[i]='';}else if(choix){cases[i]=choix;choix=null;}
- rendre();Atelier.marquerEtapes('.etape',2,true);
-});
-function chargerMission(){
- var sc=s();cases=['','','','',''];choix=null;rendre();
- document.getElementById('mission-info').textContent=sc.info;
- document.getElementById('maquette-nom').textContent=sc.nom;
- document.getElementById('verdict').textContent='';
- document.getElementById('journal').textContent='Scénarios du niveau « '+sc.nom+' » prêts.';
- var box=document.getElementById('scenarios');box.innerHTML='';
- sc.scenarios.forEach(function(label,i){var b=document.createElement('button');b.type='button';b.className='btn small'+(i?' sec':'');b.dataset.scenario=i;b.textContent=label;box.appendChild(b);});
- Array.prototype.forEach.call(box.querySelectorAll('[data-scenario]'),function(b){b.onclick=function(){jouer(+b.dataset.scenario);};});
- ['maquette','compresseur','micro','rayon'].forEach(function(id){document.getElementById(id).style.display='none';});
- if(sc.maquette==='store'){document.getElementById('maquette').style.display='';document.getElementById('rayon').style.display='';}
- else if(sc.maquette==='frigo'){document.getElementById('compresseur').style.display='';}
- else {document.getElementById('micro').style.display='';}
- document.getElementById('etat').textContent='État : arrêt';
- document.querySelectorAll('.etape').forEach(function(e,i){e.classList.toggle('active',i===0);e.classList.remove('fait');});
-}
-function jouer(scenario){
- var sc=s(),maq=document.getElementById('maquette'),comp=document.getElementById('compresseur'),micro=document.getElementById('micro');
- maq.classList.remove('ouvert');comp.classList.remove('vitesse');micro.classList.remove('lumineux');document.getElementById('rayon').classList.remove('visible');
- var actif=true;
- if(sc.maquette==='store'){
-  actif=scenario!==1;maq.textContent='🪟';maq.classList.toggle('ouvert',actif);document.getElementById('rayon').classList.toggle('visible',actif);
+  if(dragHelper)dragHelper.refresh();
  }
- if(sc.maquette==='frigo'){actif=scenario===1;comp.classList.toggle('vitesse',actif);}
- if(sc.maquette==='four'){actif=scenario===0;micro.classList.toggle('lumineux',actif);}
- document.getElementById('etat').textContent='État : '+(actif?'ACTIF':'ARRÊT');
- document.getElementById('journal').innerHTML='▶ '+sc.message[scenario];
- Atelier.marquerEtapes('.etape',2,true);Atelier.toast(sc.message[scenario]);
-}
-document.getElementById('vider').onclick=function(){cases=['','','','',''];choix=null;rendre();};
-ProfAuth.proteger(document.getElementById('corriger'),'logigramme');
-document.getElementById('corriger').addEventListener('click',function(){cases=s().attendus.slice();rendre();document.getElementById('verdict').textContent='Correction affichée pour '+s().nom+' (vue professeur).';Atelier.toast('Correction chargée.');});
-document.getElementById('verifier').onclick=function(){var a=s().attendus,ok=cases.filter(Boolean).length===a.length;
- for(var i=0;i<a.length&&ok;i++)if((cases[i]||'').trim()!==a[i].trim())ok=false;
- document.getElementById('verdict').textContent=ok?'✅ Logigramme correct pour « '+s().nom+' » : les 5 symboles sont bien placés.':'⚠️ Logigramme incomplet ou incorrect pour « '+s().nom+' ».';
- Atelier.toast(ok?'Logigramme validé !':'Logigramme à corriger.','avert');
- if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
-};
-document.getElementById('mission').onchange=function(e){mission=+e.target.value;chargerMission();Atelier.toast('Niveau chargé : '+s().nom);};
-chargerMission();
+ function poser(i){
+  var j=cases.indexOf('');if(j<0)return;
+  cases[j]=(sm.symboles||[])[i]||'';rendreGrille();Atelier.marquerEtapes('.etape',1,true);
+ }
+ function rendreGrille(){
+  var html='';
+  cases.forEach(function(v,i){
+    if(i&&sc.fleches)html+='<span class="fleche-logi">→</span>';
+    html+='<div class="case-logi'+(v?' remplie':'')+'" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'+lg(v||'Case '+(i+1))+'</div>';
+  });
+  $('grille').innerHTML=html;
+  $('grille').querySelectorAll('.case-logi').forEach(function(c){c.onclick=function(){cases[+this.dataset.i]='';rendreGrille();};});
+  if(dragHelper)dragHelper.refresh();
+ }
+ function rendreScenarios(){
+  $('scenarios').innerHTML=(sc.scenarios||[]).map(function(s,i){
+    return '<button type="button" class="scenario-btn'+(valides[i]?' valide':'')+'" data-i="'+i+'">'+lg(s.nom)+(valides[i]?' ✅':'')+'</button>';
+  }).join('');
+  $('scenarios').querySelectorAll('.scenario-btn').forEach(function(b){b.onclick=function(){jouer(+this.dataset.i);};});
+ }
+ function jouer(i){
+  var s=sc.scenarios[i];
+  if(!s)return;
+  remettreMaquette();
+  var condition=cases.filter(function(c){return c&&c.indexOf('condition')>=0;})[0];
+  var action=cases.filter(function(c){return c&&c.indexOf('action')>=0;})[0];
+  var mesure=cases.filter(function(c){return c&&c.indexOf('mesure')>=0;})[0];
+  var ok=!!(condition&&action&&mesure);
+  var msg=(sc.messages||[])[i]||s.nom;
+  $('journal').innerHTML+='\n'+lg(s.nom)+' → '+(ok?'✅ logigramme complet':'❌ il manque mesure / condition / action');
+  if(ok){
+    valides[i]=true;
+    $('etat-maquette').textContent=msg;
+    $('maquette').classList.add('actif');
+    $('objet-maquette').textContent=sc.icone||'🏠';
+    var cls=(s.action||'').replace(/[^a-z]/gi,'');
+    $('etat-maquette').textContent=msg+' — action : '+s.action;
+    Atelier.toast('Scénario validé : '+s.action,'ok');
+  } else {
+    $('etat-maquette').textContent='Logigramme incomplet — action non déclenchée.';
+    Atelier.toast('Placez une mesure, une condition et une action.','avert');
+  }
+  rendreScenarios();Atelier.marquerEtapes('.etape',2,true);
+ }
+ function remettreMaquette(){$('maquette').classList.remove('actif');$('objet-maquette').textContent=sc.icone||'🏠';$('etat-maquette').textContent='Maquette au repos';}
+ function log(txt){$('journal').innerHTML+='\n'+lg(txt);$('journal').scrollTop=$('journal').scrollHeight;}
+ function verifier(){
+  var ordreOK=(sm.attendus||[]).length===cases.length&&cases.every(function(c,i){return c===sm.attendus[i];});
+  var scOK=(sc.scenarios||[]).every(function(s,i){return valides[i];});
+  var ok=ordreOK&&scOK;
+  $('verdict').textContent=ok?'✅ Logigramme correct et tous les scénarios validés.':'❌ '+(ordreOK?'Relancez les scénarios.':'Vérifiez l’ordre des symboles, puis relancez les scénarios.');
+  if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Logigramme validé !');}
+  else Atelier.toast('Logigramme incomplet.','avert');
+ }
+ function reset(){
+  cases=new Array(sc.cases||5).fill('');valides={};
+  $('journal').textContent='Placez les symboles, puis lancez un scénario.';$('verdict').textContent='';
+  remettreMaquette();rendreGrille();rendreScenarios();
+ }
+ window.ETAT_SCHEMA=function(){
+  return 'Mission : '+sm.nom+'\n'+cases.map(function(c,i){return (i+1)+'. '+(c||'(vide)');}).join('\n')+
+    '\nScénarios validés : '+Object.keys(valides).length+'/'+(sc.scenarios||[]).length;
+ };
+ dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case-logi',onDrop:function(src,dst){
+   var i=+dst.dataset.i, j=+(src.dataset.i||0);
+   cases[i]=(sm.symboles||[])[j]||'';rendreGrille();Atelier.marquerEtapes('.etape',1,true);
+ }});
+ $('titre-grille').textContent='Logigramme — '+(sc.cases||5)+' cases'+(sc.fleches?' avec flèches':'');
+ $('mission-info').textContent=sm.info||sc.titre;
+ $('vider-cases').onclick=function(){cases=new Array(sc.cases||5).fill('');rendreGrille();};
+ $('verifier').onclick=verifier;$('effacer').onclick=reset;
+ $('corriger').onclick=function(){
+  cases=(sm.attendus||[]).slice();rendreGrille();
+  $('verdict').textContent='Correction affichée : '+sc.titre+' — '+((sc.scenarios||[]).length)+' scénarios à relancer.';
+ };
+ rendreSymboles();rendreGrille();rendreScenarios();remettreMaquette();
+ Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:sm.niveau||'',categorie:sm.categorie||''});
+ ProfAuth.proteger($('corriger'),'logigramme');
 })();
-</script></body></html>
+</script>
+</body>
+</html>
