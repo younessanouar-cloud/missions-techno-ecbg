@@ -47,6 +47,7 @@
 <div class="capteur"><label for="i">Intensité I (A) — <span id="i-val">2</span></label><input id="i" type="range" min="1" max="20" value="2"></div>
 <div class="capteur"><label for="t">Durée t (s) — <span id="t-val">60</span></label><input id="t" type="range" min="10" max="600" step="10" value="60"></div>
 </div>
+<p id="mesure-situation" style="font-size:12px;color:#274A85;background:#EDF3FF;border-radius:8px;padding:8px 10px;margin-top:8px"></p>
 <div class="resultat" id="resultat">P = U × I = <b>24 W</b> · E = P × t = <b>1 440 J</b></div>
 <div class="mesures" style="margin-top:12px">
   <div><span class="chiffre">Puissance</span><div class="jauge"><span id="jauge-p" style="width:20%"></span></div></div>
@@ -155,8 +156,20 @@ Couleurs.surveiller({
      ne peut pas compléter les chaînes (mission 8 : photorésistance, moteur
      tubulaire, tube d'enroulement… absents de la banque générique). */
   if(sm.banque && sm.banque.length) banque=sm.banque;
-  PRESMES[0].info=sm.presentation;
+  /* Instruments cohérents avec la situation de cette fiche :
+     les curseurs ont des bornes fixes (U max 48 V) sinon les valeurs
+     de l'énoncé (ex. 230 V) étaient écrasées silencieusement. */
+  function bornes(id,val,defMax,step){
+    var e=document.getElementById(id);
+    e.min=0;e.max=Math.max(Number(val)*2,defMax);e.step=step;
+  }
+  bornes('u',sm.u||12,6,0.1);
+  bornes('i',sm.i||2,2,0.01);
+  bornes('t',sm.t||60,60,10);
+  PRESMES[0]={u:sm.u||12,i:sm.i||2,t:sm.t||60,info:sm.presentation};
   choice=0;
+  var z=document.getElementById('mesure-situation');
+  if(z)z.textContent=sm.mesure||"Grandeur à relever selon l'énoncé";
   var sel=document.getElementById('mission');
   if(sel){
     sel.innerHTML='';var o=document.createElement('option');o.value='0';

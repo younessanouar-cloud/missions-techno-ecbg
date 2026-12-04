@@ -113,7 +113,7 @@ Couleurs.surveiller({
   SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
   /* L'ordre des blocs attendus dépend de l'énoncé de la fiche. */
   if(sm.attendu)SCENES[0].attendu=sm.attendu;
-  mission=0;
+  mission=0;window.MISSION_TEMPLATE=sm.template;
   var sel=document.getElementById('mission');
   if(sel){
     sel.innerHTML='';var o=document.createElement('option');o.value='0';
@@ -179,7 +179,7 @@ function etape(i){
  if(id==='vert'){document.getElementById('fv').classList.add('allume');document.getElementById('pieton').style.left='62%';}
  if(id==='attendre')document.getElementById('fr').classList.add('pulse');
  if(id==='avancer'){
-  if(mission===2){var d=document.getElementById('drone'),c=document.getElementById('colis');d.style.left=Math.min(74,parseFloat(d.style.left)+12)+'%';c.style.left=d.style.left;d.classList.add('allume');}
+  if(window.MISSION_TEMPLATE===2){var d=document.getElementById('drone'),c=document.getElementById('colis');d.style.left=Math.min(74,parseFloat(d.style.left)+12)+'%';c.style.left=d.style.left;d.classList.add('allume');}
   else {var v=document.getElementById('voiture');v.style.left=Math.max(46,parseFloat(v.style.left)-10)+'%';v.classList.add('allume');}
  }
  if(id==='ouvrir')document.getElementById('barriere').style.transform='rotate(-70deg)';

@@ -6,7 +6,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Chaînes d'énergie et d'information · 5e",
-    "description": "L'élève place dans la chaîne d'énergie d'une lampe torche les composants (piles, interrupteur, DEL, réflecteur) et les formes d'énergie, puis ouvre et ferme l'interrupteur pour observer l'effet. Aucun",
+    "description": "L'élève place dans la chaîne d'énergie d'une lampe torche les composants (piles, interrupteur, DEL, réflecteur) et les formes d'énergie, puis ouvre et ferme l'interrupteur pour observer l'effet. Aucune valeur électrique : première mission de 5e.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -160,7 +160,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Chaînes d'énergie et d'information · 5e",
-    "description": "L'élève complète la chaîne d'information (capteur PIR, module logique, relais) et la chaîne d'énergie (réseau électrique, contacteur, dalle DEL) pour comprendre l'allumage automatique et l'économie d'",
+    "description": "L'élève complète la chaîne d'information (capteur PIR, module logique, relais) et la chaîne d'énergie (réseau électrique, contacteur, dalle DEL) pour comprendre l'allumage automatique et l'économie d'énergie.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -376,7 +376,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "L'élève complète la chaîne d'information (photorésistance, carte, câbles) et la chaîne d'énergie (alimentation, relais, moteur tubulaire, tube d'enroulement), puis teste le seuil crépusculaire de 50 l",
+    "description": "L'élève complète la chaîne d'information (photorésistance, carte, câbles) et la chaîne d'énergie (alimentation, relais, moteur tubulaire, tube d'enroulement), puis teste le seuil crépusculaire de 50 lux et relève la tension de 24 V.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -422,7 +422,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "L'élève complète la chaîne d'information (hygromètre, programmateur, commande) et la chaîne d'énergie (transformateur, transistor, électrovanne, tuyaux), puis teste le seuil d'humidité de 30 % et relè",
+    "description": "L'élève complète la chaîne d'information (hygromètre, programmateur, commande) et la chaîne d'énergie (transformateur, transistor, électrovanne, tuyaux), puis teste le seuil d'humidité de 30 % et relève la tension de 12 V.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -468,7 +468,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "L'élève complète la chaîne d'information (thermomètre, microcontrôleur Arduino, écran LCD) et la chaîne d'énergie (batterie, relais/pont en H, moteur, vérin vis-écrou, lucarne), puis teste le seuil de",
+    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -502,26 +502,10 @@ window.COURS_PAR_MISSION = [
           "Les fonctions des constituants suivants : batterie, relais/interrupteur",
           "Les mécanismes de transmission et de transformation de mouvements (engrenages, courroies, chaînes)"
         ]
-      },
-      {
-        "id": "choix_energie",
-        "theme": 3,
-        "t": "Le choix d'une source d'énergie",
-        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
-        "rep": {
-          "5e": "Choisir une source d'énergie parmi plusieurs proposées et une forme d'énergie possible",
-          "4e": "Comparer différentes sources d'énergie pour choisir la plus adaptée",
-          "3e": "Choisir une source d'énergie pour un OST"
-        },
-        "conn": [
-          "Les différentes formes d'énergie : électrique, cinétique, thermique, lumineuse",
-          "Les conversions d'énergie des constituants suivants : moteur électrique, lampe, radiateur, génératrice, vérin"
-        ]
       }
     ],
     "themes": [
-      2,
-      3
+      2
     ]
   },
   {
@@ -530,7 +514,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "L'élève complète la chaîne d'information (sonde, régulateur, radio) et la chaîne d'énergie (secteur alternatif, contacteur, résistance, diffuseur alu), puis teste la consigne de 19 °C et relève la ten",
+    "description": "L'élève complète la chaîne d'information (sonde, régulateur, radio) et la chaîne d'énergie (secteur alternatif, contacteur, résistance, diffuseur alu), puis teste la consigne de 19 °C et relève la tension de 230 V.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -576,7 +560,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "L'élève complète la chaîne d'information (diode thermique, puce carte mère, ligne PWM) et la chaîne d'énergie (alimentation PC, variateur, moteur brushless, pales), puis teste l'alerte à 70 °C et relè",
+    "description": "L'élève complète la chaîne d'information (diode thermique, puce carte mère, ligne PWM) et la chaîne d'énergie (alimentation PC, variateur, moteur brushless, pales), puis teste l'alerte à 70 °C et relève la tension de 12 V.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -622,7 +606,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "Mission de synthèse (25 pts) : double acquisition (crépusculaire et radar), microcontrôleur et gradation ; chaîne d'énergie solaire autonome (batterie, driver DEL, projecteur, lentille optique) avec 3",
+    "description": "Mission de synthèse (25 pts) : double acquisition (crépusculaire et radar), microcontrôleur et gradation ; chaîne d'énergie solaire autonome (batterie, driver DEL, projecteur, lentille optique) avec 3 modes d'éclairage.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -684,7 +668,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "Mission de synthèse (25 pts) : chaîne d'information (pédale, calculateur central, bus CAN) et chaîne d'énergie de forte puissance (batterie de traction, onduleur, moteur synchrone, pont réducteur et r",
+    "description": "Mission de synthèse (25 pts) : chaîne d'information (pédale, calculateur central, bus CAN) et chaîne d'énergie de forte puissance (batterie de traction, onduleur, moteur synchrone, pont réducteur et roues motrices) avec relevé des grandeurs électriques U et I.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -746,7 +730,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Chaînes d'énergie et d'information · 3e",
-    "description": "L'élève complète la chaîne d'information (radio, cellules, carte, gyrophare) et la chaîne d'énergie autonome (batterie solaire, relais, motoréducteur, crémaillère), puis relève U (24 V) et I (2,5 A) p",
+    "description": "L'élève complète la chaîne d'information (radio, cellules, carte, gyrophare) et la chaîne d'énergie autonome (batterie solaire, relais, motoréducteur, crémaillère), puis relève U (24 V) et I (2,5 A) pour calculer la puissance P = 60 W.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -808,7 +792,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Chaînes d'énergie et d'information · 3e",
-    "description": "L'élève complète la chaîne d'information (capteurs météo, microcontrôleur basse consommation, émetteur LoRa) et la chaîne d'énergie autonome (accumulateur, BMS, module radio, antenne), puis relève U (",
+    "description": "L'élève complète la chaîne d'information (capteurs météo, microcontrôleur basse consommation, émetteur LoRa) et la chaîne d'énergie autonome (accumulateur, BMS, module radio, antenne), puis relève U (5 V) et I (40 mA) pour calculer la puissance d'émission P = 200 mW.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -870,7 +854,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Chaînes d'énergie et d'information · 3e",
-    "description": "L'élève complète la chaîne d'information (cellule, automate, faisceau) et la chaîne d'énergie (batterie solaire, contrôleur, projecteur DEL, diffuseur), puis relève U (12 V) et I (2 A) pour une nuit d",
+    "description": "L'élève complète la chaîne d'information (cellule, automate, faisceau) et la chaîne d'énergie (batterie solaire, contrôleur, projecteur DEL, diffuseur), puis relève U (12 V) et I (2 A) pour une nuit de 10 h et calcule P = 24 W, E = 240 W·h et Q = 20 A·h.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -932,7 +916,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Chaînes d'énergie et d'information · 3e",
-    "description": "L'élève complète la chaîne d'information (gyroscope, contrôleur de vol, ESC) et la chaîne d'énergie (batterie LiPo, variateurs, moteurs brushless, hélices), puis relève U (15 V) et I (20 A) en vol sta",
+    "description": "L'élève complète la chaîne d'information (gyroscope, contrôleur de vol, ESC) et la chaîne d'énergie (batterie LiPo, variateurs, moteurs brushless, hélices), puis relève U (15 V) et I (20 A) en vol stationnaire pour calculer la puissance P = 300 W.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -994,7 +978,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Chaînes d'énergie et d'information · 3e",
-    "description": "L'élève complète la chaîne d'information (capteurs de couple et vitesse, contrôleur, console) et la chaîne d'énergie (batterie Lithium, variateur, moteur pédalier, chaîne/pignon), puis relève U (36 V)",
+    "description": "L'élève complète la chaîne d'information (capteurs de couple et vitesse, contrôleur, console) et la chaîne d'énergie (batterie Lithium, variateur, moteur pédalier, chaîne/pignon), puis relève U (36 V) et I (7 A) à 20 km/h pour calculer la puissance P = 252 W et observe la coupure légale à 25 km/h.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1056,7 +1040,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Chaînes d'énergie et d'information · 3e",
-    "description": "Mission de synthèse (25 pts) : chaîne d'information (capteurs d'ambiance et flotteur, automate, Ethernet) et chaîne d'énergie (réseau du bâtiment, contacteurs, rampes DEL et pompe), puis relève U (230",
+    "description": "Mission de synthèse (25 pts) : chaîne d'information (capteurs d'ambiance et flotteur, automate, Ethernet) et chaîne d'énergie (réseau du bâtiment, contacteurs, rampes DEL et pompe), puis relève U (230 V) et I (4 A) de jour pour calculer la puissance P = 920 W et l'énergie E = 9200 W·h pour t = 10 h.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -1118,7 +1102,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Chaînes d'énergie et d'information · 3e",
-    "description": "Mission de synthèse (25 pts) : chaîne d'information (badge RFID, gestionnaire d'énergie, passerelle réseau) et chaîne d'énergie (ombrière solaire et batterie, onduleur, chargeur du véhicule, câble), p",
+    "description": "Mission de synthèse (25 pts) : chaîne d'information (badge RFID, gestionnaire d'énergie, passerelle réseau) et chaîne d'énergie (ombrière solaire et batterie, onduleur, chargeur du véhicule, câble), puis relève U (230 V) et I (32 A) pour calculer la puissance P = 7 360 W et l'énergie E = 22 080 W·h pour t = 3 h.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -1180,7 +1164,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Programmation par blocs · 5e",
-    "description": "L'élève complète un programme par blocs qui commande les feux d'un passage piéton (boucle sans fin, durées, ordre des feux), puis le teste sur une maquette animée : les voitures s'arrêtent-elles pour",
+    "description": "L'élève complète un programme par blocs qui commande les feux d'un passage piéton (boucle sans fin, durées, ordre des feux), puis le teste sur une maquette animée : les voitures s'arrêtent-elles pour laisser traverser ?",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1212,7 +1196,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Programmation par blocs · 5e",
-    "description": "L'élève complète un programme par blocs qui allume une lampe pendant 5 secondes lors du passage d'une personne (détection infrarouge, condition si-alors-sinon, temporisation), puis le teste sur une ma",
+    "description": "L'élève complète un programme par blocs qui allume une lampe pendant 5 secondes lors du passage d'une personne (détection infrarouge, condition si-alors-sinon, temporisation), puis le teste sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1244,7 +1228,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Programmation par blocs · 5e",
-    "description": "L'élève complète un programme par blocs avec un capteur optique et un seuil de basculement (boucle infinie, condition lumière_cellule < seuil, arrêt et marche moteur), puis teste l'arrêt automatique d",
+    "description": "L'élève complète un programme par blocs avec un capteur optique et un seuil de basculement (boucle infinie, condition lumière_cellule < seuil, arrêt et marche moteur), puis teste l'arrêt automatique devant la caissière.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1290,7 +1274,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Programmation par blocs · 5e",
-    "description": "L'élève complète un programme par blocs pour une barrière d'accès motorisée (boucle de détection au sol, ouverture, feu vert, temporisation de 5 secondes et refermeture), puis teste la séquence sur un",
+    "description": "L'élève complète un programme par blocs pour une barrière d'accès motorisée (boucle de détection au sol, ouverture, feu vert, temporisation de 5 secondes et refermeture), puis teste la séquence sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1322,7 +1306,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Programmation par blocs · 5e",
-    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique s",
+    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1368,7 +1352,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Programmation par blocs · 5e",
-    "description": "L'élève complète un programme par blocs avec boucles imbriquées pour un essuie-glace asservi (capteur de pluie, 3 balayages d'affilée, pause de 2 secondes et arrêt), puis teste le cycle sur une maquet",
+    "description": "L'élève complète un programme par blocs avec boucles imbriquées pour un essuie-glace asservi (capteur de pluie, 3 balayages d'affilée, pause de 2 secondes et arrêt), puis teste le cycle sur une maquette animée.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -1446,7 +1430,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Programmation par blocs · 4e",
-    "description": "L'élève programme un compteur de visiteurs avec variable, incrémentation et seuil d'effectif maximal (cellule infrarouge, condition de passage, voyant rouge), puis teste le comptage sur une maquette a",
+    "description": "L'élève programme un compteur de visiteurs avec variable, incrémentation et seuil d'effectif maximal (cellule infrarouge, condition de passage, voyant rouge), puis teste le comptage sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1478,7 +1462,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Programmation par blocs · 4e",
-    "description": "L'élève programme la gestion des places d'un parking et l'accès par double condition ET (bouton borne, variable places_libres, décomptage et message radio complet), puis teste l'ouverture sur une maqu",
+    "description": "L'élève programme la gestion des places d'un parking et l'accès par double condition ET (bouton borne, variable places_libres, décomptage et message radio complet), puis teste l'ouverture sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1510,7 +1494,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Programmation par blocs · 4e",
-    "description": "L'élève programme un monnayeur avec variable credit, détection du tarif et déduction du montant (capteur de pièce, délivrance de canette, remise à zéro et voyant vert), puis teste le paiement sur une",
+    "description": "L'élève programme un monnayeur avec variable credit, détection du tarif et déduction du montant (capteur de pièce, délivrance de canette, remise à zéro et voyant vert), puis teste le paiement sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1556,7 +1540,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Programmation par blocs · 4e",
-    "description": "L'élève programme une centrale d'alarme avec double condition ET, temporisation de sirène et veille (contact magnétique de porte, armement au clavier, sirène sonore de 10 s et voyant rouge), puis test",
+    "description": "L'élève programme une centrale d'alarme avec double condition ET, temporisation de sirène et veille (contact magnétique de porte, armement au clavier, sirène sonore de 10 s et voyant rouge), puis teste l'effraction sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1588,7 +1572,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Programmation par blocs · 4e",
-    "description": "L'élève programme un thermostat d'ambiance avec consigne, seuils et blocs imbriqués (sonde thermique, commande de chauffage et climatisation, extinction au repos), puis teste la régulation sur une maq",
+    "description": "L'élève programme un thermostat d'ambiance avec consigne, seuils et blocs imbriqués (sonde thermique, commande de chauffage et climatisation, extinction au repos), puis teste la régulation sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1620,7 +1604,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Programmation par blocs · 4e",
-    "description": "L'élève programme la fermeture d'un portail avec capteurs logiques et arrêt d'urgence prioritaire (télécommande, cellule photoélectrique, condition ET NON, arrêt instantané et voyant rouge), puis test",
+    "description": "L'élève programme la fermeture d'un portail avec capteurs logiques et arrêt d'urgence prioritaire (télécommande, cellule photoélectrique, condition ET NON, arrêt instantané et voyant rouge), puis teste les réactions sur une maquette animée.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -1666,7 +1650,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Programmation par blocs · 4e",
-    "description": "L'élève programme la minuterie d'un lampadaire intelligent avec double condition crépuscule et passage, décompte de temporisation et extinction au repos (sonde de luminosité, capteur de présence, vari",
+    "description": "L'élève programme la minuterie d'un lampadaire intelligent avec double condition crépuscule et passage, décompte de temporisation et extinction au repos (sonde de luminosité, capteur de présence, variable minuterie), puis teste le décompte sur une maquette animée.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -1712,7 +1696,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Programmation par blocs · 3e",
-    "description": "L'élève programme un système d'irrigation connectée avec sous-programme et paramètre de durée (sonde d'humidité capacitive, électrovanne, condition de seuil, pause d'infiltration), puis teste l'arrosa",
+    "description": "L'élève programme un système d'irrigation connectée avec sous-programme et paramètre de durée (sonde d'humidité capacitive, électrovanne, condition de seuil, pause d'infiltration), puis teste l'arrosage sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1760,7 +1744,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Programmation par blocs · 3e",
-    "description": "L'élève programme le guidage d'un chariot mobile autonome à l'aide de deux capteurs optiques et de deux sous-programmes de correction (capteur gauche, capteur droit, virages asservis), puis teste le p",
+    "description": "L'élève programme le guidage d'un chariot mobile autonome à l'aide de deux capteurs optiques et de deux sous-programmes de correction (capteur gauche, capteur droit, virages asservis), puis teste le parcours sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1822,7 +1806,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Programmation par blocs · 3e",
-    "description": "L'élève programme la logique de déverrouillage d'un coffre de sécurité avec gestion d'historique de saisies et limitation à 3 tentatives infructueuses avant déclenchement de l'alarme, puis teste le sy",
+    "description": "L'élève programme la logique de déverrouillage d'un coffre de sécurité avec gestion d'historique de saisies et limitation à 3 tentatives infructueuses avant déclenchement de l'alarme, puis teste le système sur une maquette blindée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1870,7 +1854,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Programmation par blocs · 3e",
-    "description": "L'élève programme la régulation de position d'un ascenseur par sous-programmes et tests de seuil comparatifs (treuil motorisé, variable d'étage, consigne d'appel, cabine et contrepoids), puis teste le",
+    "description": "L'élève programme la régulation de position d'un ascenseur par sous-programmes et tests de seuil comparatifs (treuil motorisé, variable d'étage, consigne d'appel, cabine et contrepoids), puis teste les paliers sur une maquette animée.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1918,7 +1902,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Programmation par blocs · 3e",
-    "description": "L'élève programme la surveillance de vol d'un drone médical avec détection de danger par condition OU et procédure d'atterrissage d'urgence progressive (anémomètre, jauge de batterie, altitude, hôpita",
+    "description": "L'élève programme la surveillance de vol d'un drone médical avec détection de danger par condition OU et procédure d'atterrissage d'urgence progressive (anémomètre, jauge de batterie, altitude, hôpital), puis teste le comportement en vol agité.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -1966,7 +1950,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Programmation par blocs · 3e",
-    "description": "L'élève programme la régulation de charge d'un véhicule électrique par boucle conditionnelle et sous-programme de remplissage par paliers (capteur de prise, variable batterie, déconnexion automatique)",
+    "description": "L'élève programme la régulation de charge d'un véhicule électrique par boucle conditionnelle et sous-programme de remplissage par paliers (capteur de prise, variable batterie, déconnexion automatique), puis teste la charge sur une maquette animée.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -2028,7 +2012,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Programmation par blocs · 3e",
-    "description": "L'élève programme la prise de décision d'une voiture autonome par sous-programmes imbriqués et hiérarchie de priorités (caméra IA piéton, télémètre obstacle, capteur de feu tricolore, vitesse de crois",
+    "description": "L'élève programme la prise de décision d'une voiture autonome par sous-programmes imbriqués et hiérarchie de priorités (caméra IA piéton, télémètre obstacle, capteur de feu tricolore, vitesse de croisière), puis teste les réactions sur maquette.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -2090,7 +2074,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Réseau informatique · 5e",
-    "description": "L'élève identifie sur le plan interactif d'un réseau de salle le commutateur, le serveur, la borne Wi-Fi, le routeur et les types de liaison (câble RJ45, ondes radio, fibre), puis teste la circulation",
+    "description": "L'élève identifie sur le plan interactif d'un réseau de salle le commutateur, le serveur, la borne Wi-Fi, le routeur et les types de liaison (câble RJ45, ondes radio, fibre), puis teste la circulation des données avec un ping.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -2110,6 +2094,22 @@ window.COURS_PAR_MISSION = [
           "Le rôle et la structure d'une adresse IP, le rôle des tables de routage",
           "Le débit et les ordres de grandeur associés"
         ]
+      },
+      {
+        "id": "structuration_donnees",
+        "theme": 2,
+        "t": "Structuration et traitement des données",
+        "comp": "Décrire et caractériser l'organisation interne d'un objet ou d'un système technique et ses échanges avec son environnement (énergies, données)",
+        "rep": {
+          "5e": "Déterminer des descripteurs permettant de décrire des objets sous forme de données en précisant leurs types et leurs formats · Décrire et analyser la transformation des données téléversées ou issues d'un OST",
+          "4e": "Décrire et analyser la structuration d'une table de données qui permet une exploitation et une interprétation du comportement d'un OST",
+          "3e": "Représenter sous forme de données les informations de diverses natures utilisées par un OST · Identifier, selon les cas, leur mise en forme, leur transmission, ou leur stockage dans des fichiers (texte, image, nombre) afin de comprendre le fonctionnement de l'OST"
+        },
+        "conn": [
+          "Vocabulaire des données : objet / descripteur / collection (liste) / type (mot/chaîne de caractères, nombre et booléen) / données structurées",
+          "Représentation des données : le bit : élément minimum d'information, représentation par les symboles 0 et 1 ; représentation des booléens, des mots (code ASCII étendu), des nombres entiers naturels",
+          "Traitement des données : mise en forme et traitement de données (calculs, filtre, tri) dans un logiciel (tableur)"
+        ]
       }
     ],
     "themes": [
@@ -2122,7 +2122,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "5e",
     "repNiveau": "5e",
     "categorie": "Réseau informatique · 5e",
-    "description": "L'élève identifie sur le plan interactif les rôles de la Box Internet (modem, switch, Wi-Fi, routeur), glisse la télévision et la console du salon pour les relier par câble, puis teste la connectivité",
+    "description": "L'élève identifie sur le plan interactif les rôles de la Box Internet (modem, switch, Wi-Fi, routeur), glisse la télévision et la console du salon pour les relier par câble, puis teste la connectivité réseau.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -2282,7 +2282,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Réseau informatique · 4e",
-    "description": "Mission de synthèse (25 pts) : l'élève configure la passerelle par défaut d'un poste pour franchir le routeur du collège, puis teste l'accès à un serveur externe à travers l'Internet en comptant les s",
+    "description": "Mission de synthèse (25 pts) : l'élève configure la passerelle par défaut d'un poste pour franchir le routeur du collège, puis teste l'accès à un serveur externe à travers l'Internet en comptant les sauts.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -2508,7 +2508,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "3e",
     "repNiveau": "3e",
     "categorie": "Réseau informatique · 3e",
-    "description": "Mission de synthèse (25 pts) : l'élève configure l'adressage de supervision, autorise le HTTPS chiffré sur le pare-feu, paramètre l'envoi des capteurs urbains vers l'API et décode le bilan des alertes",
+    "description": "Mission de synthèse (25 pts) : l'élève configure l'adressage de supervision, autorise le HTTPS chiffré sur le pare-feu, paramètre l'envoi des capteurs urbains vers l'API et décode le bilan des alertes.",
     "duree": 30,
     "bareme": 25,
     "blocs": [
@@ -2869,7 +2869,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "Niveau 3",
     "repNiveau": "3e",
     "categorie": "Logigrammes · Niveau 3 : Concevoir",
-    "description": "L'élève dessine entièrement le logigramme d'un passage à niveau automatique (sécurité prioritaire par feu clignotant, temporisation de dégagement de 3 s et fermeture des barrières), puis le valide sur",
+    "description": "L'élève dessine entièrement le logigramme d'un passage à niveau automatique (sécurité prioritaire par feu clignotant, temporisation de dégagement de 3 s et fermeture des barrières), puis le valide sur quatre scénarios.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -2917,7 +2917,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "Niveau 3",
     "repNiveau": "3e",
     "categorie": "Logigrammes · Niveau 3 : Concevoir",
-    "description": "Mission de synthèse (25 pts) : l'élève dessine entièrement le logigramme d'un robot tondeuse avec gestion stricte des priorités (repli sous pluie ou batterie faible, manœuvre d'évitement d'obstacle et",
+    "description": "Mission de synthèse (25 pts) : l'élève dessine entièrement le logigramme d'un robot tondeuse avec gestion stricte des priorités (repli sous pluie ou batterie faible, manœuvre d'évitement d'obstacle et tonte normale), puis le valide sur cinq scénarios.",
     "duree": 30,
     "bareme": 25,
     "blocs": [

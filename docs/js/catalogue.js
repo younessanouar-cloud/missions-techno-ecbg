@@ -91,6 +91,8 @@
   var params = new URLSearchParams(location.search);
   var ifaceInitial = params.get('interface');
   if (ifaceInitial) { $('f-iface').value = ifaceInitial; }
+  var qInitial = params.get('q');
+  if (qInitial) { $('q').value = qInitial; }
   // Garder l'URL propre quand l'utilisateur change un filtre
   ['q', 'f-niveau', 'f-iface', 'f-duree'].forEach(function (id) {
     $(id).addEventListener('change', function () { historique(''); });

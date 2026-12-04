@@ -95,7 +95,7 @@ Couleurs.surveiller({
   if(!sm||sm.atelier!=='reseau')return;
   var base=SCENES[sm.template]||SCENES[0];
   SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
-  mission=0;
+  mission=0;window.MISSION_TEMPLATE=sm.template;
   var sel=document.getElementById('mission');
   if(sel){
     sel.innerHTML='';var o=document.createElement('option');o.value='0';
@@ -147,8 +147,8 @@ function chargerMission(){
  document.getElementById('topo-nom').textContent=sc.nom;
  document.getElementById('topo-legend').textContent=noeuds.map(function(n){return n.n;}).join(' · ');
  document.getElementById('ping').textContent='▶ Tester '+sc.cible;
- document.getElementById('attaque').hidden=(mission!==2);
- document.getElementById('regle').querySelector('option[value="block22"]').textContent = mission===2 ? 'Bloquer SSH (22) — protéger l’hôpital' : 'Bloquer SSH (22)';
+ document.getElementById('attaque').hidden=(window.MISSION_TEMPLATE!==2);
+ document.getElementById('regle').querySelector('option[value="block22"]').textContent = window.MISSION_TEMPLATE===2 ? 'Bloquer SSH (22) — protéger l’hôpital' : 'Bloquer SSH (22)';
  document.getElementById('terminal').innerHTML='∼ Mission « '+sc.nom+' » chargée. Lancez le test.';
  document.getElementById('ping-track').hidden=true;
  document.getElementById('verdict').textContent='';
@@ -159,7 +159,7 @@ function valide(ip){return /^(\d{1,3}\.){3}\d{1,3}$/.test(ip)&&ip.split('.').eve
 function estBloque(){
  var sc=s();
  if(regles.r==='denyall')return true;
- if(mission===1&&configs.a&&configs.a[0].indexOf(sc.sous)!==0)return true;
+ if(window.MISSION_TEMPLATE===1&&configs.a&&configs.a[0].indexOf(sc.sous)!==0)return true;
  return false;
 }
 document.getElementById('ping').onclick=function(){

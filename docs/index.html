@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missions Technologie — Collège ECBG (5e · 4e · 3e)</title>
-<meta name="description" content="Portail des missions de technologie du collège ECBG : 5 ateliers interactifs et 71 missions du cycle 4.">
+<meta name="description" content="Portail des missions de technologie du collège ECBG : 5 ateliers interactifs et 71 missions du cycle 4, conformes au BO n°9 du 29/02/2024.">
+<link rel="icon" href="img/ecbg.png" type="image/png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html" aria-label="Accueil Missions Technologie ECBG">
-      <span class="brand-badge" aria-hidden="true">EC</span>
+      <img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG">
       <span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span>
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
@@ -19,86 +20,164 @@
       <a href="catalogue.html">📚 Les 71 missions</a>
       <a href="#ateliers">🎛️ Ateliers</a>
       <a href="#demarche">🧭 Démarche</a>
-    <a href="professeur.html">🔒 Espace professeur</a></nav>
+      <a href="professeur.html">🔒 Espace professeur</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <h1>🛠️ Missions Technologie — Cycle 4</h1>
-    <p>Cinq ateliers interactifs et <strong>71 missions prêtes à l'emploi</strong> pour le collège du centre ECBG. Fiches élève, corrections professeur et simulateurs autocorrigés : tout est ici, sans compte et sans connexion.</p>
-    <div class="hero-chips">
-      <span class="chip menthe">71 missions — aucune omission</span>
-      <span class="chip">5e · 4e · 3e</span>
-      <span class="chip">BO n°9 du 29/02/2024</span>
-    </div>
-    <div class="btn-row" style="margin-top:20px">
-      <a class="btn menthe" href="catalogue.html">📚 Explorer les 71 missions</a>
-      <a class="btn sec" href="#ateliers" style="color:#fff;background:rgba(255,255,255,.12)">🎛️ Choisir un atelier</a>
+  <!-- HERO -->
+  <section class="hero hero-dyn">
+    <div class="hero-logo-box"><img src="img/ecbg.png" alt="Logo du Centre ECBG" class="hero-logo"></div>
+    <div class="hero-copy">
+      <span class="hero-kicker">TECHNOLOGIE · CYCLE 4 · BO n°9 DU 29/02/2024</span>
+      <h1>🛠️ Missions Technologie</h1>
+      <p class="hero-lead">Cinq ateliers interactifs et <strong>71 missions prêtes à l'emploi</strong> pour la 5e, la 4e et la 3e. Manipulez, réglez le schéma, répondez à la situation puis imprimez votre travail à rendre — sans compte ni connexion.</p>
+      <div class="hero-chips">
+        <span class="chip menthe">71 missions — aucune omission</span>
+        <span class="chip">5e · 4e · 3e</span>
+        <span class="chip">22 blocs du BO</span>
+      </div>
+      <form class="search-rapide" id="search-rapide" role="search">
+        <input type="search" id="q-rapide" placeholder="Rechercher une mission : lampe torche, réseau, logigramme…" aria-label="Rechercher une mission">
+        <button type="submit" class="btn menthe small">🔎 Chercher</button>
+      </form>
+      <div class="btn-row hero-actions">
+        <a class="btn menthe" href="catalogue.html">📚 Explorer les 71 missions</a>
+        <a class="btn sec" href="#ateliers" style="color:#fff;background:rgba(255,255,255,.12)">🎛️ Choisir un atelier</a>
+      </div>
     </div>
   </section>
 
+  <!-- CHIFFRES ANIMÉS -->
+  <section class="stats" aria-label="Chiffres clés">
+    <div class="stat"><strong data-compte="71">0</strong><span>missions complètes</span></div>
+    <div class="stat"><strong data-compte="5">0</strong><span>ateliers interactifs</span></div>
+    <div class="stat"><strong data-compte="3">0</strong><span>niveaux du cycle 4</span></div>
+    <div class="stat"><strong data-compte="22">0</strong><span>blocs du programme</span></div>
+  </section>
+
+  <!-- À LA UNE -->
+  <section class="a-la-une">
+    <div class="section-head"><div><span class="section-index">À LA UNE</span><h2>À découvrir maintenant</h2><p>Trois missions tirées au sort parmi les 71 — cliquez pour lire la fiche et ouvrir l'atelier.</p></div><button class="btn sec small" type="button" id="reroll">🔄 Autres missions</button></div>
+    <div class="grid" id="suggestions"></div>
+  </section>
+
+  <!-- ATELIERS -->
   <section id="ateliers">
     <div class="section-head">
-      <div><span class="section-index">01 — Ateliers</span><h2>Les 5 interfaces de manipulation</h2><p>Cliquez sur un atelier pour le lancer, ou ouvrez une mission depuis le catalogue pour travailler sur un cas précis.</p></div>
+      <div><span class="section-index">01 — Ateliers</span><h2>Les 5 interfaces de manipulation</h2><p>Ouvrez un atelier, ou lancez une mission précise depuis le catalogue : le schéma et la banque de composants s'adaptent automatiquement.</p></div>
     </div>
-    <div class="grid">
-      <article class="carte">
+    <div class="grid ateliers-grid">
+      <article class="carte carte-atelier accent-1 fade-up">
         <span class="ico" aria-hidden="true">⚡</span>
         <h3>1. Banc Chaînes de Fonctionnement</h3>
-        <p>Composez la chaîne d'information (Acquérir → Traiter → Communiquer) et la chaîne d'énergie (Alimenter → Distribuer → Convertir → Transmettre), puis simulez les flux et calculez U, I, P, E.</p>
+        <p>Composez la chaîne d'information (Acquérir → Traiter → Communiquer) et la chaîne d'énergie (Alimenter → Distribuer → Convertir → Transmettre), puis simulez les flux et calculez U, I, P, E avec les instruments de la fiche.</p>
         <p class="meta">21 missions · 5e / 4e / 3e</p>
         <div class="btn-row"><a class="btn small" href="chaines.html">⚡ Ouvrir l'atelier</a><a class="btn sec small" href="catalogue.html?interface=chaines">Voir les missions</a></div>
       </article>
-      <article class="carte">
+      <article class="carte carte-atelier accent-2 fade-up">
         <span class="ico" aria-hidden="true">🧩</span>
         <h3>2. Studio Blockly / Scratch</h3>
         <p>Programmez par blocs avec les couleurs Scratch 3, réglez les capteurs, lancez la scène animée et vérifiez automatiquement le cahier des charges.</p>
         <p class="meta">21 missions · 5e / 4e / 3e</p>
         <div class="btn-row"><a class="btn small" href="blocs.html">🧩 Ouvrir l'atelier</a><a class="btn sec small" href="catalogue.html?interface=blocs">Voir les missions</a></div>
       </article>
-      <article class="carte">
+      <article class="carte carte-atelier accent-3 fade-up">
         <span class="ico" aria-hidden="true">🌐</span>
         <h3>3. Simulateur Réseau Mini-Filius</h3>
         <p>Explorez une topologie, configurez chaque équipement (IPv4, masque, passerelle, DNS), posez des règles de pare-feu et testez avec un ping animé.</p>
         <p class="meta">12 missions · 5e / 4e / 3e</p>
         <div class="btn-row"><a class="btn small" href="reseau.html">🌐 Ouvrir l'atelier</a><a class="btn sec small" href="catalogue.html?interface=reseau">Voir les missions</a></div>
       </article>
-      <article class="carte">
+      <article class="carte carte-atelier accent-4 fade-up">
         <span class="ico" aria-hidden="true">🔀</span>
         <h3>4. Atelier Logigramme</h3>
-        <p>Complétez ou dessinez un logigramme avec symboles et flèches, puis testez votre dessin sur une maquette animée. Trois niveaux de difficulté.</p>
+        <p>Complétez ou dessinez un logigramme avec les symboles de la fiche, puis testez votre dessin sur la maquette animée.</p>
         <p class="meta">9 missions · Découverte / Réguler / Concevoir</p>
         <div class="btn-row"><a class="btn small" href="logigramme.html">🔀 Ouvrir l'atelier</a><a class="btn sec small" href="catalogue.html?interface=logigramme">Voir les missions</a></div>
       </article>
-      <article class="carte">
+      <article class="carte carte-atelier accent-5 fade-up">
         <span class="ico" aria-hidden="true">🧊</span>
         <h3>5. Atelier Modélisation Volumique 3D</h3>
         <p>Assemblez des formes cotées au millimètre, placez-les en X, Y et en élévation, creusez des perçages et calculez le volume de matière.</p>
         <p class="meta">8 missions · Série unique cycle 4</p>
         <div class="btn-row"><a class="btn small" href="volume.html">🧊 Ouvrir l'atelier</a><a class="btn sec small" href="catalogue.html?interface=volume">Voir les missions</a></div>
       </article>
-      <article class="carte" style="background:#F0F5FF">
+      <article class="carte carte-atelier accent-6 fade-up" style="background:#F0F5FF">
         <span class="ico" aria-hidden="true">📚</span>
         <h3>Catalogue complet</h3>
-        <p>Les 71 missions avec niveau, durée, barème, description, fiche élève et correction professeur. Recherche instantanée et filtres combinables.</p>
+        <p>Les 71 missions avec niveau, durée, barème, énoncé complet, fiche élève et correction professeur. Recherche instantanée et filtres combinables.</p>
         <p class="meta">21 + 21 + 12 + 9 + 8 = 71 missions</p>
         <div class="btn-row"><a class="btn small" href="catalogue.html">📚 Ouvrir le catalogue</a></div>
       </article>
     </div>
   </section>
 
+  <!-- DÉMARCHE -->
   <section id="demarche">
     <div class="section-head"><div><span class="section-index">02 — Démarche</span><h2>Comment travailler ?</h2></div></div>
     <div class="grid">
-      <div class="carte"><span class="ico">1</span><h3>Choisir sa mission</h3><p>Dans le catalogue, filtrez par niveau (5e, 4e, 3e) ou par atelier. Chaque carte indique la durée et le barème indicatifs.</p></div>
-      <div class="carte"><span class="ico">2</span><h3>Ouvrir le sujet</h3><p>La fiche élève donne l'objectif, le matériel et les étapes. Basculez en vue professeur pour voir la correction et les conseils.</p></div>
-      <div class="carte"><span class="ico">3</span><h3>Manipuler et vérifier</h3><p>Utilisez l'atelier correspondant : les simulateurs sont autocorrigés et affichent immédiatement ce qui fonctionne.</p></div>
+      <div class="carte fade-up"><span class="ico">1</span><h3>Choisir sa mission</h3><p>Dans le catalogue, filtrez par niveau ou par atelier. Chaque carte indique la durée et le barème indicatifs.</p></div>
+      <div class="carte fade-up"><span class="ico">2</span><h3>Lire et manipuler</h3><p>La fiche donne l'énoncé complet et la situation. Placez les modules dans le simulateur, réglez les instruments, vérifiez.</p></div>
+      <div class="carte fade-up"><span class="ico">3</span><h3>Rendre son travail</h3><p>Indiquez votre nom (ou ceux du groupe), répondez à la situation, actualisez le schéma puis imprimez ou téléchargez votre copie.</p></div>
     </div>
   </section>
 </main>
 
 <button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Missions de technologie, cycle 4 · Programme BO n°9 du 29/02/2024</footer>
+
+<script src="js/missions_data.js"></script>
+<script>
+(function(){
+  'use strict';
+  // Recherche rapide -> catalogue
+  var f=document.getElementById('search-rapide');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=document.getElementById('q-rapide').value.trim();
+    location.href='catalogue.html'+(q?'?q='+encodeURIComponent(q):'');
+  });
+
+  // Compteurs animés
+  function compte(el){
+    var cible=+el.getAttribute('data-compte'), t0=null;
+    function step(ts){
+      if(!t0)t0=ts;
+      var p=Math.min(1,(ts-t0)/900);
+      el.textContent=Math.round(cible*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('[data-compte]').forEach(compte);
+
+  // Suggestions dynamiques
+  function tirer(){
+    var ms=(window.MISSIONS||[]).slice(), choix=[];
+    while(ms.length&&choix.length<3){choix.push(ms.splice(Math.floor(Math.random()*ms.length),1)[0]);}
+    document.getElementById('suggestions').innerHTML=choix.map(function(m){
+      return '<article class="carte suggestion"><span class="ico">'+(m.icone||'🧪')+'</span>'+
+        '<h3>'+m.titre.replace(/^[^\w]+\s*/,'')+'</h3>'+
+        '<p>'+String(m.description||'').slice(0,120)+'…</p>'+
+        '<p class="meta">'+m.niveau+' · '+m.duree_min+' min · '+m.bareme+' pts</p>'+
+        '<div class="btn-row"><a class="btn small" href="mission.html?id='+m.id+'">📄 Voir la fiche</a></div></article>';
+    }).join('');
+  }
+  tirer();
+  document.getElementById('reroll').addEventListener('click',tirer);
+
+  // Apparition progressive des cartes
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target);}});
+    },{threshold:.1});
+    document.querySelectorAll('.fade-up').forEach(function(el){obs.observe(el);});
+  }else{
+    document.querySelectorAll('.fade-up').forEach(function(el){el.classList.add('visible');});
+  }
+})();
+</script>
 </body>
 </html>

@@ -118,7 +118,7 @@ if(fiche){
  $('m-retour').href='mission.html?id='+fiche.id;
  var ateliers={'Chaînes':'chaines','Blocs':'blocs','Réseau':'reseau','Logigramme':'logigramme','volumique':'volume'};
  var c=fiche.categorie.toLowerCase(), cle=Object.keys(ateliers).filter(function(k){return c.indexOf(k.toLowerCase())>=0;})[0];
- $('m-atelier').href=(cle?ateliers[cle]:'index.html')+'.html';
+ $('m-atelier').href=(cle?ateliers[cle]:'index.html')+'.html'+(fiche.id?'?mission='+fiche.id:'');
 } else {
  /* Ancien mode thématique */
  var id=params.get('theme')||'chaines', c0=(window.COURS_LIES||{})[id]||window.COURS_LIES.chaines;

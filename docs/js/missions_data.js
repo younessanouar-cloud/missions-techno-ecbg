@@ -6,11 +6,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "5e",
     "titre": "🔦 La lampe torche à DEL",
-    "description": "L'élève place dans la chaîne d'énergie d'une lampe torche les composants (piles, interrupteur, DEL, réflecteur) et les formes d'énergie, puis ouvre et ferme l'interrupteur pour observer l'effet. Aucun",
+    "description": "L'élève place dans la chaîne d'énergie d'une lampe torche les composants (piles, interrupteur, DEL, réflecteur) et les formes d'énergie, puis ouvre et ferme l'interrupteur pour observer l'effet. Aucune valeur électrique : première mission de 5e.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "2, 9",
-    "slug_source": "lampe-torche"
+    "slug_source": "lampe-torche",
+    "notions_source": "Chaîne d'énergie Alimenter, Distribuer, Convertir, Transmettre (piles, interrupteur, DEL, réflecteur) ; effet de l'interrupteur."
   },
   {
     "id": 2,
@@ -42,11 +43,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "5e",
     "titre": "💡 L'éclairage automatique d'un couloir",
-    "description": "L'élève complète la chaîne d'information (capteur PIR, module logique, relais) et la chaîne d'énergie (réseau électrique, contacteur, dalle DEL) pour comprendre l'allumage automatique et l'économie d'",
+    "description": "L'élève complète la chaîne d'information (capteur PIR, module logique, relais) et la chaîne d'énergie (réseau électrique, contacteur, dalle DEL) pour comprendre l'allumage automatique et l'économie d'énergie.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "12, 13",
-    "slug_source": "eclairage-couloir"
+    "slug_source": "eclairage-couloir",
+    "notions_source": "Première chaîne d'information (détecteur de présence, carte, lampe) ; capteur et actionneur."
   },
   {
     "id": 5,
@@ -90,11 +92,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "🪟 Le volet roulant automatique",
-    "description": "L'élève complète la chaîne d'information (photorésistance, carte, câbles) et la chaîne d'énergie (alimentation, relais, moteur tubulaire, tube d'enroulement), puis teste le seuil crépusculaire de 50 l",
+    "description": "L'élève complète la chaîne d'information (photorésistance, carte, câbles) et la chaîne d'énergie (alimentation, relais, moteur tubulaire, tube d'enroulement), puis teste le seuil crépusculaire de 50 lux et relève la tension de 24 V.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "2",
-    "slug_source": "volet-roulant"
+    "slug_source": "volet-roulant",
+    "notions_source": "Acquérir (capteur de luminosité), Traiter, Communiquer vers le moteur ; capteur analogique ou logique."
   },
   {
     "id": 9,
@@ -102,11 +105,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "🌱 L'arrosage automatique du potager",
-    "description": "L'élève complète la chaîne d'information (hygromètre, programmateur, commande) et la chaîne d'énergie (transformateur, transistor, électrovanne, tuyaux), puis teste le seuil d'humidité de 30 % et relè",
+    "description": "L'élève complète la chaîne d'information (hygromètre, programmateur, commande) et la chaîne d'énergie (transformateur, transistor, électrovanne, tuyaux), puis teste le seuil d'humidité de 30 % et relève la tension de 12 V.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "2, 5",
-    "slug_source": "arrosage-auto"
+    "slug_source": "arrosage-auto",
+    "notions_source": "Capteur d'humidité, électrovanne ; fonctions de service et critères."
   },
   {
     "id": 10,
@@ -114,11 +118,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "🌿 La serre automatisée",
-    "description": "L'élève complète la chaîne d'information (thermomètre, microcontrôleur Arduino, écran LCD) et la chaîne d'énergie (batterie, relais/pont en H, moteur, vérin vis-écrou, lucarne), puis teste le seuil de",
+    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "2, 6",
-    "slug_source": "serre"
+    "slug_source": "serre",
+    "notions_source": "Si… alors… sinon avec un seuil de température."
   },
   {
     "id": 11,
@@ -126,11 +131,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "🌡️ Le thermostat d'ambiance connecté",
-    "description": "L'élève complète la chaîne d'information (sonde, régulateur, radio) et la chaîne d'énergie (secteur alternatif, contacteur, résistance, diffuseur alu), puis teste la consigne de 19 °C et relève la ten",
+    "description": "L'élève complète la chaîne d'information (sonde, régulateur, radio) et la chaîne d'énergie (secteur alternatif, contacteur, résistance, diffuseur alu), puis teste la consigne de 19 °C et relève la tension de 230 V.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6",
-    "slug_source": "thermostat"
+    "slug_source": "thermostat",
+    "notions_source": "Consigne, capteur de retour, asservissement en boucle fermée."
   },
   {
     "id": 12,
@@ -138,11 +144,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "💻 Le ventilateur d'un ordinateur",
-    "description": "L'élève complète la chaîne d'information (diode thermique, puce carte mère, ligne PWM) et la chaîne d'énergie (alimentation PC, variateur, moteur brushless, pales), puis teste l'alerte à 70 °C et relè",
+    "description": "L'élève complète la chaîne d'information (diode thermique, puce carte mère, ligne PWM) et la chaîne d'énergie (alimentation PC, variateur, moteur brushless, pales), puis teste l'alerte à 70 °C et relève la tension de 12 V.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6",
-    "slug_source": "ventilateur-pc"
+    "slug_source": "ventilateur-pc",
+    "notions_source": "Variateur de vitesse, régulation de la température, lecture de U et I."
   },
   {
     "id": 13,
@@ -150,11 +157,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "💡 Le lampadaire de la Smart City",
-    "description": "Mission de synthèse (25 pts) : double acquisition (crépusculaire et radar), microcontrôleur et gradation ; chaîne d'énergie solaire autonome (batterie, driver DEL, projecteur, lentille optique) avec 3",
+    "description": "Mission de synthèse (25 pts) : double acquisition (crépusculaire et radar), microcontrôleur et gradation ; chaîne d'énergie solaire autonome (batterie, driver DEL, projecteur, lentille optique) avec 3 modes d'éclairage.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "10, 18",
-    "slug_source": "lampadaire-solaire"
+    "slug_source": "lampadaire-solaire",
+    "notions_source": "Capteurs de présence et de luminosité, DEL, économies d'énergie."
   },
   {
     "id": 14,
@@ -162,11 +170,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "🚌 Le bus électrique urbain",
-    "description": "Mission de synthèse (25 pts) : chaîne d'information (pédale, calculateur central, bus CAN) et chaîne d'énergie de forte puissance (batterie de traction, onduleur, moteur synchrone, pont réducteur et r",
+    "description": "Mission de synthèse (25 pts) : chaîne d'information (pédale, calculateur central, bus CAN) et chaîne d'énergie de forte puissance (batterie de traction, onduleur, moteur synchrone, pont réducteur et roues motrices) avec relevé des grandeurs électriques U et I.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "6, 10",
-    "slug_source": "bus-electrique"
+    "slug_source": "bus-electrique",
+    "notions_source": "Synthèse : chaîne d'information + chaîne d'énergie, capacité Q = I × t (formule donnée), autonomie."
   },
   {
     "id": 15,
@@ -174,11 +183,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "3e",
     "titre": "🚪 Le portail coulissant automatique solaire",
-    "description": "L'élève complète la chaîne d'information (radio, cellules, carte, gyrophare) et la chaîne d'énergie autonome (batterie solaire, relais, motoréducteur, crémaillère), puis relève U (24 V) et I (2,5 A) p",
+    "description": "L'élève complète la chaîne d'information (radio, cellules, carte, gyrophare) et la chaîne d'énergie autonome (batterie solaire, relais, motoréducteur, crémaillère), puis relève U (24 V) et I (2,5 A) pour calculer la puissance P = 60 W.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "2",
-    "slug_source": "portail"
+    "slug_source": "portail",
+    "notions_source": "24 V, photocellules, pignon-crémaillère ; sécurité."
   },
   {
     "id": 16,
@@ -186,11 +196,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "3e",
     "titre": "📡 La station météo connectée autonome",
-    "description": "L'élève complète la chaîne d'information (capteurs météo, microcontrôleur basse consommation, émetteur LoRa) et la chaîne d'énergie autonome (accumulateur, BMS, module radio, antenne), puis relève U (",
+    "description": "L'élève complète la chaîne d'information (capteurs météo, microcontrôleur basse consommation, émetteur LoRa) et la chaîne d'énergie autonome (accumulateur, BMS, module radio, antenne), puis relève U (5 V) et I (40 mA) pour calculer la puissance d'émission P = 200 mW.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "10",
-    "slug_source": "station-meteo"
+    "slug_source": "station-meteo",
+    "notions_source": "Nœud capteur, passerelle, énergie et mise en veille (IoT)."
   },
   {
     "id": 17,
@@ -198,11 +209,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "3e",
     "titre": "🚏 L'abribus solaire autonome",
-    "description": "L'élève complète la chaîne d'information (cellule, automate, faisceau) et la chaîne d'énergie (batterie solaire, contrôleur, projecteur DEL, diffuseur), puis relève U (12 V) et I (2 A) pour une nuit d",
+    "description": "L'élève complète la chaîne d'information (cellule, automate, faisceau) et la chaîne d'énergie (batterie solaire, contrôleur, projecteur DEL, diffuseur), puis relève U (12 V) et I (2 A) pour une nuit de 10 h et calcule P = 24 W, E = 240 W·h et Q = 20 A·h.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "12",
-    "slug_source": "abribus-solaire"
+    "slug_source": "abribus-solaire",
+    "notions_source": "Dimensionnement panneau + batterie, E = P × t, Q = I × t."
   },
   {
     "id": 18,
@@ -210,11 +222,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "3e",
     "titre": "🚁 Le drone d'inspection d'ouvrages d'art",
-    "description": "L'élève complète la chaîne d'information (gyroscope, contrôleur de vol, ESC) et la chaîne d'énergie (batterie LiPo, variateurs, moteurs brushless, hélices), puis relève U (15 V) et I (20 A) en vol sta",
+    "description": "L'élève complète la chaîne d'information (gyroscope, contrôleur de vol, ESC) et la chaîne d'énergie (batterie LiPo, variateurs, moteurs brushless, hélices), puis relève U (15 V) et I (20 A) en vol stationnaire pour calculer la puissance P = 300 W.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "2",
-    "slug_source": "drone-surveillance"
+    "slug_source": "drone-surveillance",
+    "notions_source": "Centrale inertielle, variateurs et moteurs brushless, batterie LiPo."
   },
   {
     "id": 19,
@@ -222,11 +235,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "3e",
     "titre": "🚲 Le vélo à assistance électrique (VAE)",
-    "description": "L'élève complète la chaîne d'information (capteurs de couple et vitesse, contrôleur, console) et la chaîne d'énergie (batterie Lithium, variateur, moteur pédalier, chaîne/pignon), puis relève U (36 V)",
+    "description": "L'élève complète la chaîne d'information (capteurs de couple et vitesse, contrôleur, console) et la chaîne d'énergie (batterie Lithium, variateur, moteur pédalier, chaîne/pignon), puis relève U (36 V) et I (7 A) à 20 km/h pour calculer la puissance P = 252 W et observe la coupure légale à 25 km/h.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "12",
-    "slug_source": "vae"
+    "slug_source": "vae",
+    "notions_source": "Autonomie, bilan énergétique, rendement."
   },
   {
     "id": 20,
@@ -234,11 +248,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "3e",
     "titre": "🌱 La ferme verticale connectée",
-    "description": "Mission de synthèse (25 pts) : chaîne d'information (capteurs d'ambiance et flotteur, automate, Ethernet) et chaîne d'énergie (réseau du bâtiment, contacteurs, rampes DEL et pompe), puis relève U (230",
+    "description": "Mission de synthèse (25 pts) : chaîne d'information (capteurs d'ambiance et flotteur, automate, Ethernet) et chaîne d'énergie (réseau du bâtiment, contacteurs, rampes DEL et pompe), puis relève U (230 V) et I (4 A) de jour pour calculer la puissance P = 920 W et l'énergie E = 9200 W·h pour t = 10 h.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "10, 14",
-    "slug_source": "ferme-verticale"
+    "slug_source": "ferme-verticale",
+    "notions_source": "Régulation de plusieurs grandeurs (lumière, température, arrosage), énergie."
   },
   {
     "id": 21,
@@ -246,11 +261,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "3e",
     "titre": "🔌 La borne de recharge solaire",
-    "description": "Mission de synthèse (25 pts) : chaîne d'information (badge RFID, gestionnaire d'énergie, passerelle réseau) et chaîne d'énergie (ombrière solaire et batterie, onduleur, chargeur du véhicule, câble), p",
+    "description": "Mission de synthèse (25 pts) : chaîne d'information (badge RFID, gestionnaire d'énergie, passerelle réseau) et chaîne d'énergie (ombrière solaire et batterie, onduleur, chargeur du véhicule, câble), puis relève U (230 V) et I (32 A) pour calculer la puissance P = 7 360 W et l'énergie E = 22 080 W·h pour t = 3 h.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "12, 14",
-    "slug_source": "borne-recharge"
+    "slug_source": "borne-recharge",
+    "notions_source": "Synthèse : production, stockage, consommation, bilan sur une journée."
   },
   {
     "id": 22,
@@ -258,11 +274,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "5e",
     "titre": "🚦 Le feu piéton automatique",
-    "description": "L'élève complète un programme par blocs qui commande les feux d'un passage piéton (boucle sans fin, durées, ordre des feux), puis le teste sur une maquette animée : les voitures s'arrêtent-elles pour",
+    "description": "L'élève complète un programme par blocs qui commande les feux d'un passage piéton (boucle sans fin, durées, ordre des feux), puis le teste sur une maquette animée : les voitures s'arrêtent-elles pour laisser traverser ?",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6",
-    "slug_source": "feu-pieton"
+    "slug_source": "feu-pieton",
+    "notions_source": "Séquence d'instructions, attendre."
   },
   {
     "id": 23,
@@ -270,11 +287,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "5e",
     "titre": "💡 L'éclairage automatique",
-    "description": "L'élève complète un programme par blocs qui allume une lampe pendant 5 secondes lors du passage d'une personne (détection infrarouge, condition si-alors-sinon, temporisation), puis le teste sur une ma",
+    "description": "L'élève complète un programme par blocs qui allume une lampe pendant 5 secondes lors du passage d'une personne (détection infrarouge, condition si-alors-sinon, temporisation), puis le teste sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6, 13",
-    "slug_source": "eclairage-auto"
+    "slug_source": "eclairage-auto",
+    "notions_source": "Condition Si… alors."
   },
   {
     "id": 24,
@@ -282,11 +300,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "5e",
     "titre": "🛒 Le tapis de caisse automatique",
-    "description": "L'élève complète un programme par blocs avec un capteur optique et un seuil de basculement (boucle infinie, condition lumière_cellule < seuil, arrêt et marche moteur), puis teste l'arrêt automatique d",
+    "description": "L'élève complète un programme par blocs avec un capteur optique et un seuil de basculement (boucle infinie, condition lumière_cellule < seuil, arrêt et marche moteur), puis teste l'arrêt automatique devant la caissière.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6, 13",
-    "slug_source": "tapis"
+    "slug_source": "tapis",
+    "notions_source": "Condition sur un capteur (lumière < 40), arrêt du moteur."
   },
   {
     "id": 25,
@@ -294,11 +313,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "5e",
     "titre": "🚧 La barrière de parking",
-    "description": "L'élève complète un programme par blocs pour une barrière d'accès motorisée (boucle de détection au sol, ouverture, feu vert, temporisation de 5 secondes et refermeture), puis teste la séquence sur un",
+    "description": "L'élève complète un programme par blocs pour une barrière d'accès motorisée (boucle de détection au sol, ouverture, feu vert, temporisation de 5 secondes et refermeture), puis teste la séquence sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6, 12",
-    "slug_source": "barriere-parking"
+    "slug_source": "barriere-parking",
+    "notions_source": "Séquence + condition : ouvrir, attendre, refermer."
   },
   {
     "id": 26,
@@ -306,11 +326,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "5e",
     "titre": "🌱 La serre automatisée",
-    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique s",
+    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "13",
-    "slug_source": "serre-ventilateur"
+    "slug_source": "serre-ventilateur",
+    "notions_source": "Si… alors… sinon avec un seuil de température."
   },
   {
     "id": 27,
@@ -318,11 +339,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "5e",
     "titre": "🌧️ L'essuie-glace automatique",
-    "description": "L'élève complète un programme par blocs avec boucles imbriquées pour un essuie-glace asservi (capteur de pluie, 3 balayages d'affilée, pause de 2 secondes et arrêt), puis teste le cycle sur une maquet",
+    "description": "L'élève complète un programme par blocs avec boucles imbriquées pour un essuie-glace asservi (capteur de pluie, 3 balayages d'affilée, pause de 2 secondes et arrêt), puis teste le cycle sur une maquette animée.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "6, 12",
-    "slug_source": "essuie-glace"
+    "slug_source": "essuie-glace",
+    "notions_source": "Boucle Répéter, capteur de pluie, deux vitesses."
   },
   {
     "id": 28,
@@ -342,11 +364,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "4e",
     "titre": "🚶 Le compteur de visiteurs d'une salle",
-    "description": "L'élève programme un compteur de visiteurs avec variable, incrémentation et seuil d'effectif maximal (cellule infrarouge, condition de passage, voyant rouge), puis teste le comptage sur une maquette a",
+    "description": "L'élève programme un compteur de visiteurs avec variable, incrémentation et seuil d'effectif maximal (cellule infrarouge, condition de passage, voyant rouge), puis teste le comptage sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "3",
-    "slug_source": "compteur-visiteurs"
+    "slug_source": "compteur-visiteurs",
+    "notions_source": "Variable, ajouter 1 à chaque passage."
   },
   {
     "id": 30,
@@ -354,11 +377,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "4e",
     "titre": "🅿️ Le parking souterrain intelligent",
-    "description": "L'élève programme la gestion des places d'un parking et l'accès par double condition ET (bouton borne, variable places_libres, décomptage et message radio complet), puis teste l'ouverture sur une maqu",
+    "description": "L'élève programme la gestion des places d'un parking et l'accès par double condition ET (bouton borne, variable places_libres, décomptage et message radio complet), puis teste l'ouverture sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "3, 7",
-    "slug_source": "parking"
+    "slug_source": "parking",
+    "notions_source": "Variable `places_libres`, opérateur ET, message « complet »."
   },
   {
     "id": 31,
@@ -366,11 +390,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "4e",
     "titre": "🥤 Le distributeur de boissons",
-    "description": "L'élève programme un monnayeur avec variable credit, détection du tarif et déduction du montant (capteur de pièce, délivrance de canette, remise à zéro et voyant vert), puis teste le paiement sur une",
+    "description": "L'élève programme un monnayeur avec variable credit, détection du tarif et déduction du montant (capteur de pièce, délivrance de canette, remise à zéro et voyant vert), puis teste le paiement sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "3",
-    "slug_source": "distributeur-boissons"
+    "slug_source": "distributeur-boissons",
+    "notions_source": "Variable crédit, comparaison, soustraction."
   },
   {
     "id": 32,
@@ -378,11 +403,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "4e",
     "titre": "🚨 L'alarme anti-intrusion de la maison",
-    "description": "L'élève programme une centrale d'alarme avec double condition ET, temporisation de sirène et veille (contact magnétique de porte, armement au clavier, sirène sonore de 10 s et voyant rouge), puis test",
+    "description": "L'élève programme une centrale d'alarme avec double condition ET, temporisation de sirène et veille (contact magnétique de porte, armement au clavier, sirène sonore de 10 s et voyant rouge), puis teste l'effraction sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "7",
-    "slug_source": "alarme-maison"
+    "slug_source": "alarme-maison",
+    "notions_source": "ET / OU : porte ouverte ET alarme activée ; code."
   },
   {
     "id": 33,
@@ -390,11 +416,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "4e",
     "titre": "🌡️ Le thermostat programmable",
-    "description": "L'élève programme un thermostat d'ambiance avec consigne, seuils et blocs imbriqués (sonde thermique, commande de chauffage et climatisation, extinction au repos), puis teste la régulation sur une maq",
+    "description": "L'élève programme un thermostat d'ambiance avec consigne, seuils et blocs imbriqués (sonde thermique, commande de chauffage et climatisation, extinction au repos), puis teste la régulation sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "3, 7",
-    "slug_source": "thermostat-programme"
+    "slug_source": "thermostat-programme",
+    "notions_source": "Variable de consigne, Si… sinon si… sinon."
   },
   {
     "id": 34,
@@ -402,11 +429,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "4e",
     "titre": "🚪 Le portail automatique de garage",
-    "description": "L'élève programme la fermeture d'un portail avec capteurs logiques et arrêt d'urgence prioritaire (télécommande, cellule photoélectrique, condition ET NON, arrêt instantané et voyant rouge), puis test",
+    "description": "L'élève programme la fermeture d'un portail avec capteurs logiques et arrêt d'urgence prioritaire (télécommande, cellule photoélectrique, condition ET NON, arrêt instantané et voyant rouge), puis teste les réactions sur une maquette animée.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "7",
-    "slug_source": "portail-garage"
+    "slug_source": "portail-garage",
+    "notions_source": "ET + NON : photocellule, fin de course, priorité à la sécurité."
   },
   {
     "id": 35,
@@ -414,11 +442,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "4e",
     "titre": "💡 Le lampadaire intelligent",
-    "description": "L'élève programme la minuterie d'un lampadaire intelligent avec double condition crépuscule et passage, décompte de temporisation et extinction au repos (sonde de luminosité, capteur de présence, vari",
+    "description": "L'élève programme la minuterie d'un lampadaire intelligent avec double condition crépuscule et passage, décompte de temporisation et extinction au repos (sonde de luminosité, capteur de présence, variable minuterie), puis teste le décompte sur une maquette animée.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "7, 18",
-    "slug_source": "lampadaire-smart"
+    "slug_source": "lampadaire-smart",
+    "notions_source": "Luminosité ET présence, minuterie avec variable."
   },
   {
     "id": 36,
@@ -426,11 +455,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "3e",
     "titre": "🌱 L'arrosage intelligent",
-    "description": "L'élève programme un système d'irrigation connectée avec sous-programme et paramètre de durée (sonde d'humidité capacitive, électrovanne, condition de seuil, pause d'infiltration), puis teste l'arrosa",
+    "description": "L'élève programme un système d'irrigation connectée avec sous-programme et paramètre de durée (sonde d'humidité capacitive, électrovanne, condition de seuil, pause d'infiltration), puis teste l'arrosage sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6",
-    "slug_source": "arrosage-intelligent"
+    "slug_source": "arrosage-intelligent",
+    "notions_source": "Sous-programme avec un paramètre (durée), condition météo."
   },
   {
     "id": 37,
@@ -438,11 +468,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "3e",
     "titre": "🤖 Le robot suiveur de ligne",
-    "description": "L'élève programme le guidage d'un chariot mobile autonome à l'aide de deux capteurs optiques et de deux sous-programmes de correction (capteur gauche, capteur droit, virages asservis), puis teste le p",
+    "description": "L'élève programme le guidage d'un chariot mobile autonome à l'aide de deux capteurs optiques et de deux sous-programmes de correction (capteur gauche, capteur droit, virages asservis), puis teste le parcours sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "3, 6",
-    "slug_source": "robot-suiveur"
+    "slug_source": "robot-suiveur",
+    "notions_source": "Boucle, deux capteurs, sous-programmes `tourner_gauche` / `tourner_droite`."
   },
   {
     "id": 38,
@@ -450,11 +481,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "3e",
     "titre": "🔐 Le coffre-fort électronique",
-    "description": "L'élève programme la logique de déverrouillage d'un coffre de sécurité avec gestion d'historique de saisies et limitation à 3 tentatives infructueuses avant déclenchement de l'alarme, puis teste le sy",
+    "description": "L'élève programme la logique de déverrouillage d'un coffre de sécurité avec gestion d'historique de saisies et limitation à 3 tentatives infructueuses avant déclenchement de l'alarme, puis teste le système sur une maquette blindée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "3, 6",
-    "slug_source": "coffre-fort"
+    "slug_source": "coffre-fort",
+    "notions_source": "Variables, liste, compteur d'essais."
   },
   {
     "id": 39,
@@ -462,11 +494,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "3e",
     "titre": "🛗 L'ascenseur multiniveau",
-    "description": "L'élève programme la régulation de position d'un ascenseur par sous-programmes et tests de seuil comparatifs (treuil motorisé, variable d'étage, consigne d'appel, cabine et contrepoids), puis teste le",
+    "description": "L'élève programme la régulation de position d'un ascenseur par sous-programmes et tests de seuil comparatifs (treuil motorisé, variable d'étage, consigne d'appel, cabine et contrepoids), puis teste les paliers sur une maquette animée.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6",
-    "slug_source": "ascenseur"
+    "slug_source": "ascenseur",
+    "notions_source": "Variable `étage`, sous-programmes monter / descendre."
   },
   {
     "id": 40,
@@ -474,11 +507,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "3e",
     "titre": "🚁 Le drone de livraison autonome",
-    "description": "L'élève programme la surveillance de vol d'un drone médical avec détection de danger par condition OU et procédure d'atterrissage d'urgence progressive (anémomètre, jauge de batterie, altitude, hôpita",
+    "description": "L'élève programme la surveillance de vol d'un drone médical avec détection de danger par condition OU et procédure d'atterrissage d'urgence progressive (anémomètre, jauge de batterie, altitude, hôpital), puis teste le comportement en vol agité.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6",
-    "slug_source": "drone-medical"
+    "slug_source": "drone-medical",
+    "notions_source": "Condition OU, sous-programmes, boucle jusqu'à `altitude = 0`."
   },
   {
     "id": 41,
@@ -486,11 +520,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "3e",
     "titre": "⚡ La station de recharge rapide",
-    "description": "L'élève programme la régulation de charge d'un véhicule électrique par boucle conditionnelle et sous-programme de remplissage par paliers (capteur de prise, variable batterie, déconnexion automatique)",
+    "description": "L'élève programme la régulation de charge d'un véhicule électrique par boucle conditionnelle et sous-programme de remplissage par paliers (capteur de prise, variable batterie, déconnexion automatique), puis teste la charge sur une maquette animée.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "6",
-    "slug_source": "station-recharge"
+    "slug_source": "station-recharge",
+    "notions_source": "Boucle tant que, pourcentage de batterie, sous-programmes."
   },
   {
     "id": 42,
@@ -498,11 +533,12 @@ window.MISSIONS = [
     "icone": "🧩",
     "niveau": "3e",
     "titre": "🚗 La voiture autonome urbaine",
-    "description": "L'élève programme la prise de décision d'une voiture autonome par sous-programmes imbriqués et hiérarchie de priorités (caméra IA piéton, télémètre obstacle, capteur de feu tricolore, vitesse de crois",
+    "description": "L'élève programme la prise de décision d'une voiture autonome par sous-programmes imbriqués et hiérarchie de priorités (caméra IA piéton, télémètre obstacle, capteur de feu tricolore, vitesse de croisière), puis teste les réactions sur maquette.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "6, 9, 14",
-    "slug_source": "voiture-autonome"
+    "slug_source": "voiture-autonome",
+    "notions_source": "Synthèse : priorités (feu, piéton, distance), sous-programmes imbriqués."
   },
   {
     "id": 43,
@@ -510,11 +546,12 @@ window.MISSIONS = [
     "icone": "🌐",
     "niveau": "5e",
     "titre": "🏫 Le réseau de la salle de Technologie",
-    "description": "L'élève identifie sur le plan interactif d'un réseau de salle le commutateur, le serveur, la borne Wi-Fi, le routeur et les types de liaison (câble RJ45, ondes radio, fibre), puis teste la circulation",
+    "description": "L'élève identifie sur le plan interactif d'un réseau de salle le commutateur, le serveur, la borne Wi-Fi, le routeur et les types de liaison (câble RJ45, ondes radio, fibre), puis teste la circulation des données avec un ping.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "10",
-    "slug_source": "salle-techno"
+    "slug_source": "salle-techno",
+    "notions_source": "Switch, serveur, borne Wi-Fi, routeur ; câbles RJ45, ondes radio."
   },
   {
     "id": 44,
@@ -522,11 +559,12 @@ window.MISSIONS = [
     "icone": "🌐",
     "niveau": "5e",
     "titre": "🏠 Le réseau de la maison et la Box Internet",
-    "description": "L'élève identifie sur le plan interactif les rôles de la Box Internet (modem, switch, Wi-Fi, routeur), glisse la télévision et la console du salon pour les relier par câble, puis teste la connectivité",
+    "description": "L'élève identifie sur le plan interactif les rôles de la Box Internet (modem, switch, Wi-Fi, routeur), glisse la télévision et la console du salon pour les relier par câble, puis teste la connectivité réseau.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "10",
-    "slug_source": "reseau-maison"
+    "slug_source": "reseau-maison",
+    "notions_source": "Box Internet, Wi-Fi ou câble, smartphone, télévision, prises libres."
   },
   {
     "id": 45,
@@ -582,11 +620,12 @@ window.MISSIONS = [
     "icone": "🌐",
     "niveau": "4e",
     "titre": "🚀 Sortir du réseau local",
-    "description": "Mission de synthèse (25 pts) : l'élève configure la passerelle par défaut d'un poste pour franchir le routeur du collège, puis teste l'accès à un serveur externe à travers l'Internet en comptant les s",
+    "description": "Mission de synthèse (25 pts) : l'élève configure la passerelle par défaut d'un poste pour franchir le routeur du collège, puis teste l'accès à un serveur externe à travers l'Internet en comptant les sauts.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "11, 14",
-    "slug_source": "passerelle-routeur"
+    "slug_source": "passerelle-routeur",
+    "notions_source": "Passerelle, routeur, sauts, câbles sous-marins (synthèse)."
   },
   {
     "id": 50,
@@ -642,11 +681,12 @@ window.MISSIONS = [
     "icone": "🌐",
     "niveau": "3e",
     "titre": "🏙️ Réseau d'une ville connectée (Smart City)",
-    "description": "Mission de synthèse (25 pts) : l'élève configure l'adressage de supervision, autorise le HTTPS chiffré sur le pare-feu, paramètre l'envoi des capteurs urbains vers l'API et décode le bilan des alertes",
+    "description": "Mission de synthèse (25 pts) : l'élève configure l'adressage de supervision, autorise le HTTPS chiffré sur le pare-feu, paramètre l'envoi des capteurs urbains vers l'API et décode le bilan des alertes.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "11, 13, 14",
-    "slug_source": "ville-connectee-iot"
+    "slug_source": "ville-connectee-iot",
+    "notions_source": "Synthèse : capteurs, passerelle, pare-feu, HTTPS, API, RGPD."
   },
   {
     "id": 55,
@@ -738,11 +778,12 @@ window.MISSIONS = [
     "icone": "🔀",
     "niveau": "Niveau 3",
     "titre": "🚂 Le passage à niveau automatique",
-    "description": "L'élève dessine entièrement le logigramme d'un passage à niveau automatique (sécurité prioritaire par feu clignotant, temporisation de dégagement de 3 s et fermeture des barrières), puis le valide sur",
+    "description": "L'élève dessine entièrement le logigramme d'un passage à niveau automatique (sécurité prioritaire par feu clignotant, temporisation de dégagement de 3 s et fermeture des barrières), puis le valide sur quatre scénarios.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "6, 13",
-    "slug_source": "passage-a-niveau"
+    "slug_source": "passage-a-niveau",
+    "notions_source": "Train détecté OU défaut, séquence de sécurité, attente du passage."
   },
   {
     "id": 63,
@@ -750,11 +791,12 @@ window.MISSIONS = [
     "icone": "🔀",
     "niveau": "Niveau 3",
     "titre": "🤖 Le robot tondeuse autonome",
-    "description": "Mission de synthèse (25 pts) : l'élève dessine entièrement le logigramme d'un robot tondeuse avec gestion stricte des priorités (repli sous pluie ou batterie faible, manœuvre d'évitement d'obstacle et",
+    "description": "Mission de synthèse (25 pts) : l'élève dessine entièrement le logigramme d'un robot tondeuse avec gestion stricte des priorités (repli sous pluie ou batterie faible, manœuvre d'évitement d'obstacle et tonte normale), puis le valide sur cinq scénarios.",
     "duree_min": 30,
     "bareme": 25,
     "cours_lies": "6, 13",
-    "slug_source": "robot-tondeuse"
+    "slug_source": "robot-tondeuse",
+    "notions_source": "Batterie faible OU pluie, retour à la station, obstacle (synthèse)."
   },
   {
     "id": 64,

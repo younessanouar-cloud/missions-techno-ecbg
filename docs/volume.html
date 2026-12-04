@@ -116,7 +116,7 @@ Couleurs.surveiller({
   var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
   var sm=(window.SCENES_MISSION||{})[id];
   if(!sm||sm.atelier!=='volume')return;
-  mission=0;
+  mission=0;window.MISSION_TEMPLATE=sm.template;
   var sel=document.getElementById('mission');
   if(sel){
     sel.innerHTML='';var o=document.createElement('option');o.value='0';
@@ -180,9 +180,9 @@ document.getElementById('verifier').onclick=function(){
  if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
 };
 document.getElementById('exemple').onclick=function(){
- formes=mission===2
+ formes=window.MISSION_TEMPLATE===2
   ? [{type:'boite',l:30,p:25,h:4,x:10,y:10},{type:'cylindre',l:8,p:8,h:4,x:15,y:12}]
-  : mission===1
+  : window.MISSION_TEMPLATE===1
    ? [{type:'boite',l:50,p:35,h:8,x:10,y:10},{type:'boite',l:50,p:10,h:45,x:10,y:45},{type:'boite',l:12,p:30,h:8,x:38,y:50}]
    : [{type:'boite',l:60,p:40,h:12,x:10,y:10},{type:'boite',l:40,p:30,h:8,x:70,y:20}];
  dernierAjoute=formes.length-1;rendre();document.getElementById('verdict').textContent='Exemple chargé (vue professeur).';Atelier.toast('Exemple chargé.');
