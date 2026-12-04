@@ -47,6 +47,8 @@
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
 <script src="js/scenes_par_mission.js"></script>
+<script src="js/rendu.js"></script>
+<script src="js/missions_data.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -117,6 +119,25 @@ Couleurs.surveiller({
     sel.innerHTML='';var o=document.createElement('option');o.value='0';
     o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
   }
+})();
+window.ETAT_SCHEMA=function(){
+  return seq.map(function(id,i){
+    var b=blocs.filter(function(x){return x.id===id;})[0];
+    return (i+1)+'. '+(b?b.t:id);
+  }).join('\n')||'(programme vide)';
+};
+/* Fiche de travail à rendre : noms, schéma réglé, réponse à la situation. */
+(function(){
+  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+  var sm=(window.SCENES_MISSION||{})[id]||{};
+  var ms=(window.MISSIONS||[]).filter(function(x){return x.id===id;})[0]||{};
+  Rendu.installer({
+    id: id || '',
+    titre: ms.titre || sm.nom || 'Atelier',
+    description: ms.description || sm.presentation || sm.info || '',
+    niveau: ms.niveau || '',
+    categorie: ms.categorie || ''
+  });
 })();
 dragHelper=Atelier.drag({
  source:'#palette .bloc-code, #sequence .bloc-code',

@@ -40,6 +40,8 @@
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
 <script src="js/scenes_par_mission.js"></script>
+<script src="js/rendu.js"></script>
+<script src="js/missions_data.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -94,6 +96,24 @@ Couleurs.surveiller({
     sel.innerHTML='';var o=document.createElement('option');o.value='0';
     o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
   }
+})();
+window.ETAT_SCHEMA=function(){
+  return cases.map(function(v,i){
+    return 'Case '+(i+1)+' : '+(v||'(vide)');
+  }).join('\n')||'(logigramme vide)';
+};
+/* Fiche de travail à rendre : noms, schéma réglé, réponse à la situation. */
+(function(){
+  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+  var sm=(window.SCENES_MISSION||{})[id]||{};
+  var ms=(window.MISSIONS||[]).filter(function(x){return x.id===id;})[0]||{};
+  Rendu.installer({
+    id: id || '',
+    titre: ms.titre || sm.nom || 'Atelier',
+    description: ms.description || sm.presentation || sm.info || '',
+    niveau: ms.niveau || '',
+    categorie: ms.categorie || ''
+  });
 })();
 dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case',onDrop:function(src,dst){
  var i=+dst.dataset.i;cases[i]=src.dataset.s;choix=null;rendre();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Symbole « '+src.dataset.s+' » en case '+(i+1)+'.');
