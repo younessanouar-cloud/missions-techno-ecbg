@@ -1,217 +1,304 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Blocs — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Blocs — Missions Technologie ECBG</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.bloc-code{border:1px solid rgba(0,0,0,.15)}
+.b-param{display:inline-flex;align-items:center;gap:4px;margin-left:7px;font-size:11px}
+.b-param input{width:64px;border:1px solid rgba(255,255,255,.6);border-radius:5px;padding:2px 4px;font-size:11px;font-weight:800;background:rgba(255,255,255,.75);color:#14213A}
+.seq-ligne{display:flex;align-items:center;gap:6px;margin:5px 0}
+.seq-num{font-size:11px;color:#5B6B80;min-width:18px}
+.seq-btn{border:0;background:#E8EDF8;color:#1A237E;border-radius:6px;padding:3px 7px;cursor:pointer;font-size:11px}
+.journal{background:#0A1628;color:#D6E4F7;border-radius:10px;padding:11px 14px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;min-height:70px;max-height:190px;overflow:auto}
+.journal .ok{color:#2DD4BF}.journal .ko{color:#FCA5A5}.journal .info{color:#FFD166}
+.maquette{position:relative;height:210px;border-radius:12px;background:linear-gradient(#DCEAFF,#F3F8FF);border:1px solid #DCE3EC;overflow:hidden;margin:10px 0}
+.mq-obj{position:absolute;transition:all .4s ease;font-size:30px}
+.mq-lampe{left:18%;top:20%;filter:grayscale(1)}.mq-lampe.allume{filter:none;filter:drop-shadow(0 0 16px #FFD166)}
+.mq-voiture{left:74%;bottom:18px}.mq-voiture.arret{filter:grayscale(.7)}
+.mq-barriere{left:50%;bottom:16px;transform:rotate(0);transform-origin:left}.mq-barriere.ouverte{transform:rotate(-75deg)}
+.mq-drone{left:60%;top:24%}.mq-colis{left:60%;top:52%;display:none}.mq-colis.visible{display:block}
+.mq-voyant{right:12%;top:18%;border-radius:50%;width:22px;height:22px;background:#9CA3AF}.mq-voyant.rouge{background:#EF4444;box-shadow:0 0 12px #EF4444}.mq-voyant.vert{background:#22C55E;box-shadow:0 0 12px #22C55E}
+.mq-balai{left:40%;top:18%;display:none}.mq-balai.visible{display:block;animation:balayage .6s ease-in-out infinite alternate}
+@keyframes balayage{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+.mq-coffre{left:44%;top:26%}.mq-coffre.ouvert{filter:drop-shadow(0 0 14px #2DD4BF)}
+.capteur-ligne{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12px}
+.capteur-ligne label{min-width:160px;font-weight:700;color:#1A237E}
+.capteur-ligne input{flex:1}
+</style>
+</head>
 <body>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
-<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=blocs">📚 Missions Blocs</a><a href="index.html#ateliers">🎛️ Ateliers</a><a href="professeur.html">🔒 Espace professeur</a></nav>
-</div></header>
-<main class="wrap">
-<p class="fil-ariane"><a href="index.html">Accueil</a> › Studio Blockly / Scratch</p>
-<div class="atelier">
-<h2>🧩 Studio Blockly / Scratch &amp; simulateur</h2>
-<p class="consigne">Glissez les blocs dans le programme (ou cliquez-dessus), réglez les capteurs, puis lancez la scène. L'animation dépend du niveau choisi.</p>
-<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Choisissez la mission : la scène et les blocs attendus changent.</li><li>Glissez les blocs dans « Votre programme » dans le bon ordre.</li><li>Appuyez sur « Exécuter » : la scène du niveau s'anime à chaque étape.</li></ol></div></div>
-<div class="etapes"><span class="etape active">1. Choisir la mission</span><span class="etape">2. Glisser les blocs</span><span class="etape">3. Exécuter et valider</span></div>
-<div class="panneau"><h3>Mission</h3><div class="field" style="max-width:560px"><select id="mission">
-<option value="0">🟢 5e — Le feu piéton automatique</option>
-<option value="1">🔵 4e — Le parking souterrain intelligent</option>
-<option value="2">🟣 3e — Le drone de livraison autonome</option>
-</select></div>
-<p id="mission-info" style="font-size:13px;color:#5B6B80;margin-top:8px"></p></div>
-<div class="panneau"><h3>Palette de blocs (couleurs Scratch 3)</h3><div class="banc" id="palette"></div>
-<p style="font-size:12px;color:#5B6B80">Mouvement (jaune) · Contrôle (orange) · Capteurs (bleu) · Opérateurs (rouge)</p></div>
-<div class="panneau"><h3>Votre programme (ordre d'exécution)</h3><div class="bloc-seq" id="sequence" aria-live="polite"><em style="color:#5B6B80;font-size:13px">Cliquez sur un bloc pour l'ajouter…</em></div>
-<div class="btn-row" style="margin-top:10px"><button class="btn sec small" id="retirer" type="button">↶ Retirer le dernier</button><button class="btn sec small" id="vider" type="button">🗑️ Vider</button></div></div>
-<div class="panneau"><h3>Scène animée — <span id="scene-nom">5e · Feu piéton</span></h3>
-<div class="scene" id="scene">
- <div class="sol"></div><div class="nuage" id="soleil">☀️</div><div class="rayon" id="rayon"></div>
- <div class="feux" id="feux"><span class="feu rouge" id="fr"></span><span class="feu vert" id="fv"></span></div>
- <div class="objet" id="drone" style="left:12%;bottom:78px;font-size:30px">🚁</div>
- <div class="objet" id="colis" style="left:12%;bottom:60px;font-size:22px">📦</div>
- <div class="objet" id="pieton" style="left:18%;bottom:26px;font-size:30px">🚶</div>
- <div class="objet" id="voiture" style="left:72%;bottom:26px;font-size:30px">🚗</div>
- <div class="objet" id="barriere" style="left:55%;bottom:26px;font-size:34px;transform-origin:bottom">🚧</div>
-</div>
-<div class="capteurs" style="margin-top:14px">
-<div class="capteur"><label for="lum">Capteur 1 — <span id="cap1-nom">Luminosité</span> — <span id="lum-v">40</span> %</label><input id="lum" type="range" min="0" max="100" value="40"></div>
-<div class="capteur"><label for="dist">Capteur 2 — <span id="cap2-nom">Distance piéton</span> — <span id="dist-v">120</span> cm</label><input id="dist" type="range" min="0" max="300" value="120"></div>
-</div>
-<div class="resultat" id="journal">Programme prêt. Appuyez sur ▶ Exécuter.</div>
-</div>
-<div class="btn-row"><button class="btn" id="executer" type="button">▶ Exécuter</button><button class="btn" id="verifier" type="button">✅ Valider le cahier des charges</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button></div>
-<p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
-</div></main>
-<button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
-<footer class="site-footer"><strong>Centre ECBG</strong> — Studio de programmation par blocs</footer>
+<header class="site-header">
+ <div class="header-inner">
+  <a class="brand" href="index.html"><img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG"><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+  <nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html">📚 Les 71 missions</a><a href="#atelier">🧩 Atelier</a><a href="professeur.html">🔒 Espace professeur</a></nav>
+ </div>
+</header>
+<main class="wrap" id="atelier">
+ <h1>🧩 Studio Blocs — programme de la mission</h1>
+ <p class="consigne" id="mission-info">Choisissez une mission depuis sa fiche.</p>
+ <div class="etapes"><span class="etape active">1. Lire la mission</span><span class="etape">2. Composer le programme</span><span class="etape">3. Exécuter et valider</span></div>
+ <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Réglez les capteurs avec les curseurs.</li><li>Glissez les blocs de la palette dans « Votre programme » (ou cliquez dessus).</li><li>Réglez les paramètres (durées, seuils) directement dans les blocs.</li><li>Exécutez : la maquette réagit et le journal affiche chaque étape.</li></ol></div></div>
+
+ <div class="panneau"><h3>Capteurs de la situation</h3><div id="capteurs"></div></div>
+ <div class="panneau"><h3>Palette de blocs de cette mission</h3><div class="banc" id="palette"></div></div>
+ <div class="panneau"><h3>Votre programme (ordre d'exécution)</h3>
+  <div id="sequence" class="bloc-seq"></div>
+  <div class="btn-row" style="margin-top:10px"><button class="btn sec small" id="retirer" type="button">↩ Retirer le dernier</button><button class="btn sec small" id="vider" type="button">🗑️ Vider</button></div>
+ </div>
+ <div class="panneau"><h3>Maquette animée</h3><div class="maquette" id="maquette">
+   <span class="mq-obj mq-lampe" id="lampe">💡</span>
+   <span class="mq-obj mq-voiture" id="voiture">🚗</span>
+   <span class="mq-obj mq-barriere" id="barriere">🛑</span>
+   <span class="mq-obj mq-drone" id="drone">🚁</span>
+   <span class="mq-obj mq-colis" id="colis">📦</span>
+   <span class="mq-obj mq-voyant" id="voyant"></span>
+   <span class="mq-obj mq-balai" id="balai">🧽</span>
+   <span class="mq-obj mq-coffre" id="coffre">🔐</span>
+ </div>
+ <div class="journal" id="journal">Programme prêt. Appuyez sur « Exécuter ».</div>
+ <p style="font-size:12px;color:#5B6B80" id="explication"></p></div>
+ <div class="btn-row"><button class="btn" id="executer" type="button">▶️ Exécuter</button><button class="btn" id="verifier" type="button">✅ Vérifier le programme</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
+ <p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+</main>
+<button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier de programmation par blocs · BO n°9 du 29/02/2024</footer>
+
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
-<script src="js/scenes_par_mission.js"></script>
-<script src="js/rendu.js"></script>
 <script src="js/missions_data.js"></script>
+<script src="js/scenes_par_mission.js"></script>
+<script src="js/blocs_scenes.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/rendu.js"></script>
 <script>
 (function(){
-'use strict';
-var blocs=[
- {id:'capteur',t:'quand capteur > seuil',c:'b-sensor'},
- {id:'attendre',t:'attendre 2 s',c:'b-control'},
- {id:'si',t:'si condition alors',c:'b-control'},
- {id:'comparer',t:'distance < 100',c:'b-operator'},
- {id:'rouge',t:'allumer feu rouge',c:'b-motion'},
- {id:'vert',t:'allumer feu vert',c:'b-motion'},
- {id:'avancer',t:'avancer de 10 cm',c:'b-motion'},
- {id:'ouvrir',t:'ouvrir la barrière',c:'b-motion'},
- {id:'livrer',t:'déposer le colis',c:'b-motion'}
-];
-/* Séquences attendues et scène propres à chaque niveau */
-var SCENES=[
- {nom:'5e · Feu piéton', info:'Mission 5e : le feu piéton détecte la présence, puis alterne rouge et vert.',
-  attendu:['capteur','si','rouge','attendre','vert'], visibles:{soleil:1,feux:1,pieton:1,voiture:1,drone:0,colis:0,barriere:0},
-  cap1:'Luminosité', cap2:'Présence piéton',
-  capteur:'Lecture du capteur de présence.', cond:'Présence détectée : la condition est vraie.',
-  rouge:'Feu rouge : le piéton attend, la voiture passe.', vert:'Feu vert : le piéton traverse.',
-  avancer:'La voiture avance de 10 cm.', attendre:'Attente de 2 secondes avant le passage au vert.'},
- {nom:'4e · Parking souterrain', info:'Mission 4e : une voiture est détectée, la barrière s\'ouvre après vérification de la distance.',
-  attendu:['capteur','comparer','si','avancer','ouvrir'], visibles:{soleil:0,feux:0,pieton:0,voiture:1,drone:0,colis:0,barriere:1},
-  cap1:'Détection voiture', cap2:'Distance au portique',
-  capteur:'Lecture du capteur de détection de véhicule.', cond:'Distance au portique < 100 cm : la condition est vraie.',
-  rouge:'Arrêt demandé (pas de feu dans cette mission).', vert:'Feu vert non utilisé ici.',
-  avancer:'La voiture avance vers la barrière.', ouvrir:'La barrière s\'ouvre : la voiture peut entrer.',
-  attendre:'Attente de validation d\'accès.'},
- {nom:'3e · Drone de livraison', info:'Mission 3e : le drone compare sa distance, avance puis dépose son colis.',
-  attendu:['capteur','comparer','si','avancer','livrer'], visibles:{soleil:0,feux:0,pieton:0,voiture:0,drone:1,colis:1,barriere:0},
-  cap1:'Altitude', cap2:'Distance au point de livraison',
-  capteur:'Lecture des capteurs du drone (altitude, distance).', cond:'Distance au point de livraison < 100 cm : la condition est vraie.',
-  rouge:'Arrêt d\'urgence non déclenché.', vert:'Feu non utilisé ici.',
-  avancer:'Le drone avance de 10 cm vers la cible.', livrer:'Le drone dépose le colis sur la zone de livraison.',
-  attendre:'Attente de la validation de la zone.'}
-];
-var seq=[], mission=0, timer=null, dragHelper=null;
-var palette=document.getElementById('palette'), zone=document.getElementById('sequence');
-blocs.forEach(function(b){var e=document.createElement('button');e.type='button';e.className='bloc-code '+b.c;e.textContent=b.t;e.dataset.id=b.id;palette.appendChild(e);});
-function rendre(){
- zone.innerHTML='';
- if(!seq.length){zone.innerHTML='<em style="color:#5B6B80;font-size:13px">Cliquez sur un bloc pour l’ajouter…</em>';return;}
- seq.forEach(function(id,i){var b=blocs.filter(function(x){return x.id===id;})[0];var e=document.createElement('span');e.className='bloc-code '+b.c;e.dataset.id=id;e.textContent=(i+1)+'. '+b.t;zone.appendChild(e);});
- if(dragHelper)dragHelper.refresh();
-}
-/* Famille Scratch conservée dans la palette, vert menthe dans le programme,
-   emplacement grisé tant que le bloc est utilisé (réversible). */
-Couleurs.surveiller({
-  banque:'#palette .bloc-code', cible:'#sequence .bloc-code', racine:'#palette, #sequence',
-  idBanque:'id', idCible:'id', toutPositionne:true,
-  famille:Couleurs.familleBloc
-});
-/* Ouverture depuis une fiche mission : ?mission=N charge la scène de cette fiche. */
-(function(){
-  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
-  var sm=(window.SCENES_MISSION||{})[id];
-  if(!sm||sm.atelier!=='blocs')return;
-  var base=SCENES[sm.template]||SCENES[0];
-  SCENES=[Object.assign({},base,{nom:sm.nom,info:sm.info})];
-  /* L'ordre des blocs attendus dépend de l'énoncé de la fiche. */
-  if(sm.attendu)SCENES[0].attendu=sm.attendu;
-  mission=0;window.MISSION_TEMPLATE=sm.template;
-  var sel=document.getElementById('mission');
-  if(sel){
-    sel.innerHTML='';var o=document.createElement('option');o.value='0';
-    o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
-  }
-})();
-window.ETAT_SCHEMA=function(){
-  return seq.map(function(id,i){
-    var b=blocs.filter(function(x){return x.id===id;})[0];
-    return (i+1)+'. '+(b?b.t:id);
-  }).join('\n')||'(programme vide)';
-};
-/* Fiche de travail à rendre : noms, schéma réglé, réponse à la situation. */
-(function(){
-  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
-  var sm=(window.SCENES_MISSION||{})[id]||{};
-  var ms=(window.MISSIONS||[]).filter(function(x){return x.id===id;})[0]||{};
-  Rendu.installer({
-    id: id || '',
-    titre: ms.titre || sm.nom || 'Atelier',
-    description: ms.description || sm.presentation || sm.info || '',
-    niveau: ms.niveau || '',
-    categorie: ms.categorie || ''
+ 'use strict';
+ var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+ var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Blocs',info:'Programmez la mission demandée.',template:0};
+ var sc=(window.BLOCS_SCENES||{})[id]||{
+   titre:sm.nom,
+   capteurs:[{id:'capteur',nom:'Capteur',valeur:1,unite:'',min:0,max:1}],
+   palette:['capteur','si','attendre','allumer','eteindre','avancer'],
+   attendu:[['capteur'],['si'],['allumer','lampe'],['attendre',2],['eteindre','lampe']],
+   effects:'Scène générique.'
+ };
+ var seq=[], dragHelper=null, timer=null;
+ var $ =function(x){return document.getElementById(x);};
+
+ /* Définition des blocs : libellé, couleur Scratch, paramètre éventuel. */
+ var DEFS={
+  capteur:{t:'quand capteur',c:'b-sensor',p:null},
+  si:{t:'si condition alors',c:'b-control',p:null},
+  sinon:{t:'sinon',c:'b-control',p:null},
+  comparer:{t:'comparer à',c:'b-operator',p:{v:10,u:''}},
+  et:{t:'ET',c:'b-operator',p:null},
+  ou:{t:'OU',c:'b-operator',p:null},
+  non:{t:'NON',c:'b-operator',p:null},
+  repeter:{t:'répéter',c:'b-control',p:{v:5,u:'fois'}},
+  repeter_jusqua:{t:'répéter jusqu’à',c:'b-control',p:{v:100,u:''}},
+  attendre:{t:'attendre',c:'b-control',p:{v:2,u:'s'}},
+  variable:{t:'variable',c:'b-motion',p:{v:'valeur',u:''}},
+  incremente:{t:'incrémenter',c:'b-motion',p:{v:'valeur',u:''}},
+  decremente:{t:'décrementer',c:'b-motion',p:{v:'valeur',u:''}},
+  historique:{t:'historique des saisies',c:'b-sensor',p:null},
+  sous_programme:{t:'sous-programme',c:'b-control',p:{v:'routine',u:''}},
+  arret:{t:'arrêt',c:'b-control',p:null},
+  arreter_moteur:{t:'arrêter le moteur',c:'b-motion',p:null},
+  demarrer_moteur:{t:'démarrer le moteur',c:'b-motion',p:null},
+  allumer:{t:'allumer',c:'b-motion',p:{v:'lampe',u:''}},
+  eteindre:{t:'éteindre',c:'b-motion',p:{v:'lampe',u:''}},
+  ouvrir:{t:'ouvrir',c:'b-motion',p:null},
+  fermer:{t:'FERMER',c:'b-motion',p:null},
+  ouvrir_trappe:{t:'ouvrir la trappe',c:'b-motion',p:null},
+  ouvrir_coffre:{t:'ouvrir le coffre',c:'b-motion',p:null},
+  sonner:{t:'sonner',c:'b-motion',p:{v:10,u:'s'}},
+  clignoter:{t:'clignoter',c:'b-motion',p:null},
+  ventiler:{t:'ventiler',c:'b-motion',p:null},
+  balayer:{t:'balayer',c:'b-motion',p:null},
+  arroser:{t:'arroser',c:'b-motion',p:{v:5,u:'s'}},
+  delivrer:{t:'délivrer la canette',c:'b-motion',p:null},
+  voyant_rouge:{t:'voyant rouge',c:'b-motion',p:null},
+  voyant_vert:{t:'voyant vert',c:'b-motion',p:null},
+  remise_a_zero:{t:'remise à zéro',c:'b-motion',p:{v:'credit',u:''}},
+  virer_gauche:{t:'virer à gauche',c:'b-motion',p:null},
+  virer_droite:{t:'virer à droite',c:'b-motion',p:null},
+  avancer:{t:'avancer',c:'b-motion',p:null},
+  ralentir:{t:'ralentir',c:'b-motion',p:null},
+  atterrir:{t:'atterrissage d’urgence',c:'b-motion',p:null},
+  charger:{t:'charger',c:'b-motion',p:null},
+  deconnecter:{t:'déconnecter',c:'b-motion',p:null},
+  monter:{t:'monter',c:'b-motion',p:null},
+  descendre:{t:'descendre',c:'b-motion',p:null},
+  afficher:{t:'afficher',c:'b-control',p:{v:'message',u:''}},
+  chauffer:{t:'chauffer',c:'b-motion',p:null},
+  climatiser:{t:'climatiser',c:'b-motion',p:null}
+ };
+
+ function def(x){return DEFS[x]||{t:x,c:'b-motion',p:null};}
+ function fmt(x){
+   var d=def(x.id);
+   if(d.p&&x.param!==undefined&&x.param!=='')return d.t+' '+x.param+(d.p.u?' '+d.p.u:'');
+   return d.t;
+ }
+ function lg(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+ function rendreCapteurs(){
+  $('capteurs').innerHTML=sc.capteurs.map(function(k,i){
+    return '<div class="capteur-ligne"><label for="cap-'+i+'">'+lg(k.nom)+' <b id="capv-'+i+'">'+k.valeur+lg(k.unite)+'</b></label>'+
+      '<input id="cap-'+i+'" type="range" min="'+k.min+'" max="'+k.max+'" value="'+k.valeur+'"></div>';
+  }).join('');
+  sc.capteurs.forEach(function(k,i){
+    $('cap-'+i).addEventListener('input',function(){k.valeur=+this.value;$('capv-'+i).textContent=k.valeur+lg(k.unite);});
   });
-})();
-dragHelper=Atelier.drag({
- source:'#palette .bloc-code, #sequence .bloc-code',
- target:'#sequence, #sequence .bloc-code',
- onDrop:function(src,dst){
-  if(src.closest('#sequence')&&dst.classList.contains('bloc-code')){
-   zone.insertBefore(src,dst);
-   seq=Array.prototype.map.call(zone.querySelectorAll('.bloc-code'),function(e){return e.dataset.id;});
-   rendre();Atelier.toast('Bloc déplacé — ordre mis à jour.');
-  } else {seq.push(src.dataset.id);rendre();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Bloc « '+src.textContent+' » ajouté.');}
  }
-});
-palette.addEventListener('click',function(e){if(Atelier.justDragged())return;var b=e.target.closest('.bloc-code');if(!b)return;seq.push(b.dataset.id);rendre();Atelier.marquerEtapes('.etape',2,true);});
-function appliquerScene(){
- var s=SCENES[mission];
- document.getElementById('mission-info').textContent=s.info;
- document.getElementById('scene-nom').textContent=s.nom;
- document.getElementById('cap1-nom').textContent=s.cap1;
- document.getElementById('cap2-nom').textContent=s.cap2;
- Object.keys(s.visibles).forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=s.visibles[id]?'':'none';});
- resetScene();
-}
-function resetScene(){
- ['fr','fv'].forEach(function(id){document.getElementById(id).classList.remove('allume','pulse');});
- document.getElementById('rayon').classList.remove('visible');
- document.getElementById('drone').style.left='12%';document.getElementById('colis').style.left='12%';
- document.getElementById('pieton').style.left='18%';document.getElementById('voiture').style.left='72%';
- document.getElementById('barriere').style.transform='rotate(0deg)';
- document.getElementById('colis').style.opacity='1';
- Array.prototype.forEach.call(zone.querySelectorAll('.bloc-code'),function(b){b.style.outline='none';});
-}
-function etape(i){
- var s=SCENES[mission];
- if(i>=seq.length){document.getElementById('journal').innerHTML='▶ Fin du programme — <b>'+seq.length+' blocs exécutés</b>.';return;}
- var id=seq[i], msg=(id==='si'||id==='comparer')?s.cond:(s[id]||'Bloc exécuté.');
- Array.prototype.forEach.call(zone.querySelectorAll('.bloc-code'),function(b,k){b.style.outline=k===i?'3px solid #2DD4BF':'none';});
- if(id==='capteur')document.getElementById('rayon').classList.add('visible');
- if(id==='rouge'){document.getElementById('fr').classList.add('allume');}
- if(id==='vert'){document.getElementById('fv').classList.add('allume');document.getElementById('pieton').style.left='62%';}
- if(id==='attendre')document.getElementById('fr').classList.add('pulse');
- if(id==='avancer'){
-  if(window.MISSION_TEMPLATE===2){var d=document.getElementById('drone'),c=document.getElementById('colis');d.style.left=Math.min(74,parseFloat(d.style.left)+12)+'%';c.style.left=d.style.left;d.classList.add('allume');}
-  else {var v=document.getElementById('voiture');v.style.left=Math.max(46,parseFloat(v.style.left)-10)+'%';v.classList.add('allume');}
+
+ function rendrePalette(){
+  $('palette').innerHTML='';
+  sc.palette.forEach(function(bid){
+    var d=def(bid), e=document.createElement('button');
+    e.type='button';e.className='bloc-code '+d.c;e.dataset.id=bid;
+    e.innerHTML=lg(d.t)+(d.p?' <span class="b-param">'+lg(d.p.u||'')+' <input type="text" value="'+lg(String(d.p.v))+'" data-param="'+(d.p.u||'v')+'" aria-label="paramètre"></span>':'');
+    $('palette').appendChild(e);
+    e.addEventListener('click',function(ev){
+      if(window.Atelier&&Atelier.justDragged())return;
+      if(ev.target.tagName==='INPUT')return;
+      ajouter(bid,lireParam(e));
+    });
+  });
+  if(dragHelper)dragHelper.refresh();
  }
- if(id==='ouvrir')document.getElementById('barriere').style.transform='rotate(-70deg)';
- if(id==='livrer'){var c2=document.getElementById('colis');c2.style.left='70%';c2.style.bottom='26px';c2.classList.add('allume');}
- document.getElementById('journal').textContent='▶ Étape '+(i+1)+' : '+msg;
- timer=setTimeout(function(){etape(i+1);},750);
-}
-document.getElementById('executer').onclick=function(){
- if(timer)clearTimeout(timer);
- if(!seq.length){document.getElementById('journal').textContent='Ajoutez d’abord des blocs au programme.';return;}
- resetScene();etape(0);Atelier.marquerEtapes('.etape',2,true);
-};
-document.getElementById('verifier').onclick=function(){
- var a=SCENES[mission].attendu, ok=seq.length===a.length;
- if(ok)for(var i=0;i<a.length;i++)if(seq[i]!==a[i]){ok=false;break;}
- document.getElementById('verdict').textContent=ok?'✅ Cahier des charges validé : la suite de blocs est correcte pour le niveau '+SCENES[mission].nom+'.':'⚠️ Suite incorrecte pour '+SCENES[mission].nom+'. Vérifiez l’ordre des blocs.';
- Atelier.toast(ok?'Cahier des charges validé !':'Ordre incorrect — réessayez.','avert');
- if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
-};
-ProfAuth.proteger(document.getElementById('corriger'),'blocs');
-document.getElementById('corriger').addEventListener('click',function(){
- seq=SCENES[mission].attendu.slice();rendre();
- document.getElementById('verdict').textContent='Correction affichée pour '+SCENES[mission].nom+' (vue professeur).';
- Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Correction chargée.');
-});
-document.getElementById('vider').onclick=function(){seq=[];rendre();};
-document.getElementById('retirer').onclick=function(){seq.pop();rendre();};
-document.getElementById('mission').onchange=function(e){
- mission=+e.target.value;seq=[];rendre();document.getElementById('verdict').textContent='';
- appliquerScene();Atelier.toast('Scène « '+SCENES[mission].nom+' » chargée.');
-};
-['lum','dist'].forEach(function(id){document.getElementById(id).oninput=function(){document.getElementById(id+'-v').textContent=this.value;};});
-appliquerScene();
+
+ function lireParam(e){var inp=e.querySelector('[data-param]');return inp?inp.value.trim():null;}
+
+ function ajouter(bid,param){
+   var d=def(bid);
+   seq.push({id:bid,param:(d.p?param:null)});
+   rendreSequence();
+   Atelier.marquerEtapes('.etape',1,true);
+ }
+
+ function rendreSequence(){
+  $('sequence').innerHTML='';
+  if(!seq.length){$('sequence').innerHTML='<em style="color:#5B6B80;font-size:13px">Glissez un bloc ici, ou cliquez dans la palette…</em>';}
+  seq.forEach(function(b,i){
+    var d=def(b), l=document.createElement('div');
+    l.className='seq-ligne';
+    l.innerHTML='<span class="seq-num">'+(i+1)+'.</span><span class="bloc-code '+d.c+'">'+lg(fmt(b))+'</span>'+
+      '<button class="seq-btn" data-up="'+i+'" title="Monter">↑</button><button class="seq-btn" data-down="'+i+'" title="Descendre">↓</button><button class="seq-btn" data-del="'+i+'" title="Retirer">×</button>';
+    $('sequence').appendChild(l);
+  });
+  $('sequence').querySelectorAll('[data-up]').forEach(function(btn){btn.onclick=function(){
+    var i=+this.dataset.up;if(i>0){var t=seq[i];seq[i]=seq[i-1];seq[i-1]=t;rendreSequence();}};});
+  $('sequence').querySelectorAll('[data-down]').forEach(function(btn){btn.onclick=function(){
+    var i=+this.dataset.down;if(i<seq.length-1){var t=seq[i];seq[i]=seq[i+1];seq[i+1]=t;rendreSequence();}};});
+  $('sequence').querySelectorAll('[data-del]').forEach(function(btn){btn.onclick=function(){seq.splice(+this.dataset.del,1);rendreSequence();};});
+  if(dragHelper)dragHelper.refresh();
+ }
+
+ function resetMaquette(){
+  ['lampe','voiture','barriere','drone','colis','voyant','balai','coffre'].forEach(function(k){
+    $(k).className='mq-obj mq-'+k;
+  });
+  $('journal').textContent='Programme prêt. Appuyez sur « Exécuter ».';
+ }
+
+ function effet(b,logger){
+  var p=b.param, idb=b.id;
+  if(idb==='allumer'){$('lampe').classList.add('allume');logger('💡 Lampe allumée ('+(p||'lampe')+')','ok');}
+  else if(idb==='eteindre'){$('lampe').classList.remove('allume');logger('💡 Lampe éteinte','info');}
+  else if(idb==='ouvrir'){$('barriere').classList.add('ouverte');logger('🛑 Barrière ouverte','ok');}
+  else if(idb==='fermer'){$('barriere').classList.remove('ouverte');logger('🛑 Barrière FERMÉE','ok');}
+  else if(idb==='voyant_rouge'){$('voyant').className='mq-obj mq-voyant rouge';logger('🔴 Voyant rouge','ok');}
+  else if(idb==='voyant_vert'){$('voyant').className='mq-obj mq-voyant vert';logger('🟢 Voyant vert','ok');}
+  else if(idb==='sonner'){logger('🔔 Sirène '+(p||10)+' s','ok');}
+  else if(idb==='balayer'){$('balai').classList.add('visible');logger('🧽 Balayage','ok');}
+  else if(idb==='arroser'){logger('💧 Arrosage '+(p||5)+' s','ok');}
+  else if(idb==='ouvrir_coffre'){$('coffre').classList.add('ouvert');logger('🔐 Coffre ouvert','ok');}
+  else if(idb==='atterrir'){logger('🚁 Atterrissage d’urgence déclenché','ko');}
+  else if(idb==='arret'||idb==='arreter_moteur'||idb==='deconnecter'){logger('⏹️ '+def(idb).t,'ok');}
+  else if(idb==='avancer'||idb==='monter'||idb==='charger'){logger('▶️ '+def(idb).t,'ok');}
+  else logger('• '+fmt(b),'info');
+ }
+
+ function log(txt,classe){
+  var j=$('journal');
+  j.innerHTML+='\n<span class="'+(classe||'info')+'">'+lg(txt)+'</span>';
+  j.scrollTop=j.scrollHeight;
+ }
+
+ function executer(){
+  if(!seq.length){log('Aucun bloc à exécuter.','ko');return;}
+  resetMaquette();Atelier.marquerEtapes('.etape',2,true);
+  var vals={};sc.capteurs.forEach(function(k){vals[k.id]=k.valeur;});
+  var i=0, saut=false, timer=setInterval(function(){
+    if(i>=seq.length){clearInterval(timer);log('✅ Fin du programme.', 'ok');return;}
+    var b=seq[i];
+    if(b.id==='comparer'||b.id==='si'){
+      var k=sc.capteurs[0], seuil=+b.param||10;
+      var ok=vals[k.id]>=seuil;
+      log((b.id==='si'?'Condition ':'Comparaison ')+k.nom+' ('+vals[k.id]+lg(k.unite)+') '+(ok?'>=':'<')+' '+seuil+' → '+(ok?'vrai':'faux'),ok?'ok':'ko');
+    } else if(b.id==='et'){
+      var tous=sc.capteurs.every(function(k){return vals[k.id]>0;});
+      log('ET : '+(tous?'toutes les conditions vraies':'condition fausse'),tous?'ok':'ko');
+    } else if(b.id==='ou'){
+      var un=sc.capteurs.some(function(k){return vals[k.id]>0;});
+      log('OU : '+(un?'au moins une condition vraie':'aucune condition vraie'),un?'ok':'ko');
+    } else if(b.id==='non'){
+      log('NON : inversion de la condition','info');
+    } else if(b.id==='attendre'){
+      log('⏳ Attente '+(b.param||2)+' s','info');
+    } else effet(b,log);
+    i++;
+  },550);
+ }
+
+ function verifier(){
+  var ok=seq.length===sc.attendu.length;
+  var details=[];
+  for(var i=0;i<Math.max(seq.length,sc.attendu.length);i++){
+    var a=seq[i], e=sc.attendu[i];
+    var bon=a&&e&&a.id===e[0]&&(e[1]===undefined||String(a.param)===String(e[1]));
+    if(!bon){ok=false;details.push((i+1)+' : attendu « '+fmt({id:e?e[0]:'?',param:e?e[1]:null})+' », obtenu « '+(a?fmt(a):'(rien)')+' »');}
+  }
+  $('verdict').textContent=ok?'✅ Programme correct — la maquette réagit comme attendu.':'❌ Programme à corriger : '+details.slice(0,3).join(' ; ');
+  if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Programme validé !');}
+  else Atelier.toast('Programme incorrect — vérifiez les blocs et leurs paramètres.','avert');
+ }
+
+ /* Câblage */
+ dragHelper=Atelier.drag({
+  source:'#palette .bloc-code', target:'#sequence',
+  onDrop:function(src){ajouter(src.dataset.id,lireParam(src));}
+ });
+ $('retirer').onclick=function(){seq.pop();rendreSequence();};
+ $('vider').onclick=function(){seq=[];rendreSequence();resetMaquette();};
+ $('effacer').onclick=function(){seq=[];rendreSequence();resetMaquette();$('verdict').textContent='';};
+ $('executer').onclick=executer;
+ $('verifier').onclick=verifier;
+ $('corriger').onclick=function(){
+  seq=sc.attendu.map(function(x){return {id:x[0],param:x[1]===undefined?null:x[1]};});
+  rendreSequence();$('verdict').textContent='Correction affichée : '+sc.effects;
+  Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Correction chargée.');
+ };
+
+ /* État pour la fiche à rendre */
+ window.ETAT_SCHEMA=function(){
+  return 'Mission : '+sm.nom+'\n'+
+    'Capteurs : '+sc.capteurs.map(function(k){return k.nom+'='+k.valeur+(k.unite||'');}).join(', ')+'\n'+
+    (seq.length?seq.map(function(b,i){return (i+1)+'. '+fmt(b);}).join('\n'):'(programme vide)');
+ };
+
+ /* Initialisation */
+ $('mission-info').textContent=sm.info||sc.effects;
+ $('explication').textContent=sc.effects||'';
+ rendreCapteurs();rendrePalette();rendreSequence();resetMaquette();
+ Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:(sm.niveau||''),categorie:sm.categorie||''});
+ ProfAuth.proteger($('corriger'),'blocs');
 })();
-</script></body></html>
+</script>
+</body>
+</html>
