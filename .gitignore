@@ -1,0 +1,4 @@
+
+# Guides Word : livrables locaux, pas du contenu du site
+*.docx
+.~lock.*
