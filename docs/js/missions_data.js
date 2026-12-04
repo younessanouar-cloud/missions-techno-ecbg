@@ -118,12 +118,12 @@ window.MISSIONS = [
     "icone": "⚡",
     "niveau": "4e",
     "titre": "🌿 La serre automatisée",
-    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique sur une maquette animée.",
+    "description": "L'élève complète la chaîne d'information (thermomètre, microcontrôleur Arduino, écran LCD) et la chaîne d'énergie (batterie, relais/pont en H, moteur, vérin vis-écrou, lucarne), puis teste le seuil de 28 °C et calcule l'intensité totale de 3 A.",
     "duree_min": 30,
     "bareme": 20,
     "cours_lies": "2, 6",
     "slug_source": "serre",
-    "notions_source": "Si… alors… sinon avec un seuil de température."
+    "notions_source": "Seuil 28 °C, vérin vis-écrou ; lecture de U et I."
   },
   {
     "id": 11,

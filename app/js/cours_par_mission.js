@@ -468,7 +468,7 @@ window.COURS_PAR_MISSION = [
     "niveau": "4e",
     "repNiveau": "4e",
     "categorie": "Chaînes d'énergie et d'information · 4e",
-    "description": "L'élève complète un programme par blocs pour réguler la température d'une serre (capteur de température, seuil critique à 28 °C, commande de ventilation et arrêt), puis teste la protection thermique sur une maquette animée.",
+    "description": "L'élève complète la chaîne d'information (thermomètre, microcontrôleur Arduino, écran LCD) et la chaîne d'énergie (batterie, relais/pont en H, moteur, vérin vis-écrou, lucarne), puis teste le seuil de 28 °C et calcule l'intensité totale de 3 A.",
     "duree": 30,
     "bareme": 20,
     "blocs": [
@@ -502,10 +502,26 @@ window.COURS_PAR_MISSION = [
           "Les fonctions des constituants suivants : batterie, relais/interrupteur",
           "Les mécanismes de transmission et de transformation de mouvements (engrenages, courroies, chaînes)"
         ]
+      },
+      {
+        "id": "choix_energie",
+        "theme": 3,
+        "t": "Le choix d'une source d'énergie",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "Choisir une source d'énergie parmi plusieurs proposées et une forme d'énergie possible",
+          "4e": "Comparer différentes sources d'énergie pour choisir la plus adaptée",
+          "3e": "Choisir une source d'énergie pour un OST"
+        },
+        "conn": [
+          "Les différentes formes d'énergie : électrique, cinétique, thermique, lumineuse",
+          "Les conversions d'énergie des constituants suivants : moteur électrique, lampe, radiateur, génératrice, vérin"
+        ]
       }
     ],
     "themes": [
-      2
+      2,
+      3
     ]
   },
   {

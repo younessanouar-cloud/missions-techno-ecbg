@@ -325,3 +325,7 @@ footer.site-footer strong{color:#fff}
   .hero-logo{animation:none}
   .fade-up{opacity:1;transform:none;transition:none}
 }
+
+/* Interrupteur de la mission 1 et des chaînes alimentées */
+.boite.eteint{opacity:.5;filter:grayscale(1)}
+.boite.allume{box-shadow:0 0 16px rgba(255,209,102,.75);border-color:#F59E0B}

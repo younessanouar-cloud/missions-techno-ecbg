@@ -47,6 +47,7 @@
 <div class="capteur"><label for="i">Intensité I (A) — <span id="i-val">2</span></label><input id="i" type="range" min="1" max="20" value="2"></div>
 <div class="capteur"><label for="t">Durée t (s) — <span id="t-val">60</span></label><input id="t" type="range" min="10" max="600" step="10" value="60"></div>
 </div>
+<div class="btn-row" style="margin-top:10px"><button class="btn" id="interrupteur" type="button" aria-pressed="true">💡 Interrupteur : FERMÉ — circuit passant</button></div>
 <p id="mesure-situation" style="font-size:12px;color:#274A85;background:#EDF3FF;border-radius:8px;padding:8px 10px;margin-top:8px"></p>
 <div class="resultat" id="resultat">P = U × I = <b>24 W</b> · E = P × t = <b>1 440 J</b></div>
 <div class="mesures" style="margin-top:12px">
@@ -78,6 +79,7 @@ var missions=[
 ];
 var banque=['capteur de vitesse','thermomètre','cellule photovoltaïque','microcontrôleur','carte de commande','variateur','relais','batterie','panneau solaire','moteur électrique','résistance chauffante','motoréducteur','écran LCD','gyrophare','roue','ventilateur','portail'];
 var selection=null, choice=0, dragHelper=null;
+var circuitFerme=true;
 var info=document.getElementById('chaine-info'), energie=document.getElementById('chaine-energie');
 function fabrique(box,labels,prefix){
  box.innerHTML='';
@@ -101,7 +103,39 @@ function rendre(){fabrique(info,['Acquérir','Traiter','Communiquer'],'info');fa
  });
  if(dragHelper)dragHelper.refresh();
 }
+function texteMesures(u,i,tt,ouvert){
+  if(ouvert) return 'Circuit ouvert : <b>P = 0 W</b> · <b>E = 0 J</b> — la DEL ne s’allume pas.';
+  var P=u*i, E=P*tt;
+  var pTexte=(i<1 ? (Math.round(P*1000*100)/100)+' mW' : (Math.round(P*100)/100)+' W');
+  var eTexte=(tt>=3600
+    ? (Math.round(E/36)/100)+' W·h · Q = '+(Math.round(i*tt/36)/100)+' A·h'
+    : (Math.round(E*100)/100)+' J');
+  return 'P = U × I = <b>'+pTexte+'</b> · E = P × t = <b>'+eTexte+'</b>';
+}
+function majCircuit(){
+ var ouvert=!circuitFerme;
+ var btn=document.getElementById('interrupteur');
+ btn.textContent=ouvert?'💡 Interrupteur : OUVERT — circuit coupé':'💡 Interrupteur : FERMÉ — circuit passant';
+ btn.setAttribute('aria-pressed',String(!ouvert));
+ btn.className=ouvert?'btn sec':'btn';
+ var u=ouvert?0:+document.getElementById('u').value;
+ var i=ouvert?0:+document.getElementById('i').value;
+ var tt=+document.getElementById('t').value;
+ document.getElementById('u-val').textContent=u;
+ document.getElementById('i-val').textContent=i;
+ document.getElementById('resultat').innerHTML=texteMesures(u,i,tt,ouvert);
+ document.getElementById('jauge-p').style.width=ouvert?'0%':Math.min(100,u*i/4.8)+'%';
+ document.getElementById('jauge-e').style.width=ouvert?'0%':Math.min(100,(u*i*tt)/288)+'%';
+ document.querySelectorAll('.boite').forEach(function(b){
+   b.classList.toggle('eteint',ouvert);
+   b.classList.toggle('allume',!ouvert && !!b.dataset.rempli);
+ });
+ if(ouvert)['chaine-info','chaine-energie'].forEach(function(id){
+   document.getElementById(id).classList.remove('animee');
+ });
+}
 function animerFlux(){
+ if(!circuitFerme)return;
  ['chaine-info','chaine-energie'].forEach(function(id){document.getElementById(id).classList.add('animee');});
  document.querySelectorAll('.boite').forEach(function(b,i){
   setTimeout(function(){b.classList.add('traversee');setTimeout(function(){b.classList.remove('traversee');},600);},i*140);
@@ -177,7 +211,9 @@ Couleurs.surveiller({
   }
 })();
 window.ETAT_SCHEMA=function(){
-  return Array.prototype.map.call(document.querySelectorAll('.boite'),function(b){
+  var prefixe = document.getElementById('interrupteur')
+    ? (circuitFerme?'Interrupteur FERMÉ — DEL allumée':'Interrupteur OUVERT — DEL éteinte')+'\n' : '';
+  return prefixe + Array.prototype.map.call(document.querySelectorAll('.boite'),function(b){
     return (b.dataset.placeholder||'?')+' : '+(b.dataset.rempli||'(vide)');
   }).join('\n');
 };
@@ -220,11 +256,17 @@ document.getElementById('verifier').addEventListener('click',function(){
  if(ok===total){animerFlux();Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Chaînes correctes : les flux circulent !');}
  else Atelier.toast('Pas encore : '+ok+' bonnes réponses sur '+total+'.','avert');
 });
+document.getElementById('interrupteur').addEventListener('click',function(){
+  circuitFerme=!circuitFerme;
+  majCircuit();
+  if(circuitFerme){animerFlux();Atelier.toast('Interrupteur fermé : le courant circule, la DEL s’allume.');}
+  else Atelier.toast('Interrupteur ouvert : le circuit est coupé, la DEL s’éteint.');
+ });
 ['u','i','t'].forEach(function(id){
  document.getElementById(id).addEventListener('input',function(){
   var u=+document.getElementById('u').value,i=+document.getElementById('i').value,t=+document.getElementById('t').value;
   document.getElementById('u-val').textContent=u;document.getElementById('i-val').textContent=i;document.getElementById('t-val').textContent=t;
-  document.getElementById('resultat').innerHTML='P = U × I = <b>'+(u*i)+' W</b> · E = P × t = <b>'+(u*i*t)+' J</b>';
+  document.getElementById('resultat').innerHTML=texteMesures(u,i,t,false);
   document.getElementById('jauge-p').style.width=Math.min(100,u*i/4.8)+'%';
   document.getElementById('jauge-e').style.width=Math.min(100,(u*i*t)/288)+'%';
  });
