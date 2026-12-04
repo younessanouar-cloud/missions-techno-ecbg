@@ -106,7 +106,7 @@ function rendre(){fabrique(info,['Acquérir','Traiter','Communiquer'],'info');fa
 function texteMesures(u,i,tt,ouvert){
   if(ouvert) return 'Circuit ouvert : <b>P = 0 W</b> · <b>E = 0 J</b> — la DEL ne s’allume pas.';
   var P=u*i, E=P*tt;
-  var pTexte=(i<1 ? (Math.round(P*1000*100)/100)+' mW' : (Math.round(P*100)/100)+' W');
+  var pTexte=(i<0.1 ? (Math.round(P*1000*100)/100)+' mW' : (Math.round(P*100)/100)+' W');
   var eTexte=(tt>=3600
     ? (Math.round(E/36)/100)+' W·h · Q = '+(Math.round(i*tt/36)/100)+' A·h'
     : (Math.round(E*100)/100)+' J');
