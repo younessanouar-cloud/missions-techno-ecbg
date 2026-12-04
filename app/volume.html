@@ -1,193 +1,151 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Volume 3D — Collège ECBG</title><link rel="stylesheet" href="css/style.css"></head>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Modélisation Volumique — Missions Technologie ECBG</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.forme-ligne{display:flex;gap:5px;align-items:center;margin:5px 0;flex-wrap:wrap}
+.forme-ligne input{width:62px;border:1px solid #B8C6DA;border-radius:6px;padding:5px;font-size:11px}
+.forme-ligne select{border:1px solid #B8C6DA;border-radius:6px;padding:5px;font-size:11px}
+.forme-ligne .nom{min-width:120px;font-weight:700;font-size:12px;color:#1A237E}
+.operation-moins{color:#B91C1C;font-weight:900}
+.svg-forme-plus{fill:#2563EB;fill-opacity:.3;stroke:#1A237E;stroke-width:2}
+.svg-forme-moins{fill:#EF4444;fill-opacity:.28;stroke:#B91C1C;stroke-width:2;stroke-dasharray:5 4}
+.objectif{background:#EDF3FF;border-left:4px solid #1A237E;border-radius:9px;padding:10px 12px;color:#274A85;font-size:13px;font-weight:700;margin:8px 0}
+.journal-vol{background:#0A1628;color:#D6E4F7;border-radius:10px;padding:10px 13px;font-family:Consolas,monospace;font-size:12px;min-height:60px;max-height:150px;overflow:auto}
+.vue3d svg{width:100%;height:280px}
+@media(max-width:680px){.forme-ligne .nom{min-width:100%}}
+</style>
+</head>
 <body>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="index.html"><span class="brand-badge">EC</span><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
-<nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html?interface=volume">📚 Missions Volume</a><a href="index.html#ateliers">🎛️ Ateliers</a><a href="professeur.html">🔒 Espace professeur</a></nav>
+ <a class="brand" href="index.html"><img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG"><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
+ <nav class="site-nav"><a href="index.html">🏠 Accueil</a><a href="catalogue.html">📚 Les 71 missions</a><a href="#atelier">🧊 Atelier</a><a href="professeur.html">🔒 Espace professeur</a></nav>
 </div></header>
-<main class="wrap">
-<p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Modélisation Volumique 3D</p>
-<div class="atelier">
-<h2>🧊 Atelier Modélisation Volumique 3D</h2>
-<p class="consigne">Glissez une forme dans la vue 3D (ou utilisez le formulaire), déplacez les pièces à la souris, puis regardez l'assemblage s'animer et le volume se calculer.</p>
-<div class="aide"><span aria-hidden="true">💡</span><div><strong>Comment faire ?</strong><ol><li>Glissez « Parallélépipède » ou « Cylindre » dans la vue 3D.</li><li>Saisissez les cotes en mm puis cliquez « Ajouter la forme ».</li><li>Déplacez une pièce directement dans la vue, puis lancez l'animation d'assemblage.</li></ol></div></div>
-<div class="etapes"><span class="etape active">1. Choisir la mission</span><span class="etape">2. Glisser et coter les formes</span><span class="etape">3. Animer et mesurer</span></div>
-<div class="panneau"><h3>Mission</h3><div class="field" style="max-width:620px"><select id="mission">
-<option value="0">Mission 1 — 🪑 Les cales de meuble</option>
-<option value="1">Mission 3 — 📱 Le support de smartphone</option>
-<option value="2">Mission 4 — 🪙 Le jeton de caddie porte-clés</option>
-</select></div></div>
-<div class="panneau"><h3>Glisser une forme dans la vue 3D</h3>
-<div class="banc" id="palette-formes">
-<button type="button" class="piece" data-type="boite">📦 Parallélépipède</button>
-<button type="button" class="piece" data-type="cylindre">⭕ Cylindre / perçage</button>
-</div>
-<p style="font-size:12px;color:#5B6B80;margin-top:8px">Déposez la forme dans la vue : sa position X/Y est calculée automatiquement.</p></div>
-<div class="panneau"><h3>Créer une forme (cotes précises)</h3>
-<div class="config">
-<div class="field"><label for="type">Forme</label><select id="type"><option value="boite">Parallélépipède</option><option value="cylindre">Cylindre (perçage)</option></select></div>
-<div class="field"><label for="l">Longueur X (mm)</label><input id="l" type="number" min="1" max="300" value="60"></div>
-<div class="field"><label for="p">Profondeur Y (mm)</label><input id="p" type="number" min="1" max="300" value="40"></div>
-<div class="field"><label for="h">Hauteur Z (mm)</label><input id="h" type="number" min="1" max="300" value="12"></div>
-<div class="field"><label for="x">Position X (mm)</label><input id="x" type="number" min="0" max="300" value="10"></div>
-<div class="field"><label for="y">Position Y (mm)</label><input id="y" type="number" min="0" max="300" value="10"></div>
-</div>
-<div class="btn-row" style="margin-top:12px"><button class="btn" id="ajouter" type="button">＋ Ajouter la forme</button><button class="btn sec" id="animer" type="button">▶️ Animer l'assemblage</button><button class="btn sec" id="tourner" type="button">🔄 Rotation</button><button class="btn sec" id="vider" type="button">🗑️ Tout effacer</button></div></div>
-<div class="panneau"><h3>Vue 3D (projection isométrique simplifiée)</h3><div class="vue3d"><svg id="vue" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" aria-label="Vue isométrique des formes"></svg></div></div>
-<div class="panneau"><h3>Mesures et volume de matière</h3>
-<div class="mesures" id="mesures"></div>
-<div class="resultat" id="resultat" style="margin-top:12px">Volume total : <b>0 mm³</b> = <b>0 cm³</b></div></div>
-<div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier la mission</button><button class="btn sec" id="exemple" type="button">👁️ Charger un exemple (prof)</button></div>
-<p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
-</div></main>
-<button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
-<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier de modélisation volumique</footer>
+<main class="wrap" id="atelier">
+ <h1>🧊 Modélisation volumique — mission</h1>
+ <p class="consigne" id="mission-info">Ouvrez une mission depuis sa fiche.</p>
+ <div class="etapes"><span class="etape active">1. Lire l'objectif</span><span class="etape">2. Coter et placer les formes</span><span class="etape">3. Vérifier</span></div>
+ <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Ajoutez les formes de la mission (boîte ou cylindre).</li><li>Réglez L, P, H, X, Y, Z, l'opération (+ matière / − perçage) et l'orientation.</li><li>Comparez le volume total et la cote demandée à l'objectif, puis vérifiez.</li></ol></div></div>
+
+ <div class="panneau"><h3>Objectif de la mission</h3><div class="objectif" id="objectif"></div>
+  <p id="mission-consigne" style="font-size:12px;color:#5B6B80"></p></div>
+ <div class="panneau"><h3>Formes à construire</h3><div id="formes"></div>
+  <div class="btn-row" style="margin-top:10px"><button class="btn sec small" id="ajouter-boite" type="button">＋ Parallélépipède</button><button class="btn sec small" id="ajouter-cylindre" type="button">＋ Cylindre / perçage</button></div></div>
+ <div class="panneau"><h3>Vue 3D (projection isométrique simplifiée)</h3><div class="vue3d"><svg id="vue" viewBox="0 0 600 300" aria-label="Vue isométrique des formes"></svg></div>
+  <div class="journal-vol" id="journal" style="margin-top:8px">Modèle prêt.</div></div>
+ <div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier la mission</button><button class="btn sec" id="exemple" type="button">👁️ Charger l'exemple (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
+ <p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+</main>
+<button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<footer class="site-footer"><strong>Centre ECBG</strong> — Atelier volumique · BO n°9 du 29/02/2024</footer>
+
 <script src="js/drag.js"></script>
 <script src="js/couleurs.js"></script>
-<script src="js/scenes_par_mission.js"></script>
-<script src="js/rendu.js"></script>
 <script src="js/missions_data.js"></script>
+<script src="js/scenes_par_mission.js"></script>
+<script src="js/volume_scenes.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/rendu.js"></script>
 <script>
 (function(){
-'use strict';
-var formes=[], mission=0, rotation=0, dernierAjoute=-1;
-var svg=document.getElementById('vue');
-var NS='http://www.w3.org/2000/svg';
-function vol(f){return f.type==='cylindre'?Math.PI*Math.pow(f.l/2,2)*f.h:f.l*f.p*f.h;}
-function rendre(){
- svg.innerHTML='<line x1="0" y1="240" x2="600" y2="240" stroke="#B8C8DE" stroke-width="2"/><text x="12" y="262" font-size="12" fill="#5B6B80">X →</text><text x="540" y="262" font-size="12" fill="#5B6B80">↑ Z</text>';
- formes.forEach(function(f,i){
-  var x=90+f.x*1.5, y=210-f.y*0.7-(f.h*0.6), w=f.l*1.5, h=f.h*0.9, prof=f.p*0.45;
-  var pts=(x+','+y+' '+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+prof)+','+(y-prof/2));
-  var g=document.createElementNS(NS,'g');
-  g.setAttribute('data-index',i);
-  g.setAttribute('data-type',f.type);
-  if(i===dernierAjoute)g.setAttribute('class','forme-nouvelle');
-  g.innerHTML='<polygon points="'+pts+'" fill="#3D7BFF" fill-opacity=".18" stroke="#2563EB" stroke-width="2"/>'+
-   '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#2563EB" fill-opacity=".35" stroke="#0A1628" stroke-width="2"/>'+
-   '<polygon points="'+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+w+prof)+','+(y+h-prof/2)+' '+(x+w)+','+(y+h)+'" fill="#0A1628" fill-opacity=".28" stroke="#0A1628" stroke-width="2"/>'+
-   '<text x="'+(x+4)+'" y="'+(y+h-6)+'" font-size="11" fill="#0A1628">'+f.l+' × '+f.p+' × '+f.h+' mm</text>';
-  svg.appendChild(g);
- });
- /* Déplacement des pièces directement dans la vue */
- Array.prototype.forEach.call(svg.querySelectorAll('g[data-index]'),function(g){
-  var idx=+g.getAttribute('data-index'), depart=null;
-  g.style.cursor='grab';g.style.touchAction='none';
-  g.addEventListener('pointerdown',function(e){depart={x:e.clientX,y:e.clientY};g.style.cursor='grabbing';});
-  g.addEventListener('pointermove',function(e){
-   if(!depart)return;
-   g.style.transform='translate('+(e.clientX-depart.x)+'px,'+(e.clientY-depart.y)+'px)';
+ 'use strict';
+ var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
+ var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Volume',info:''};
+ var sc=(window.VOLUME_SCENES||{})[id]||{titre:sm.nom,objectif:{texte:sm.info||'',dimension:'volume',valeur:0,tolerance:1},minFormes:2,formes:[],exemple:''};
+ var formes=[], NS='http://www.w3.org/2000/svg';
+ var $=function(x){return document.getElementById(x);};
+ function lg(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ function vol(f){var v=(f.type==='cylindre'?Math.PI*Math.pow(f.l/2,2)*f.h:f.l*f.p*f.h);return f.operation==='-'?-v:v;}
+ function total(){return formes.reduce(function(s,f){return s+vol(f);},0);}
+ function hauteur(){return formes.reduce(function(m,f){return Math.max(m,(f.z||0)+f.h);},0);}
+ function nbPositif(){return formes.filter(function(f){return f.operation!=='-';}).length;}
+
+ function rendreFormes(){
+  $('formes').innerHTML=formes.map(function(f,i){
+    return '<div class="forme-ligne"><span class="nom '+(f.operation==='-'?'operation-moins':'')+'">'+(f.nom||'Forme '+(i+1))+'</span>'+
+      ['l','p','h','x','y','z'].map(function(k){
+        return '<input type="number" step="0.1" value="'+lg(f[k])+'" data-i="'+i+'" data-k="'+k+'" title="'+k+'">';
+      }).join('')+
+      '<select data-i="'+i+'" data-k="operation"><option value="+"'+(f.operation==='+'?' selected':'')+'>＋ matière</option><option value="-"'+(f.operation==='-'?' selected':'')+'>− perçage</option></select>'+
+      '<select data-i="'+i+'" data-k="orientation"><option value="debout"'+(f.orientation==='debout'?' selected':'')+'>debout</option><option value="couché"'+(f.orientation==='couché'?' selected':'')+'>couché</option></select>'+
+      '<button class="seq-btn" data-suppr="'+i+'">×</button></div>';
+  }).join('')||'<p style="color:#5B6B80;font-size:13px">Aucune forme. Ajoutez-en une.</p>';
+  $('formes').querySelectorAll('[data-i]').forEach(function(el){
+    el.onchange=function(){var f=formes[+this.dataset.i];if(!f)return;var k=this.dataset.k;f[k]=(k==='operation'||k==='orientation')?this.value:+this.value;rendreFormes();dessiner();};
   });
-  g.addEventListener('pointerup',function(e){
-   if(!depart)return;
-   var r=svg.getBoundingClientRect(), echelle=600/r.width;
-   formes[idx].x=Math.max(0,Math.min(120,formes[idx].x+(e.clientX-depart.x)/1.5*echelle));
-   formes[idx].y=Math.max(0,Math.min(120,formes[idx].y-(e.clientY-depart.y)/0.7*echelle));
-   depart=null;rendre();
-   Atelier.toast('Pièce '+(idx+1)+' déplacée : X='+Math.round(formes[idx].x)+' mm, Y='+Math.round(formes[idx].y)+' mm.');
-  });
- });
- var total=formes.reduce(function(s,f){return s+vol(f);},0);
- document.getElementById('resultat').innerHTML='Volume total : <b>'+Math.round(total)+' mm³</b> = <b>'+(total/1000).toFixed(2)+' cm³</b>';
- document.getElementById('mesures').innerHTML=formes.length?formes.map(function(f,i){
-  return '<div class="info"><span>'+(f.type==='cylindre'?'Perçage ø':'Forme '+(i+1))+'</span><strong>'+Math.round(vol(f))+' mm³</strong><button class="btn sec small" data-supprimer="'+i+'" type="button" style="margin-top:6px">Supprimer</button></div>';
- }).join(''):'<p style="color:#5B6B80">Aucune forme pour le moment.</p>';
- Array.prototype.forEach.call(document.querySelectorAll('[data-supprimer]'),function(b){b.onclick=function(){formes.splice(+b.dataset.supprimer,1);rendre();};});
-}
-function lire(id){return +document.getElementById(id).value;}
-function ajouter(){var idx=formes.length;
- formes.push({type:document.getElementById('type').value,l:lire('l'),p:lire('p'),h:lire('h'),x:lire('x'),y:lire('y')});
- dernierAjoute=idx;rendre();Atelier.marquerEtapes('.etape',2,true);
- document.getElementById('verdict').textContent='Forme ajoutée. Volume recalculé.';
- Atelier.toast('Forme ajoutée : '+Math.round(vol(formes[idx]))+' mm³.');
-}
-/* Parallélépipède / cylindre colorés dans la banque, vert menthe dans la vue
-   3D, emplacement grisé tant qu'une forme de ce type est présente. */
-Couleurs.surveiller({
-  banque:'#palette-formes .piece', cible:'#vue g[data-type]', racine:'#palette-formes, #vue',
-  idBanque:'type', idCible:'type', toutPositionne:true,
-  famille:function(el){return Couleurs.dans(el.dataset.type);}
-});
-/* Ouverture depuis une fiche mission : ?mission=N charge la scène de cette fiche. */
-(function(){
-  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
-  var sm=(window.SCENES_MISSION||{})[id];
-  if(!sm||sm.atelier!=='volume')return;
-  mission=0;window.MISSION_TEMPLATE=sm.template;
-  var sel=document.getElementById('mission');
-  if(sel){
-    sel.innerHTML='';var o=document.createElement('option');o.value='0';
-    o.textContent=sm.nom;sel.appendChild(o);sel.disabled=true;
-  }
-  var p=document.createElement('p');
-  p.id='mission-consigne';
-  p.style.cssText='font-size:12px;color:#5B6B80;margin-top:6px';
-  p.textContent=sm.info;
-  sel.parentNode.appendChild(p);
-})();
-window.ETAT_SCHEMA=function(){
-  return formes.map(function(f,i){
-    return 'Forme '+(i+1)+' ('+f.type+') : '+f.l+' x '+f.p+' x '+f.h+' mm — X='+Math.round(f.x)+', Y='+Math.round(f.y)+' — volume '+Math.round(vol(f))+' mm3';
-  }).join('\n')||'(aucune forme)';
-};
-/* Fiche de travail à rendre : noms, schéma réglé, réponse à la situation. */
-(function(){
-  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
-  var sm=(window.SCENES_MISSION||{})[id]||{};
-  var ms=(window.MISSIONS||[]).filter(function(x){return x.id===id;})[0]||{};
-  Rendu.installer({
-    id: id || '',
-    titre: ms.titre || sm.nom || 'Atelier',
-    description: ms.description || sm.presentation || sm.info || '',
-    niveau: ms.niveau || '',
-    categorie: ms.categorie || ''
-  });
-})();
-Atelier.drag({
- source:'#palette-formes .piece', target:'#vue',
- onDrop:function(src){
-  var r=svg.getBoundingClientRect(), d=Atelier.dernierDrop||{x:r.left+r.width/2,y:r.top+r.height/2};
-  document.getElementById('type').value=src.dataset.type;
-  document.getElementById('x').value=Math.max(0,Math.min(120,Math.round((d.x-r.left)/r.width*130)));
-  document.getElementById('y').value=Math.max(0,Math.min(120,Math.round((r.bottom-d.y)/r.height*90)));
-  ajouter();
+  $('formes').querySelectorAll('[data-suppr]').forEach(function(el){el.onclick=function(){formes.splice(+this.dataset.suppr,1);rendreFormes();dessiner();};});
  }
-});
-document.getElementById('ajouter').onclick=ajouter;
-document.getElementById('vider').onclick=function(){formes=[];dernierAjoute=-1;rendre();};
-document.getElementById('mission').onchange=function(e){mission=+e.target.value;formes=[];dernierAjoute=-1;rendre();};
-document.getElementById('tourner').onclick=function(){
- rotation=rotation===0?12:rotation===12?-12:0;
- svg.style.transition='transform .5s ease';svg.style.transformOrigin='50% 55%';
- svg.style.transform='rotate('+rotation+'deg) scale(.94)';
- Atelier.toast(rotation===0?'Vue de face.':'Perspective '+rotation+'°.','avert');
-};
-document.getElementById('animer').onclick=function(){
- var groupes=svg.querySelectorAll('g[data-index]');
- if(!groupes.length){Atelier.toast('Ajoutez d’abord une forme.','avert');return;}
- Array.prototype.forEach.call(groupes,function(g){g.style.opacity='0';g.classList.remove('forme-nouvelle');});
- groupes.forEach(function(g,i){setTimeout(function(){g.style.opacity='1';g.classList.add('forme-nouvelle');},i*450);});
- Atelier.toast('Assemblage animé : '+groupes.length+' pièces.');
- document.getElementById('verdict').textContent='Assemblage en cours… le volume est recalculé à chaque pièce.';
-};
-document.getElementById('verifier').onclick=function(){
- var min=[2,3,2][mission]||2, ok=formes.length>=min;
- document.getElementById('verdict').textContent=ok?'✅ Mission réalisée : '+formes.length+' formes placées, volume calculé.':'⚠️ Ajoutez au moins '+min+' formes pour cette mission avant de vérifier.';
- Atelier.toast(ok?'Mission validée !':'Il manque des pièces.','avert');
- if(ok)document.querySelectorAll('.etape')[2].classList.add('fait');
-};
-document.getElementById('exemple').onclick=function(){
- formes=window.MISSION_TEMPLATE===2
-  ? [{type:'boite',l:30,p:25,h:4,x:10,y:10},{type:'cylindre',l:8,p:8,h:4,x:15,y:12}]
-  : window.MISSION_TEMPLATE===1
-   ? [{type:'boite',l:50,p:35,h:8,x:10,y:10},{type:'boite',l:50,p:10,h:45,x:10,y:45},{type:'boite',l:12,p:30,h:8,x:38,y:50}]
-   : [{type:'boite',l:60,p:40,h:12,x:10,y:10},{type:'boite',l:40,p:30,h:8,x:70,y:20}];
- dernierAjoute=formes.length-1;rendre();document.getElementById('verdict').textContent='Exemple chargé (vue professeur).';Atelier.toast('Exemple chargé.');
-};
-rendre();
-ProfAuth.proteger(document.getElementById('exemple'), 'volume');
+ function dessiner(){
+  var svg=$('vue');svg.innerHTML='<line x1="0" y1="270" x2="600" y2="270" stroke="#B8C8DE" stroke-width="2"/><text x="12" y="290" font-size="12" fill="#5B6B80">X →</text><text x="540" y="290" font-size="12" fill="#5B6B80">↑ Z</text>';
+  formes.forEach(function(f,i){
+    var x=70+(f.x||0)*2.2, y=250-(f.y||0)*1-(f.z||0)*1.4-(f.h||0)*0.8;
+    var w=(f.type==='cylindre'?f.l:f.l)*2.2, h=(f.h||0)*1.4, prof=(f.p||0)*0.7;
+    var g=document.createElementNS(NS,'g');
+    g.setAttribute('class','forme-'+(f.operation==='-'?'moins':'plus'));
+    var cls=f.operation==='-'?'svg-forme-moins':'svg-forme-plus';
+    var pts=x+','+y+' '+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+prof)+','+(y-prof/2);
+    var poly=document.createElementNS(NS,'polygon');poly.setAttribute('points',pts);poly.setAttribute('class',cls);g.appendChild(poly);
+    var rect=document.createElementNS(NS,'rect');rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width',w);rect.setAttribute('height',Math.max(4,h));rect.setAttribute('class',cls);g.appendChild(rect);
+    var txt=document.createElementNS(NS,'text');txt.setAttribute('x',x+4);txt.setAttribute('y',y+Math.max(4,h)-5);txt.setAttribute('font-size','10');txt.setAttribute('fill',f.operation==='-'?'#B91C1C':'#0B3A8C');
+    txt.textContent=f.l+'×'+f.p+'×'+f.h+(f.operation==='-'?' (−)':'');g.appendChild(txt);
+    svg.appendChild(g);
+  });
+  var o=sc.objectif||{};
+  $('journal').textContent='Volume total : '+Math.round(total()*100)/100+' mm³ · Hauteur totale : '+Math.round(hauteur()*10)/10+' mm · Formes : '+formes.length+' (dont '+nbPositif()+' en matière)';
+ }
+ function ajouter(type){
+  formes.push({type:type,l:type==='cylindre'?40:60,p:type==='cylindre'?40:40,h:type==='cylindre'?2.3:12,x:10,y:10,z:0,operation:'+',orientation:'debout',nom:type==='cylindre'?'Cylindre':'Parallélépipède'});
+  rendreFormes();dessiner();Atelier.marquerEtapes('.etape',1,true);
+ }
+ function verifier(){
+  var o=sc.objectif||{}, ok=false, detail='';
+  if(o.dimension==='volume'){var v=Math.round(total()*100)/100;ok=Math.abs(v-(o.valeur||0))<=(o.tolerance||0.1);detail='volume '+v+' mm³ (attendu '+(o.valeur||0)+')';}
+  else if(o.dimension==='hauteur'){var h=Math.round(hauteur()*10)/10;ok=Math.abs(h-o.valeur)<=(o.tolerance||5);detail='hauteur '+h+' mm (attendu '+o.valeur+')';}
+  else if(o.dimension==='ecart'){
+    var pos=formes.filter(function(f){return f.operation!=='-';});
+    var e=pos.length>=2?Math.abs((pos[1].x||0)-((pos[0].x||0)+(pos[0].l||0))):0;
+    ok=Math.abs(e-o.valeur)<=(o.tolerance||0.5);detail='écart X '+Math.round(e*10)/10+' mm (attendu '+o.valeur+')';
+  }
+  else if(o.dimension==='epaisseur'){
+    var plus=formes.filter(function(f){return f.operation==='+';})[0], moins=formes.filter(function(f){return f.operation==='-';})[0];
+    var ep=plus&&moins?Math.round(((plus.l-moins.l)/2)*10)/10:0;
+    ok=Math.abs(ep-o.valeur)<=(o.tolerance||0.5);detail='épaisseur '+ep+' mm (attendue '+o.valeur+')';
+  }
+  else if(o.dimension==='association'){
+    ok=formes.length>=sc.minFormes;
+    detail=formes.length+' formes associées (minimum '+sc.minFormes+')';
+  }
+  else if(o.dimension==='cavite'||o.dimension==='fente'){
+    ok=formes.length>=sc.minFormes&&formes.some(function(f){return f.operation==='-';})===true;
+    detail=formes.length+' formes, minimum '+sc.minFormes+', dont '+formes.filter(function(f){return f.operation==='-';}).length+' perçage(s)';
+  } else {ok=formes.length>=sc.minFormes;detail=formes.length+' formes';}
+  $('verdict').textContent=(ok?'✅':'❌ ')+detail+' — '+(o.texte||'');
+  if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Mission volumique validée !');}
+  else Atelier.toast('Objectif non atteint : '+detail,'avert');
+ }
+ function reset(){formes=[];$('verdict').textContent='';rendreFormes();dessiner();}
+ window.ETAT_SCHEMA=function(){
+  return 'Mission : '+sm.nom+'\n'+formes.map(function(f,i){return (i+1)+'. '+(f.nom||'Forme')+' '+f.type+' '+f.l+'×'+f.p+'×'+f.h+' mm — X'+(f.x||0)+' Y'+(f.y||0)+' Z'+(f.z||0)+' ('+(f.operation==='-'?'soustrait':'ajouté')+', '+f.orientation+')';}).join('\n')+
+   '\nVolume total : '+Math.round(total()*100)/100+' mm³ · Hauteur : '+Math.round(hauteur()*10)/10+' mm';
+ };
+ $('ajouter-boite').onclick=function(){ajouter('boite');};
+ $('ajouter-cylindre').onclick=function(){ajouter('cylindre');};
+ $('verifier').onclick=verifier;$('effacer').onclick=reset;
+ $('exemple').onclick=function(){
+  formes=(sc.formes||[]).map(function(f){return Object.assign({},f);});rendreFormes();dessiner();
+  $('verdict').textContent='Exemple chargé : '+sc.exemple;
+ };
+ $('objectif').textContent=(sc.objectif||{}).texte||sm.info||'';
+ $('mission-consigne').textContent=sm.info||'';
+ $('mission-info').textContent=sm.info||sc.titre;
+ rendreFormes();dessiner();
+ Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:sm.niveau||'',categorie:sm.categorie||''});
+ ProfAuth.proteger($('exemple'),'volume');
 })();
-</script></body></html>
+</script>
+</body>
+</html>
