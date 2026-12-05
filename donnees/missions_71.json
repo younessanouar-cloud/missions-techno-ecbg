@@ -1,6 +1,6 @@
 {
   "source": "https://gcormi.forge.apps.education.fr/missions-techno/catalogue.html",
-  "total": 71,
+  "total": 83,
   "missions": [
     {
       "id": 1,
@@ -895,6 +895,205 @@
       "bareme": 20,
       "cours_lies": "—",
       "slug_source": "mission-8"
+    },
+    {
+      "id": 72,
+      "categorie": "Programmation par blocs · 5e",
+      "icone": "🧩",
+      "niveau": "5e",
+      "titre": "🐔 La porte du poulailler automatique",
+      "description": "L'élève programme la porte du poulailler : quand le capteur de luminosité indique plus de 30 lux (soleil levé), la porte s'ouvre pour laisser sortir les poules ; sinon elle reste fermée. Le programme est testé sur la maquette animée du poulailler.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "6, 13",
+      "slug_source": "poulailler-porte",
+      "notions_source": "Condition Si…alors…sinon sur un capteur analogique (seuil de luminosité).",
+      "blocs_bo": [
+        "programmation_nouvelle",
+        "ost_environnement"
+      ]
+    },
+    {
+      "id": 73,
+      "categorie": "Programmation par blocs · 4e",
+      "icone": "🧩",
+      "niveau": "4e",
+      "titre": "🌙 La veilleuse du couloir de nuit",
+      "description": "Éclairage d'un couloir d'habitation la nuit : la veilleuse ne s'allume que si une présence est détectée ET que la pièce est sombre, puis s'éteint d'elle-même au bout de 5 s. L'élève combine deux capteurs avec l'opérateur ET et règle la temporisation sur la maquette.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "6, 13",
+      "slug_source": "veilleuse-couloir",
+      "notions_source": "Opérateur ET sur deux capteurs, condition Si…sinon, temporisation.",
+      "blocs_bo": [
+        "programmation_nouvelle",
+        "choix_ost"
+      ]
+    },
+    {
+      "id": 74,
+      "categorie": "Programmation par blocs · 3e",
+      "icone": "🧩",
+      "niveau": "3e",
+      "titre": "⚙️ Le banc d’essai du moteur",
+      "description": "L'élève met au point le programme d'un banc d'essai de moteur : cinq essais de 2 s sont répétés et comptés dans une variable, chaque démarrage n'est lancé que si la température relevée dépasse 10 °C, puis le voyant confirme la fin de la série. Modification d'un programme existant pour fiabiliser le banc.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "6, 13",
+      "slug_source": "banc-essai-moteur",
+      "notions_source": "Boucle Répéter, variable compteur, comparaison de température, adapter un programme.",
+      "blocs_bo": [
+        "performance_ost",
+        "programmation_ost"
+      ]
+    },
+    {
+      "id": 75,
+      "categorie": "Réseau informatique · 4e",
+      "icone": "🌐",
+      "niveau": "4e",
+      "titre": "🏠 Le thermostat de la maison connectée",
+      "description": "Le thermostat connecté de la maison dialogue avec la box Internet, le smartphone des occupants et le service du fabricant. L'élève interface l'objet au réseau local : adresse IP unique, passerelle et DNS de la box, liaisons Wi-Fi ou fibre, puis teste la communication avec un ping.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "10",
+      "slug_source": "maison-connectee",
+      "notions_source": "Objet communicant, réseau local (Wi-Fi, fibre), adresse IP, passerelle, DNS, ping.",
+      "blocs_bo": [
+        "objets_communicants",
+        "reseau"
+      ]
+    },
+    {
+      "id": 76,
+      "categorie": "Réseau informatique · 3e",
+      "icone": "🌐",
+      "niveau": "3e",
+      "titre": "🥒 La serre connectée et son pare-feu",
+      "description": "La serre pédagogique envoie ses mesures à une API de supervision : l'élève configure l'adressage du capteur, les liaisons, autorise HTTPS (443) et bloque SSH (22) sur le pare-feu, puis lit le nombre d'alertes dans le bilan JSON. Usage raisonné et sécurisé d'un objet communicant.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "10",
+      "slug_source": "serre-connectee",
+      "notions_source": "Pare-feu, HTTPS/SSH, API et JSON, adressage IP, objet communicant (synthèse).",
+      "blocs_bo": [
+        "reseau",
+        "objets_communicants",
+        "usages_numerique"
+      ]
+    },
+    {
+      "id": 77,
+      "categorie": "Réseau informatique · 5e",
+      "icone": "🌐",
+      "niveau": "5e",
+      "titre": "🩺 Le poste de l’infirmerie hors service",
+      "description": "Deux pannes bloquent le poste de l'infirmerie : le câble est débranché et l'adresse IP n'est pas configurée. L'élève dépanne pas à pas (rebrancher le câble, configurer l'adresse, le masque et la passerelle, identifier chaque équipement), puis valide par un ping vers le serveur de fichiers.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "10",
+      "slug_source": "depannage-infirmerie",
+      "notions_source": "Panne réseau, rebrancher un câble, configurer IP/masque/passerelle, rôles des équipements, ping.",
+      "blocs_bo": [
+        "depannage",
+        "reseau"
+      ]
+    },
+    {
+      "id": 78,
+      "categorie": "Logigrammes · Niveau 1 : Découverte",
+      "icone": "🔀",
+      "niveau": "Niveau 1",
+      "titre": "🏭 La porte d’atelier automatique",
+      "description": "Premier logigramme avec flèches : la porte d'atelier s'ouvre le jour et se ferme la nuit. L'élève glisse les 5 symboles (mesure, variable, condition, deux actions) dans les cases dans l'ordre logique, puis valide les 3 scénarios sur la maquette animée.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "6, 13",
+      "slug_source": "porte-atelier",
+      "notions_source": "Logigramme OUI/NON : acquérir, mémoriser, traiter, communiquer (ordre des symboles).",
+      "blocs_bo": [
+        "gestion_projet"
+      ]
+    },
+    {
+      "id": 79,
+      "categorie": "Logigrammes · Niveau 2 : Réguler",
+      "icone": "🔀",
+      "niveau": "Niveau 2",
+      "titre": "🚧 Le portail du chantier",
+      "description": "Prototype de la barrière d'accès d'un chantier : le portail ne s'ouvre que si le badge de sécurité est lu, reste ouvert le temps de la temporisation puis se referme. L'élève construit le logigramme de régulation et vérifie les 3 scénarios de passage.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "6, 13",
+      "slug_source": "portail-chantier",
+      "notions_source": "Régulation : mesure, temporisation, condition et issues OUI/NON (prototype d'automatisme).",
+      "blocs_bo": [
+        "prototypage"
+      ]
+    },
+    {
+      "id": 80,
+      "categorie": "Logigrammes · Niveau 3 : Concevoir",
+      "icone": "🔀",
+      "niveau": "Niveau 3",
+      "titre": "🔧 La maintenance du bras robotisé",
+      "description": "Logigramme de dépannage d'un bras robotisé : si la température relevée dépasse le seuil, le bras alerte l'opérateur et s'arrête ; sinon le cycle d'essais se poursuit. L'élève conçoit l'ordre complet (6 symboles) et valide les scénarios de surchauffe, de fin de cycle et de fonctionnement normal.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "6, 13",
+      "slug_source": "maintenance-bras",
+      "notions_source": "Concevoir un logigramme de dépannage : mesure, compteur d'essais, condition, alerte et arrêt.",
+      "blocs_bo": [
+        "depannage"
+      ]
+    },
+    {
+      "id": 81,
+      "categorie": "Modélisation volumique 3D · Série unique (cycle 4)",
+      "icone": "🧊",
+      "niveau": "Cycle 4",
+      "titre": "🪧 Le porte-panneau de signalisation",
+      "description": "L'axe du panneau indicateur de l'atelier est cassé : l'élève modélise la pièce de réparation — embase plate, montant calé sur un bord, trou d'axe couché placé en hauteur — puis relève la hauteur totale à respecter (128 mm) pour remettre le panneau en service.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "—",
+      "slug_source": "porte-panneau",
+      "blocs_bo": [
+        "depannage",
+        "modelisation_fabrication"
+      ]
+    },
+    {
+      "id": 82,
+      "categorie": "Modélisation volumique 3D · Série unique (cycle 4)",
+      "icone": "🧊",
+      "niveau": "Cycle 4",
+      "titre": "🌡️ Le boîtier du thermostat d’ambiance",
+      "description": "Conception d'un boîtier d'objet communicant : cavité ouverte en dessous calculée à partir de parois épaisses de 4 mm, trou vertical pour le bouton de réglage traversant le dessus, passe-câble couché dans la paroi latérale pour l'alimentation.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "—",
+      "slug_source": "boitier-thermostat",
+      "blocs_bo": [
+        "objets_communicants",
+        "prototypage"
+      ]
+    },
+    {
+      "id": 83,
+      "categorie": "Modélisation volumique 3D · Série unique (cycle 4)",
+      "icone": "🧊",
+      "niveau": "Cycle 4",
+      "titre": "📐 Le guide d’établi trois pièces",
+      "description": "Assemblage en 3 pièces d'un guide d'établi pour les travaux de découpe : socle plat, dossier plaqué au bord arrière, butée d'appui au bord avant, les deux posées sur le socle. L'élève vérifie l'association des pièces puis le volume de matière.",
+      "duree_min": 30,
+      "bareme": 20,
+      "cours_lies": "—",
+      "slug_source": "guide-etabli",
+      "blocs_bo": [
+        "prototypage",
+        "modelisation_fabrication"
+      ]
     }
   ]
 }

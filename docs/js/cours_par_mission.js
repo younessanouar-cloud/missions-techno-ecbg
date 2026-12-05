@@ -3478,5 +3478,543 @@ window.COURS_PAR_MISSION = [
       2,
       3
     ]
+  },
+  {
+    "id": 72,
+    "titre": "🐔 La porte du poulailler automatique",
+    "niveau": "5e",
+    "repNiveau": "5e",
+    "categorie": "Programmation par blocs · 5e",
+    "description": "L'élève programme la porte du poulailler : quand le capteur de luminosité indique plus de 30 lux (soleil levé), la porte s'ouvre pour laisser sortir les poules ; sinon elle reste fermée. Le programme est testé sur la maquette animée du poulailler.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "programmation_nouvelle",
+        "theme": 2,
+        "t": "La programmation d'une nouvelle fonctionnalité",
+        "comp": "Comprendre et modifier un programme associé à une fonctionnalité d'un objet ou d'un système technique",
+        "rep": {
+          "5e": "Identifier les données utilisées et produites par le programme associé à une fonctionnalité d'un OST (à partir d'un programme existant) · Comprendre et traduire en un algorithme en langage naturel le programme associé à une fonctionnalité d'un OST · Modifier les paramètres d'un programme et identifier ou évaluer ses effets en termes de fonctionnalité",
+          "4e": "Analyser les données et en déduire des modifications à apporter au programme · Compléter un programme pour répondre à une fonctionnalité d'un OST · Tester et valider, dans un environnement simulé ou réel, une modification du programme",
+          "3e": "Déterminer les données utilisées et produites par un programme associé à une fonctionnalité en vue de le modifier · Programmer un algorithme lié à une nouvelle fonctionnalité · Modifier et tester le programme associé à une nouvelle fonctionnalité d'un OST"
+        },
+        "conn": [
+          "Instruction d'affectation, variable (type mot, nombre et booléen)",
+          "Opérateurs arithmétiques et logiques (ET, OU, NON) ; instruction conditionnelle ; instructions itératives",
+          "Séquences (bloc) d'instructions ; événement ; déclenchement d'une séquence d'instructions par un événement",
+          "Entrées ou sorties d'un programme (données issues par exemple de capteurs IHM et sorties pouvant être en lien avec un actionneur, fichiers) ; programmation graphique par blocs"
+        ]
+      },
+      {
+        "id": "ost_environnement",
+        "theme": 1,
+        "t": "L'OST dans son environnement",
+        "comp": "Décrire les interactions entre un objet ou un système technique, son environnement et les utilisateurs",
+        "rep": {
+          "5e": "Faire la liste des interacteurs extérieurs d'un OST · Repérer et expliquer les choix de conception dans les domaines de l'ergonomie et de la sécurité ou en lien avec des objectifs de développement durable",
+          "4e": "Décrire l'expérience de l'utilisateur (ressenti et facilité d'usage) d'un OST en partant du langage naturel (texte, croquis) pour aboutir aux schémas, graphiques, algorithmes · Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs",
+          "3e": "Décrire l'expérience de l'utilisateur d'un OST à l'aide de modes de représentation choisis"
+        },
+        "conn": [
+          "Les interacteurs extérieurs : usagers, données, autres objets, éléments de l'environnement ; les modes de représentation : croquis, schéma, graphique, algorithme, modélisation",
+          "Les contraintes : prise en compte des exigences issues des normes ou d'un cahier des charges, labels et certifications ; l'ergonomie liée à l'usage"
+        ]
+      }
+    ],
+    "themes": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": 73,
+    "titre": "🌙 La veilleuse du couloir de nuit",
+    "niveau": "4e",
+    "repNiveau": "4e",
+    "categorie": "Programmation par blocs · 4e",
+    "description": "Éclairage d'un couloir d'habitation la nuit : la veilleuse ne s'allume que si une présence est détectée ET que la pièce est sombre, puis s'éteint d'elle-même au bout de 5 s. L'élève combine deux capteurs avec l'opérateur ET et règle la temporisation sur la maquette.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "programmation_nouvelle",
+        "theme": 2,
+        "t": "La programmation d'une nouvelle fonctionnalité",
+        "comp": "Comprendre et modifier un programme associé à une fonctionnalité d'un objet ou d'un système technique",
+        "rep": {
+          "5e": "Identifier les données utilisées et produites par le programme associé à une fonctionnalité d'un OST (à partir d'un programme existant) · Comprendre et traduire en un algorithme en langage naturel le programme associé à une fonctionnalité d'un OST · Modifier les paramètres d'un programme et identifier ou évaluer ses effets en termes de fonctionnalité",
+          "4e": "Analyser les données et en déduire des modifications à apporter au programme · Compléter un programme pour répondre à une fonctionnalité d'un OST · Tester et valider, dans un environnement simulé ou réel, une modification du programme",
+          "3e": "Déterminer les données utilisées et produites par un programme associé à une fonctionnalité en vue de le modifier · Programmer un algorithme lié à une nouvelle fonctionnalité · Modifier et tester le programme associé à une nouvelle fonctionnalité d'un OST"
+        },
+        "conn": [
+          "Instruction d'affectation, variable (type mot, nombre et booléen)",
+          "Opérateurs arithmétiques et logiques (ET, OU, NON) ; instruction conditionnelle ; instructions itératives",
+          "Séquences (bloc) d'instructions ; événement ; déclenchement d'une séquence d'instructions par un événement",
+          "Entrées ou sorties d'un programme (données issues par exemple de capteurs IHM et sorties pouvant être en lien avec un actionneur, fichiers) ; programmation graphique par blocs"
+        ]
+      },
+      {
+        "id": "choix_ost",
+        "theme": 1,
+        "t": "Le choix d'un OST dans un contexte de développement durable",
+        "comp": "Caractériser et choisir un objet ou un système technique selon différents critères",
+        "rep": {
+          "5e": "Repérer pour un OST les matériaux, les sources et les formes d'énergie, le traitement de l'information · Identifier les étapes du cycle de vie d'un OST influencées par les choix de matériaux et d'énergie",
+          "4e": "Choisir un OST parmi plusieurs propositions en vue de répondre à un besoin · Identifier les caractéristiques à prendre en compte dans le choix d'un OST en vue de répondre à un besoin · Comparer qualitativement et/ou quantitativement (incidences environnementales, bilan carbone, efficacité énergétique) plusieurs OST répondant au même besoin et arrêter un choix",
+          "3e": "Établir une liste d'OST possibles en vue de répondre à un besoin · Choisir un OST et argumenter ce choix en prenant en compte son cycle de vie et les trois piliers du développement durable · Évaluer les OST selon des exigences ou des critères identifiés (caractéristiques, performances, coût, indice de réparabilité)"
+        },
+        "conn": [
+          "L'indice énergétique et l'indice de réparabilité",
+          "Les impacts environnementaux (indicateurs : air, eau, sol et santé)",
+          "Les piliers du développement durable et les différentes étapes du cycle de vie d'un OST",
+          "Les critères de choix : la qualité, l'efficacité énergétique, la durabilité, la recyclabilité"
+        ]
+      }
+    ],
+    "themes": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": 74,
+    "titre": "⚙️ Le banc d’essai du moteur",
+    "niveau": "3e",
+    "repNiveau": "3e",
+    "categorie": "Programmation par blocs · 3e",
+    "description": "L'élève met au point le programme d'un banc d'essai de moteur : cinq essais de 2 s sont répétés et comptés dans une variable, chaque démarrage n'est lancé que si la température relevée dépasse 10 °C, puis le voyant confirme la fin de la série. Modification d'un programme existant pour fiabiliser le banc.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "performance_ost",
+        "theme": 1,
+        "t": "La performance des OST",
+        "comp": "Caractériser et choisir un objet ou un système technique selon différents critères",
+        "rep": {
+          "5e": "Mesurer et comparer une performance d'un OST à partir d'un protocole fourni",
+          "4e": "Choisir les appareils de mesure à utiliser pour mesurer une performance d'un OST à partir d'un protocole donné",
+          "3e": "Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d'un OST"
+        },
+        "conn": [
+          "Les critères de performance d'un OST (grandeurs mesurables : vitesse, autonomie énergétique, etc.)"
+        ]
+      },
+      {
+        "id": "programmation_ost",
+        "theme": 3,
+        "t": "La programmation des OST",
+        "comp": "Concevoir, écrire, tester et mettre au point un programme",
+        "rep": {
+          "5e": "Analyser un programme simple fourni et tester s'il répond au besoin ou au problème posé · Modifier un programme fourni pour répondre au besoin ou à un problème posé",
+          "4e": "Réaliser et mettre au point un programme simple commandant un OST · Modifier un algorithme permettant de répondre au besoin ou au problème posé · Traduire un algorithme permettant de répondre à un besoin ou à un problème simple en un programme",
+          "3e": "Réaliser et mettre au point un programme commandant un système réel incluant éventuellement une interaction entre un humain et une machine · Élaborer ou concevoir un algorithme permettant de répondre au besoin visé, puis le traduire en un programme structuré (appel de sous-programmes ou de fonctions), le tester et le mettre au point"
+        },
+        "conn": [
+          "La modularité : sous-programme, fonction",
+          "La structuration d'un programme (organisation, modularité, commentaires)"
+        ]
+      }
+    ],
+    "themes": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": 75,
+    "titre": "🏠 Le thermostat de la maison connectée",
+    "niveau": "4e",
+    "repNiveau": "4e",
+    "categorie": "Réseau informatique · 4e",
+    "description": "Le thermostat connecté de la maison dialogue avec la box Internet, le smartphone des occupants et le service du fabricant. L'élève interface l'objet au réseau local : adresse IP unique, passerelle et DNS de la box, liaisons Wi-Fi ou fibre, puis teste la communication avec un ping.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "objets_communicants",
+        "theme": 3,
+        "t": "Les objets communicants",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "",
+          "4e": "Interfacer un objet technique avec un réseau",
+          "3e": "Interfacer deux objets techniques communicants"
+        },
+        "conn": [
+          "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
+          "Les composants d'une interface entre l'humain et la machine (IHM) : boutons, afficheurs, etc."
+        ]
+      },
+      {
+        "id": "reseau",
+        "theme": 2,
+        "t": "La circulation de l'information dans un réseau informatique",
+        "comp": "Décrire et caractériser l'organisation interne d'un objet ou d'un système technique et ses échanges avec son environnement (énergies, données)",
+        "rep": {
+          "5e": "Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie · Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation) · Paramétrer une adresse IP fixe pour ajouter un objet connecté à un réseau local",
+          "4e": "Résoudre des problèmes pour assurer la communication entre les différents terminaux dans un réseau informatique (simulation ou réseau local déconnecté du réseau pédagogique) · Compléter une simulation fournie pour valider le comportement d'un réseau informatique",
+          "3e": "Identifier et représenter la circulation d'une information dans le réseau Internet · Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée)"
+        },
+        "conn": [
+          "Un réseau local, le réseau mondial (Internet)",
+          "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
+          "Le rôle et la structure d'une adresse IP, le rôle des tables de routage",
+          "Le débit et les ordres de grandeur associés"
+        ]
+      }
+    ],
+    "themes": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": 76,
+    "titre": "🥒 La serre connectée et son pare-feu",
+    "niveau": "3e",
+    "repNiveau": "3e",
+    "categorie": "Réseau informatique · 3e",
+    "description": "La serre pédagogique envoie ses mesures à une API de supervision : l'élève configure l'adressage du capteur, les liaisons, autorise HTTPS (443) et bloque SSH (22) sur le pare-feu, puis lit le nombre d'alertes dans le bilan JSON. Usage raisonné et sécurisé d'un objet communicant.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "reseau",
+        "theme": 2,
+        "t": "La circulation de l'information dans un réseau informatique",
+        "comp": "Décrire et caractériser l'organisation interne d'un objet ou d'un système technique et ses échanges avec son environnement (énergies, données)",
+        "rep": {
+          "5e": "Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie · Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation) · Paramétrer une adresse IP fixe pour ajouter un objet connecté à un réseau local",
+          "4e": "Résoudre des problèmes pour assurer la communication entre les différents terminaux dans un réseau informatique (simulation ou réseau local déconnecté du réseau pédagogique) · Compléter une simulation fournie pour valider le comportement d'un réseau informatique",
+          "3e": "Identifier et représenter la circulation d'une information dans le réseau Internet · Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée)"
+        },
+        "conn": [
+          "Un réseau local, le réseau mondial (Internet)",
+          "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
+          "Le rôle et la structure d'une adresse IP, le rôle des tables de routage",
+          "Le débit et les ordres de grandeur associés"
+        ]
+      },
+      {
+        "id": "objets_communicants",
+        "theme": 3,
+        "t": "Les objets communicants",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "",
+          "4e": "Interfacer un objet technique avec un réseau",
+          "3e": "Interfacer deux objets techniques communicants"
+        },
+        "conn": [
+          "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
+          "Les composants d'une interface entre l'humain et la machine (IHM) : boutons, afficheurs, etc."
+        ]
+      },
+      {
+        "id": "usages_numerique",
+        "theme": 1,
+        "t": "Usages et impacts sociétaux du numérique",
+        "comp": "Décrire les liens entre usages et évolutions technologiques des objets et des systèmes techniques",
+        "rep": {
+          "5e": "Décrire le rôle des systèmes d'information dans le partage d'information · Recenser des données, les identifier, les classer, les représenter, les stocker dans des fichiers, les retrouver dans une arborescence",
+          "4e": "Identifier des règles permettant de sécuriser un environnement numérique (bases de la cybersécurité) et des règles de respect de la propriété intellectuelle",
+          "3e": "Appréhender la responsabilité de chacun dans les dérives (cyberviolence, atteinte à la vie privée, aux données personnelles, usurpation d'identité) · Identifier et appliquer les règles pour un usage raisonné des objets communicants et des environnements numériques (propriété intellectuelle, identité numérique, témoins de connexion, géolocalisation)"
+        },
+        "conn": [
+          "Cybersécurité : protection des données personnelles, traces numériques (témoins de connexion, géolocalisation), identification, authentification, respect de la propriété intellectuelle",
+          "Cyberviolence : usurpation d'identité, usage détourné",
+          "Système d'information et stockage des données : fichiers informatiques et dossiers, arborescence, extension et format de fichiers, droits d'écriture et de lecture"
+        ]
+      }
+    ],
+    "themes": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": 77,
+    "titre": "🩺 Le poste de l’infirmerie hors service",
+    "niveau": "5e",
+    "repNiveau": "5e",
+    "categorie": "Réseau informatique · 5e",
+    "description": "Deux pannes bloquent le poste de l'infirmerie : le câble est débranché et l'adresse IP n'est pas configurée. L'élève dépanne pas à pas (rebrancher le câble, configurer l'adresse, le masque et la passerelle, identifier chaque équipement), puis valide par un ping vers le serveur de fichiers.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "depannage",
+        "theme": 2,
+        "t": "Le dépannage et la réparation",
+        "comp": "Identifier un dysfonctionnement d'un objet technique et y remédier",
+        "rep": {
+          "5e": "Repérer visuellement une pièce défectueuse · Réaliser une réparation en suivant un protocole fourni · Découvrir les procédés de réalisation présents dans un atelier de fabrication collaboratif",
+          "4e": "Proposer un protocole permettant de vérifier l'origine d'un dysfonctionnement · Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie) · Choisir les procédés de réalisation et les mettre en œuvre",
+          "3e": "Formuler des hypothèses expliquant le dysfonctionnement d'un objet technique · Proposer un protocole de dépannage puis de réparation · Réaliser le dépannage ou la réparation d'un système défectueux · Réaliser une pièce sur mesure pour réparer un objet technique"
+        },
+        "conn": [
+          "La fiabilité, la durabilité, l'indice de réparabilité",
+          "La technologie et les caractéristiques des composants à remplacer : capteurs, actionneurs, composants, microcontrôleurs, générateurs",
+          "Les procédés d'obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d'assemblage (fixe et démontable)"
+        ]
+      },
+      {
+        "id": "reseau",
+        "theme": 2,
+        "t": "La circulation de l'information dans un réseau informatique",
+        "comp": "Décrire et caractériser l'organisation interne d'un objet ou d'un système technique et ses échanges avec son environnement (énergies, données)",
+        "rep": {
+          "5e": "Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie · Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation) · Paramétrer une adresse IP fixe pour ajouter un objet connecté à un réseau local",
+          "4e": "Résoudre des problèmes pour assurer la communication entre les différents terminaux dans un réseau informatique (simulation ou réseau local déconnecté du réseau pédagogique) · Compléter une simulation fournie pour valider le comportement d'un réseau informatique",
+          "3e": "Identifier et représenter la circulation d'une information dans le réseau Internet · Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée)"
+        },
+        "conn": [
+          "Un réseau local, le réseau mondial (Internet)",
+          "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
+          "Le rôle et la structure d'une adresse IP, le rôle des tables de routage",
+          "Le débit et les ordres de grandeur associés"
+        ]
+      }
+    ],
+    "themes": [
+      2
+    ]
+  },
+  {
+    "id": 78,
+    "titre": "🏭 La porte d’atelier automatique",
+    "niveau": "Niveau 1",
+    "repNiveau": "5e",
+    "categorie": "Logigrammes · Niveau 1 : Découverte",
+    "description": "Premier logigramme avec flèches : la porte d'atelier s'ouvre le jour et se ferme la nuit. L'élève glisse les 5 symboles (mesure, variable, condition, deux actions) dans les cases dans l'ordre logique, puis valide les 3 scénarios sur la maquette animée.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "gestion_projet",
+        "theme": 3,
+        "t": "La gestion de projet technique",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées",
+          "4e": "Organiser un processus de conception et de réalisation dans une durée, avec des tâches identifiées",
+          "3e": "Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées"
+        },
+        "conn": [
+          "Le diagramme de planification des tâches : notion de tâches, durée et contraintes entre tâches",
+          "Les étapes d'un projet, le rôle d'une revue de projet",
+          "L'écoconception"
+        ]
+      }
+    ],
+    "themes": [
+      3
+    ]
+  },
+  {
+    "id": 79,
+    "titre": "🚧 Le portail du chantier",
+    "niveau": "Niveau 2",
+    "repNiveau": "4e",
+    "categorie": "Logigrammes · Niveau 2 : Réguler",
+    "description": "Prototype de la barrière d'accès d'un chantier : le portail ne s'ouvre que si le badge de sécurité est lu, reste ouvert le temps de la temporisation puis se referme. L'élève construit le logigramme de régulation et vérifie les 3 scénarios de passage.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "prototypage",
+        "theme": 3,
+        "t": "Le prototypage de solutions",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "Fabriquer une solution pour améliorer un OST existant",
+          "4e": "Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un OST (croquis, schéma, graphique, algorithme, modélisation)",
+          "3e": "Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation)"
+        },
+        "conn": [
+          "Les modes de représentation (croquis, schéma, graphique, algorithme, modélisation)",
+          "Les mécanismes de transmission et de transformation de mouvements",
+          "L'ergonomie liée à l'usage ; les exigences, les interacteurs, les critères"
+        ]
+      }
+    ],
+    "themes": [
+      3
+    ]
+  },
+  {
+    "id": 80,
+    "titre": "🔧 La maintenance du bras robotisé",
+    "niveau": "Niveau 3",
+    "repNiveau": "3e",
+    "categorie": "Logigrammes · Niveau 3 : Concevoir",
+    "description": "Logigramme de dépannage d'un bras robotisé : si la température relevée dépasse le seuil, le bras alerte l'opérateur et s'arrête ; sinon le cycle d'essais se poursuit. L'élève conçoit l'ordre complet (6 symboles) et valide les scénarios de surchauffe, de fin de cycle et de fonctionnement normal.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "depannage",
+        "theme": 2,
+        "t": "Le dépannage et la réparation",
+        "comp": "Identifier un dysfonctionnement d'un objet technique et y remédier",
+        "rep": {
+          "5e": "Repérer visuellement une pièce défectueuse · Réaliser une réparation en suivant un protocole fourni · Découvrir les procédés de réalisation présents dans un atelier de fabrication collaboratif",
+          "4e": "Proposer un protocole permettant de vérifier l'origine d'un dysfonctionnement · Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie) · Choisir les procédés de réalisation et les mettre en œuvre",
+          "3e": "Formuler des hypothèses expliquant le dysfonctionnement d'un objet technique · Proposer un protocole de dépannage puis de réparation · Réaliser le dépannage ou la réparation d'un système défectueux · Réaliser une pièce sur mesure pour réparer un objet technique"
+        },
+        "conn": [
+          "La fiabilité, la durabilité, l'indice de réparabilité",
+          "La technologie et les caractéristiques des composants à remplacer : capteurs, actionneurs, composants, microcontrôleurs, générateurs",
+          "Les procédés d'obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d'assemblage (fixe et démontable)"
+        ]
+      }
+    ],
+    "themes": [
+      2
+    ]
+  },
+  {
+    "id": 81,
+    "titre": "🪧 Le porte-panneau de signalisation",
+    "niveau": "Cycle 4",
+    "repNiveau": "4e",
+    "categorie": "Modélisation volumique 3D · Série unique (cycle 4)",
+    "description": "L'axe du panneau indicateur de l'atelier est cassé : l'élève modélise la pièce de réparation — embase plate, montant calé sur un bord, trou d'axe couché placé en hauteur — puis relève la hauteur totale à respecter (128 mm) pour remettre le panneau en service.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "depannage",
+        "theme": 2,
+        "t": "Le dépannage et la réparation",
+        "comp": "Identifier un dysfonctionnement d'un objet technique et y remédier",
+        "rep": {
+          "5e": "Repérer visuellement une pièce défectueuse · Réaliser une réparation en suivant un protocole fourni · Découvrir les procédés de réalisation présents dans un atelier de fabrication collaboratif",
+          "4e": "Proposer un protocole permettant de vérifier l'origine d'un dysfonctionnement · Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie) · Choisir les procédés de réalisation et les mettre en œuvre",
+          "3e": "Formuler des hypothèses expliquant le dysfonctionnement d'un objet technique · Proposer un protocole de dépannage puis de réparation · Réaliser le dépannage ou la réparation d'un système défectueux · Réaliser une pièce sur mesure pour réparer un objet technique"
+        },
+        "conn": [
+          "La fiabilité, la durabilité, l'indice de réparabilité",
+          "La technologie et les caractéristiques des composants à remplacer : capteurs, actionneurs, composants, microcontrôleurs, générateurs",
+          "Les procédés d'obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d'assemblage (fixe et démontable)"
+        ]
+      },
+      {
+        "id": "modelisation_fabrication",
+        "theme": 3,
+        "t": "La modélisation et la fabrication",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "Mettre en œuvre les moyens pour réaliser une forme selon une procédure fournie",
+          "4e": "Modifier une forme à l'aide d'une modélisation · Choisir les moyens et produire la forme voulue",
+          "3e": "Modéliser une forme voulue · Choisir les moyens et produire la forme voulue"
+        },
+        "conn": [
+          "Les instruments de mesure",
+          "Les moyens de production : découpe au laser, centre d'usinage, fabrication additive (imprimante 3D)",
+          "Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation au sein d'un atelier de fabrication collaboratif"
+        ]
+      }
+    ],
+    "themes": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": 82,
+    "titre": "🌡️ Le boîtier du thermostat d’ambiance",
+    "niveau": "Cycle 4",
+    "repNiveau": "4e",
+    "categorie": "Modélisation volumique 3D · Série unique (cycle 4)",
+    "description": "Conception d'un boîtier d'objet communicant : cavité ouverte en dessous calculée à partir de parois épaisses de 4 mm, trou vertical pour le bouton de réglage traversant le dessus, passe-câble couché dans la paroi latérale pour l'alimentation.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "objets_communicants",
+        "theme": 3,
+        "t": "Les objets communicants",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "",
+          "4e": "Interfacer un objet technique avec un réseau",
+          "3e": "Interfacer deux objets techniques communicants"
+        },
+        "conn": [
+          "Le rôle d'un terminal, d'une carte réseau, des liaisons (filaires ou non filaires), d'un commutateur, d'un routeur, d'un serveur",
+          "Les composants d'une interface entre l'humain et la machine (IHM) : boutons, afficheurs, etc."
+        ]
+      },
+      {
+        "id": "prototypage",
+        "theme": 3,
+        "t": "Le prototypage de solutions",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "Fabriquer une solution pour améliorer un OST existant",
+          "4e": "Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un OST (croquis, schéma, graphique, algorithme, modélisation)",
+          "3e": "Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation)"
+        },
+        "conn": [
+          "Les modes de représentation (croquis, schéma, graphique, algorithme, modélisation)",
+          "Les mécanismes de transmission et de transformation de mouvements",
+          "L'ergonomie liée à l'usage ; les exigences, les interacteurs, les critères"
+        ]
+      }
+    ],
+    "themes": [
+      3
+    ]
+  },
+  {
+    "id": 83,
+    "titre": "📐 Le guide d’établi trois pièces",
+    "niveau": "Cycle 4",
+    "repNiveau": "4e",
+    "categorie": "Modélisation volumique 3D · Série unique (cycle 4)",
+    "description": "Assemblage en 3 pièces d'un guide d'établi pour les travaux de découpe : socle plat, dossier plaqué au bord arrière, butée d'appui au bord avant, les deux posées sur le socle. L'élève vérifie l'association des pièces puis le volume de matière.",
+    "duree": 30,
+    "bareme": 20,
+    "blocs": [
+      {
+        "id": "prototypage",
+        "theme": 3,
+        "t": "Le prototypage de solutions",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "Fabriquer une solution pour améliorer un OST existant",
+          "4e": "Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un OST (croquis, schéma, graphique, algorithme, modélisation)",
+          "3e": "Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation)"
+        },
+        "conn": [
+          "Les modes de représentation (croquis, schéma, graphique, algorithme, modélisation)",
+          "Les mécanismes de transmission et de transformation de mouvements",
+          "L'ergonomie liée à l'usage ; les exigences, les interacteurs, les critères"
+        ]
+      },
+      {
+        "id": "modelisation_fabrication",
+        "theme": 3,
+        "t": "La modélisation et la fabrication",
+        "comp": "Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d'améliorations dans une démarche de créativité",
+        "rep": {
+          "5e": "Mettre en œuvre les moyens pour réaliser une forme selon une procédure fournie",
+          "4e": "Modifier une forme à l'aide d'une modélisation · Choisir les moyens et produire la forme voulue",
+          "3e": "Modéliser une forme voulue · Choisir les moyens et produire la forme voulue"
+        },
+        "conn": [
+          "Les instruments de mesure",
+          "Les moyens de production : découpe au laser, centre d'usinage, fabrication additive (imprimante 3D)",
+          "Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation au sein d'un atelier de fabrication collaboratif"
+        ]
+      }
+    ],
+    "themes": [
+      3
+    ]
   }
 ];

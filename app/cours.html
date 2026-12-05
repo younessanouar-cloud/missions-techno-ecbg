@@ -94,7 +94,7 @@ var pieges={
 if(fiche){
  document.title='Cours — Mission '+fiche.id+' — Collège ECBG';
  $('vue-theme').hidden=true;$('vue-mission').hidden=false;
- $('m-index').textContent='Mission '+fiche.id+' sur 71 · '+fiche.categorie;
+ $('m-index').textContent='Mission '+fiche.id+' sur '+((window.MISSIONS&&window.MISSIONS.length)||COURS_PAR_MISSION.length)+' · '+fiche.categorie;
  $('m-titre').textContent=fiche.titre;
  $('fil-mission').href='mission.html?id='+fiche.id;$('fil-mission').textContent=fiche.titre;
  $('m-tags').innerHTML='<span class="tag">'+fiche.niveau+'</span><span class="tag">⏱️ '+fiche.duree+' min</span><span class="tag">🎯 '+fiche.bareme+' pts</span>';

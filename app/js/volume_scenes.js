@@ -1,4 +1,4 @@
-/* Scènes de modélisation volumique — une par mission (64 à 71).
+/* Scènes de modélisation volumique — une par mission (64 à 83).
  * formes: {type, l, p, h, x, y, z, operation '+'/'-', orientation, nom}
  * objectif: {dimension, valeur, tolerance, texte}
  * regles : contrôles supplémentaires dérivés de l'énoncé (vérifiés en plus
@@ -36,5 +36,17 @@ window.VOLUME_SCENES = {
   71: { titre:"Le support orientable de capteur", objectif:{dimension:"hauteur",valeur:150,tolerance:2,texte:"Embase + montant sur un bord + trou d'axe couché + fente, hauteur totale = 150 mm"},
     minFormes:3, regles:["montant-bord","trou-axe","fente"],
     formes:[{type:"boite",l:60,p:50,h:10,x:10,y:10,z:0,operation:"+",nom:"Embase"},{type:"boite",l:10,p:10,h:140,x:10,y:10,z:10,operation:"+",nom:"Montant sur bord"},{type:"cylindre",l:8,p:8,h:8,x:11,y:11,z:120,operation:"-",orientation:"couché",nom:"Trou d'axe couché"},{type:"boite",l:6,p:30,h:10,x:42,y:20,z:0,operation:"-",nom:"Fente de réglage"}],
-    exemple:"Embase 60×50×10, montant 10×10×140, trou ø8 couché à z=120, fente 6×30 centrée sur la partie libre → 150 mm." }
+    exemple:"Embase 60×50×10, montant 10×10×140, trou ø8 couché à z=120, fente 6×30 centrée sur la partie libre → 150 mm." },
+  81: { titre:"Le porte-panneau de signalisation", objectif:{dimension:"hauteur",valeur:128,tolerance:2,texte:"Embase + montant calé sur un bord + trou d'axe couché en hauteur, hauteur totale = 128 mm"},
+    minFormes:3, regles:["montant-bord","trou-axe"],
+    formes:[{type:"boite",l:70,p:50,h:8,x:10,y:10,z:0,operation:"+",nom:"Embase"},{type:"boite",l:10,p:10,h:120,x:10,y:10,z:8,operation:"+",nom:"Montant sur bord"},{type:"cylindre",l:8,p:8,h:8,x:11,y:11,z:110,operation:"-",orientation:"couché",nom:"Trou d'axe couché"}],
+    exemple:"Embase 70×50×8, montant 10×10×120 posé sur le bord, trou d'axe ø8 couché à z=110 → hauteur 128 mm." },
+  82: { titre:"Le boîtier du thermostat d'ambiance", objectif:{dimension:"cavite",valeur:1,tolerance:0,texte:"Cavité ouverte en dessous (parois 4 mm) + trou vertical du bouton + passe-câble couché dans une paroi"},
+    minFormes:4, regles:["cavite-ouverte-bas","trou-bouton","passe-cable"],
+    formes:[{type:"boite",l:60,p:44,h:32,x:10,y:10,z:0,operation:"+",nom:"Boîtier"},{type:"boite",l:52,p:36,h:24,x:14,y:14,z:0,operation:"-",nom:"Cavité ouverte en bas"},{type:"cylindre",l:10,p:10,h:8,x:35,y:27,z:24,operation:"-",orientation:"debout",nom:"Trou du bouton"},{type:"cylindre",l:8,p:8,h:8,x:62,y:20,z:12,operation:"-",orientation:"couché",nom:"Passe-câble"}],
+    exemple:"Boîtier 60×44×32, cavité 52×36×24 ouverte en bas (parois 4 mm), trou du bouton ø10 vertical, passe-câble ø8 couché dans la paroi latérale." },
+  83: { titre:"Le guide d'établi trois pièces", objectif:{dimension:"association",valeur:3,tolerance:0,texte:"3 pièces en matière : socle, dossier au bord arrière et butée au bord avant, posées sur le socle"},
+    minFormes:3, regles:["trois-pieces","bords-occupes"],
+    formes:[{type:"boite",l:90,p:70,h:8,x:10,y:10,z:0,operation:"+",nom:"Socle"},{type:"boite",l:90,p:40,h:10,x:10,y:10,z:8,operation:"+",nom:"Dossier (bord arrière)"},{type:"boite",l:90,p:8,h:14,x:10,y:72,z:8,operation:"+",nom:"Butée (bord avant)"}],
+    exemple:"Socle 90×70×8, dossier 90×40×10 au bord arrière, butée 90×8×14 au bord avant, toutes posées sur le socle." }
 };

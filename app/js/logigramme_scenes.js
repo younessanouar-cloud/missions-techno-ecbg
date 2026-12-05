@@ -1,4 +1,4 @@
-/* Scènes du logigramme — une par mission (55 à 63), dérivées des énoncés.
+/* Scènes du logigramme — une par mission (55 à 63 et 78 à 80), dérivées des énoncés.
  * symboles/attendus sont aussi dans SCENES_MISSION ; ici : maquette, scénarios,
  * messages, flèches et nombre de cases.
  */
@@ -35,5 +35,14 @@ window.LOGI_SCENES = {
     messages:["Train détecté : feu clignotant.","Après 3 s : barrières baissées.","Voie libre : barrières relevées.","Nouveau train : cycle recommencé."] },
   63: { maquette:"tondeuse", titre:"Robot tondeuse", icone:"🤖", fleches:true, cases:5,
     scenarios:[{nom:"🌧️ Pluie détectée", val:1, action:"rentrer"},{nom:"🔋 Batterie faible", val:1, action:"rentrer"},{nom:"🌿 Pelouse à tondre", val:0, action:"tondre"},{nom:"⚠️ Obstacle", val:1, action:"arreter"},{nom:"✅ Zone terminée", val:0, action:"rentrer"}],
-    messages:["Pluie : priorité absolue, rentrage au garage.","Batterie faible : rentrage.","Zone à tondre : tonte en cours.","Obstacle détecté : arrêt immédiat.","Zone terminée : retour au garage."] }
+    messages:["Pluie : priorité absolue, rentrage au garage.","Batterie faible : rentrage.","Zone à tondre : tonte en cours.","Obstacle détecté : arrêt immédiat.","Zone terminée : retour au garage."] },
+  78: { maquette:"porte", titre:"Porte d'atelier", icone:"🏭", fleches:true, cases:5,
+    scenarios:[{nom:"☀️ Jour détecté", val:1, action:"ouvrir"},{nom:"🌙 Nuit détectée", val:0, action:"fermer"},{nom:"🔁 Nouvelle mesure", val:1, action:"ouvrir"}],
+    messages:["Capteur : soleil levé → condition vraie → porte ouverte.","Capteur : nuit → condition fausse → porte fermée.","La mesure change : la porte suit le jour."] },
+  79: { maquette:"portail", titre:"Portail du chantier", icone:"🚧", fleches:false, cases:5,
+    scenarios:[{nom:"🎫 Badge présent", val:1, action:"ouvrir"},{nom:"🚫 Badge absent", val:0, action:"fermer"},{nom:"🔁 Nouveau badge scanné", val:1, action:"ouvrir"}],
+    messages:["Badge lu → condition vraie → portail ouvert le temps de la temporisation.","Badge absent → portail fermé, chantier sécurisé.","Nouveau badge : la temporisation repart et le portail s'ouvre."] },
+  80: { maquette:"bras", titre:"Bras robotisé", icone:"🔧", fleches:true, cases:6,
+    scenarios:[{nom:"🌡️ Surchauffe détectée", val:1, action:"alerter"},{nom:"🛑 Fin de la série d'essais", val:1, action:"arreter"},{nom:"🔄 Cycle nominal", val:0, action:"diagnostiquer"}],
+    messages:["Température au-dessus du seuil → alerte de l'opérateur puis arrêt du bras.","Compteur d'essais atteint → le bras s'arrête de lui-même.","Température correcte → le cycle de maintenance continue."] }
 };

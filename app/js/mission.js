@@ -30,7 +30,7 @@
     return 'chaines';
   }
   document.title = 'Mission ' + m.id + ' — ' + m.titre + ' — Collège ECBG';
-  $('m-cat').textContent = 'Mission ' + m.id + ' sur 71 · ' + m.categorie;
+  $('m-cat').textContent = 'Mission ' + m.id + ' sur ' + (window.MISSIONS ? window.MISSIONS.length : 83) + ' · ' + m.categorie;
   $('m-titre').textContent = m.titre;
   $('m-tags').innerHTML =
     '<span class="tag">' + m.icone + ' ' + m.categorie + '</span>' +

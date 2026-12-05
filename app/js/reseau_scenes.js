@@ -1,4 +1,4 @@
-/* Scènes du simulateur Réseau — une par mission (43 à 54), dérivées des énoncés.
+/* Scènes du simulateur Réseau — une par mission (43 à 54 et 75 à 77), dérivées des énoncés.
  * noeuds: {id, nom, type, ip, masque, passerelle, dns, role?, casse?}
  * liens : {type: 'RJ45'|'WiFi'|'fibre', label, casse?}  (une chaîne simple reste acceptée)
  * regles: {port, action, source} — action = allow | block
@@ -145,5 +145,41 @@ window.RESEAU_SCENES = {
     json:{alertes:3,qualite_air:"moyenne",temperature:31.2},
     objectif:"Configurer l'adressage du capteur, autoriser HTTPS (443) sur le pare-feu, envoyer les mesures vers l'API puis lire le nombre d'alertes du bilan JSON.",
     attendu:{ noeuds:{capteur:{passerelle:"10.20.0.1"}}, regles:{443:"allow",22:"block"},
-              port:443, alertes:3, ping:true, cible:"203.0.113.80" } }
+              port:443, alertes:3, ping:true, cible:"203.0.113.80" } },
+  75: { titre:"Le thermostat de la maison connectée",
+    noeuds:[{id:"thermo",nom:"🌡️ Thermostat connecté",type:"capteur",ip:"",masque:"",passerelle:"",dns:""},
+            {id:"box",nom:"📶 Box Internet",type:"borne",ip:"192.168.1.1",masque:"255.255.255.0",passerelle:"",dns:""},
+            {id:"tel",nom:"📱 Smartphone",type:"poste",ip:"192.168.1.20",masque:"255.255.255.0",passerelle:"192.168.1.1",dns:"192.168.1.1"},
+            {id:"cloud",nom:"☁️ Service du fabricant",type:"serveur",ip:"203.0.113.10",masque:"",passerelle:"",dns:""}],
+    liens:["WiFi","WiFi","fibre"], regles:[],
+    objectif:"Interface le thermostat au réseau local de la maison : adresse IP 192.168.1.50, masque 255.255.255.0, passerelle et DNS = la box, liaisons Wi-Fi ou fibre, puis teste la communication avec le service du fabricant.",
+    attendu:{ noeuds:{thermo:{ip:"192.168.1.50",masque:"255.255.255.0",passerelle:"192.168.1.1",dns:"192.168.1.1"}},
+              unique:true, ping:true, cible:"203.0.113.10" } },
+  76: { titre:"La serre connectée et son pare-feu",
+    noeuds:[{id:"capteur",nom:"💧 Capteur d'humidité",type:"capteur",ip:"10.30.0.30",masque:"255.255.255.0",passerelle:"",dns:""},
+            {id:"sw",nom:"🔌 Commutateur de la serre",type:"commutateur",ip:"",masque:"",passerelle:"",dns:""},
+            {id:"gw",nom:"🛡️ Passerelle de la serre",type:"routeur",ip:"10.30.0.1",masque:"255.255.255.0",passerelle:"",dns:""},
+            {id:"api",nom:"☁️ API de supervision",type:"serveur",ip:"203.0.113.76",masque:"",passerelle:"",dns:""}],
+    liens:["WiFi","RJ45","fibre"],
+    regles:[{port:443,action:"block",source:"capteur"},{port:22,action:"allow",source:"*"}],
+    json:{alertes:2,humidite:28,temperature:31.5},
+    objectif:"Envoyer les mesures de la serre vers l'API : configurer la passerelle du capteur (10.30.0.1), autoriser HTTPS (443), bloquer SSH (22), tester l'attaque puis lire le nombre d'alertes du bilan JSON.",
+    attendu:{ noeuds:{capteur:{passerelle:"10.30.0.1"}}, unique:true,
+              regles:{443:"allow",22:"block"}, port:443, attaque:true, alertes:2,
+              ping:true, cible:"203.0.113.76" } },
+  77: { titre:"Le poste de l'infirmerie hors service",
+    noeuds:[{id:"poste",nom:"🖥️ Poste infirmière",type:"poste",ip:"",masque:"",passerelle:"",dns:""},
+            {id:"sw",nom:"🔌 Commutateur",type:"commutateur",ip:"",masque:"",passerelle:"",dns:""},
+            {id:"srv",nom:"🗄️ Serveur de fichiers",type:"serveur",ip:"192.168.40.20",masque:"255.255.255.0",passerelle:"192.168.40.1",dns:""},
+            {id:"r",nom:"🌐 Routeur",type:"routeur",ip:"192.168.40.1",masque:"255.255.255.0",passerelle:"",dns:""}],
+    liens:[{type:"RJ45",label:"Poste ↔ commutateur",casse:true},
+           {type:"RJ45",label:"Commutateur ↔ serveur"},
+           {type:"RJ45",label:"Commutateur ↔ routeur"}],
+    regles:[],
+    objectif:"Deux pannes : rebrancher le câble du poste, puis configurer son adresse (192.168.40.10, masque 255.255.255.0, passerelle 192.168.40.1), identifier le rôle de chaque équipement et valider par un ping vers le serveur.",
+    attendu:{ cable:true,
+              noeuds:{poste:{ip:"192.168.40.10",masque:"255.255.255.0",passerelle:"192.168.40.1"}},
+              roles:{poste:"poste",sw:"commutateur",srv:"serveur",r:"routeur"},
+              types:["RJ45","RJ45","RJ45"], unique:true,
+              ping:true, cible:"192.168.40.20" } }
 };

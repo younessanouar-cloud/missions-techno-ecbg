@@ -160,6 +160,28 @@ window.BLOCS_SCENES = {
     palette: ["sous_programme", "capteur", "si", "arret", "ralentir", "avancer", "comparer", 'sinon'],
     attendu: [["sous_programme","priorite_pieton"],["sous_programme","priorite_feu"],["capteur"],["si"],["arret"],["sinon"],["ralentir"],["avancer"]],
     effects: "La voiture applique une hiérarchie de priorités : piéton, feu, puis obstacle."
+  },
+  72: {
+    titre: "La porte du poulailler automatique",
+    capteurs: [{id:"luminosite", nom:"Capteur de luminosité", valeur:60, unite:" lux", min:0, max:100}],
+    palette: ["capteur","comparer","si","ouvrir","sinon","fermer"],
+    attendu: [["capteur"],["comparer",30],["si"],["ouvrir"],["sinon"],["fermer"]],
+    effects: "Soleil levé (plus de 30 lux) la porte du poulailler s'ouvre, sinon elle reste fermée."
+  },
+  73: {
+    titre: "La veilleuse du couloir de nuit",
+    capteurs: [{id:"presence", nom:"Capteur de présence", valeur:1, unite:"", min:0, max:1},
+               {id:"nuit", nom:"Pièce sombre (nuit)", valeur:1, unite:"", min:0, max:1}],
+    palette: ["capteur","et","si","allumer","attendre","eteindre","sinon"],
+    attendu: [["capteur"],["et"],["si"],["allumer","lampe"],["attendre",5],["eteindre","lampe"],["sinon"],["attendre",1]],
+    effects: "Présence ET pièce sombre allument la veilleuse 5 s, sinon elle attend."
+  },
+  74: {
+    titre: "Le banc d'essai du moteur",
+    capteurs: [{id:"temperature", nom:"Température moteur", valeur:22, unite:" °C", min:0, max:60}],
+    palette: ["variable","repeter","capteur","comparer","demarrer_moteur","attendre","arreter_moteur","incremente"],
+    attendu: [["variable","essais"],["repeter",5],["capteur"],["comparer",10],["demarrer_moteur"],["attendre",2],["arreter_moteur"],["incremente","essais"]],
+    effects: "Cinq essais de 2 s comptés dans « essais » ; le moteur ne démarre qu'au-dessus de 10 °C."
   }
 };
 
@@ -185,5 +207,8 @@ window.BLOCS_MAQUETTES = {
   39: ["cabine"],
   40: ["drone","colis"],
   41: ["batterie","voiture"],
-  42: ["voiture","pieton","feu"]
+  42: ["voiture","pieton","feu"],
+  72: ["portail","soleil","poule"],
+  73: ["lampe","personne"],
+  74: ["moteur","thermometre","voyant"]
 };
