@@ -55,6 +55,7 @@
  'use strict';
  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Volume',info:''};
+ if (window.ProfAuth && ProfAuth.gateMission(id, sm.nom)) return;
  var sc=(window.VOLUME_SCENES||{})[id]||{titre:sm.nom,objectif:{texte:sm.info||'',dimension:'volume',valeur:0,tolerance:1},minFormes:2,formes:[],exemple:''};
  var formes=[], NS='http://www.w3.org/2000/svg';
  var $=function(x){return document.getElementById(x);};

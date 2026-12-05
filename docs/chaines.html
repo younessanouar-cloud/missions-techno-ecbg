@@ -725,7 +725,14 @@
   });
 
   /* ---------- boutons ---------- */
-  el.mission.addEventListener('change', function () { charger(el.mission.value); });
+  el.mission.addEventListener('change', function () {
+    var cible = SITE.filter(function (x) { return x.niveau + '-' + x.slug_source === el.mission.value; })[0];
+    if (window.ProfAuth && cible && !ProfAuth.missionDeverrouillee(cible.id)) {
+      location.href = 'chaines.html?mission=' + cible.id;
+      return;
+    }
+    charger(el.mission.value);
+  });
   document.getElementById('tester').addEventListener('click', tester);
   document.getElementById('effacer').addEventListener('click', effacer);
   document.getElementById('corriger').addEventListener('click', corriger);
@@ -734,6 +741,10 @@
   construireSelecteur();
 
   var cleDepart = idDemande ? cleDe(idDemande) : null;
+  if (window.ProfAuth && idDemande) {
+    var mCible = SITE.filter(function (x) { return x.id === idDemande; })[0];
+    if (ProfAuth.gateMission(idDemande, mCible ? mCible.titre : ('Mission n° ' + idDemande))) return;
+  }
   if (cleDepart && DATA[cleDepart]) {
     charger(cleDepart);
     el.mission.disabled = true;

@@ -57,6 +57,7 @@
  'use strict';
  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Logigramme',info:'',symboles:[],attendus:[]};
+ if (window.ProfAuth && ProfAuth.gateMission(id, sm.nom)) return;
  var sc=(window.LOGI_SCENES||{})[id]||{maquette:'store',titre:sm.nom,icone:'🔀',scenarios:[],messages:[],fleches:false,cases:5};
  var cases=new Array(nbCases()).fill(''), valides={}, dragHelper=null;
  var $=function(x){return document.getElementById(x);};

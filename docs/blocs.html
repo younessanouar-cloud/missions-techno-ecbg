@@ -77,6 +77,7 @@
  'use strict';
  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Blocs',info:'Programmez la mission demandée.',template:0};
+ if (window.ProfAuth && ProfAuth.gateMission(id, sm.nom)) return;
  var sc=(window.BLOCS_SCENES||{})[id]||{
    titre:sm.nom,
    capteurs:[{id:'capteur',nom:'Capteur',valeur:1,unite:'',min:0,max:1}],
