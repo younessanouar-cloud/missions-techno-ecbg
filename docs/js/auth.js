@@ -32,11 +32,23 @@ window.ProfAuth = (function () {
   }
   /* Mots de passe d'accès des missions : fusion (surcharge) du défaut publié. */
   function enregistrerMdpMissions(m) { localStorage.setItem(CLE_MDP_MISSIONS, JSON.stringify(m || {})); }
-  function mdpMissions() {
+  function mdpMissionsLocales() {
     var loc = null;
     try { loc = JSON.parse(localStorage.getItem(CLE_MDP_MISSIONS)); } catch (e) {}
     if (loc && typeof loc === 'object') return loc;
-    return (window.ACCES_PROF && ACCES_PROF.missions && typeof ACCES_PROF.missions === 'object') ? ACCES_PROF.missions : {};
+    return {};
+  }
+  /* Mots de passe d'accès des missions : surcharge clé par clé du fichier publié
+     (une valeur locale truthy remplace, une valeur nulle retire le code publié). */
+  function mdpMissions() {
+    var base = (window.ACCES_PROF && ACCES_PROF.missions && typeof ACCES_PROF.missions === 'object') ? JSON.parse(JSON.stringify(ACCES_PROF.missions)) : {};
+    try {
+      var loc = JSON.parse(localStorage.getItem(CLE_MDP_MISSIONS));
+      if (loc && typeof loc === 'object') {
+        Object.keys(loc).forEach(function (k) { if (loc[k]) base[k] = loc[k]; else delete base[k]; });
+      }
+    } catch (e) {}
+    return base;
   }
   function verifierMaster(input) { return sha256(input).then(function (h) { return h === masterHash(); }); }
   function verifierCode(atelier, input) {
@@ -151,7 +163,7 @@ window.ProfAuth = (function () {
     estDebloque: estDebloque, debloquer: debloquer, verrouiller: verrouiller, proteger: proteger,
     enregistrerMaster: enregistrerMaster, enregistrerCodes: enregistrerCodes,
     gateMission: gateMission, missionDeverrouillee: missionDeverrouillee, verifierMdpMission: verifierMdpMission,
-    mdpMissions: mdpMissions, enregistrerMdpMissions: enregistrerMdpMissions,
+    mdpMissions: mdpMissions, mdpMissionsLocales: mdpMissionsLocales, enregistrerMdpMissions: enregistrerMdpMissions,
     reinitialiser: reinitialiser, etatLocal: etatLocal, codes: codes
   };
 })();

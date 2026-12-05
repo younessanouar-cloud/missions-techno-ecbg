@@ -87,10 +87,12 @@
     <div class="field"><label for="m-code">Mot de passe</label><input id="m-code" placeholder="ex. 5EB2026" style="text-transform:uppercase;letter-spacing:1px"></div>
    </div>
    <div class="btn-row" style="margin-top:8px">
-    <button class="btn small" id="m-appliquer" type="button">🔒 Définir</button>
-    <button class="btn sec small" id="m-retirer" type="button">🔓 Retirer ces mots de passe</button>
-    <button class="btn sec small" id="m-aucun" type="button">🧹 Tout remettre en accès libre</button>
-   </div>
+   <button class="btn small" id="m-appliquer" type="button">🔒 Définir</button>
+   <button class="btn small" id="m-generer" type="button">🎲 Générer (code différent par mission)</button>
+   <button class="btn sec small" id="m-retirer" type="button">🔓 Retirer ces mots de passe</button>
+   <button class="btn sec small" id="m-aucun" type="button">🧹 Tout remettre en accès libre</button>
+   <button class="btn sec small" id="m-imprimer" type="button">🖨️ Imprimer la liste des codes</button>
+  </div>
   </div>
   <div class="field" style="max-width:340px"><label for="m-recherche">Filtrer les missions</label><input id="m-recherche" placeholder="titre, niveau…"></div>
   <div id="liste-missions" style="margin:10px 0"></div>
@@ -190,6 +192,8 @@ function atelierDe(categorie){
  return '';
 }
 function missionsCourantes(){ return ProfAuth.mdpMissions(); }
+/* Les modifications portent sur la carte LOCALE (surcharge clé à clé du fichier publié). */
+function missionsLocales(){ return ProfAuth.mdpMissionsLocales(); }
 function enregistrerMissions(m){ ProfAuth.enregistrerMdpMissions(m); rendreMissions(); }
 
 function rangNiveau(n){
@@ -220,15 +224,27 @@ function rendreMissions(){
    html+='<div class="ligne-mission"><span class="num">'+m.id+'</span><span class="titre">'+m.titre+'</span>'+
     '<span>'+m.niveau+'</span>'+badge+
     '<span class="btn-row"><button class="btn sec small" data-mdp="'+m.id+'" type="button">'+(c?'✏️ Changer':'🔒 Définir')+'</button>'+
-    (c?'<button class="btn sec small" data-retirer="'+m.id+'" type="button">🔓 Retirer</button>':'')+
+    '<button class="btn sec small" data-gen="'+m.id+'" type="button">🎲 '+(c?'Régénérer':'Générer')+'</button>'+
     (c?'<button class="btn sec small" data-copier-mdp="'+m.id+'" type="button">📋 Copier</button>':'')+
+    (c?'<button class="btn sec small" data-retirer="'+m.id+'" type="button">🔓 Retirer</button>':'')+
     '</span></div>';
   });
   html+='</div>';
  });
  if(!html)html='<p class="mini">Aucune mission ne correspond au filtre.</p>';
  $('liste-missions').innerHTML=html;
- Array.prototype.forEach.call(document.querySelectorAll('[data-mdp]'),function(b){
+ function codeAleatoire(n){
+ var alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', tab=new Uint32Array(n||6);
+ if(crypto.getRandomValues)crypto.getRandomValues(tab); else for(var z=0;z<(n||6);z++)tab[z]=Math.floor(Math.random()*1e6);
+ var code='';for(var i=0;i<(n||6);i++)code+=alphabet[tab[i]%alphabet.length];
+ return code;
+}
+function poserCode(id, code, titre){
+ return ProfAuth.sha256(code).then(function(h){
+  var mm=missionsLocales(); mm[String(id)]={code:code,hash:h,titre:titre||''}; enregistrerMissions(mm);
+ });
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-mdp]'),function(b){
   b.onclick=function(){
    var id=b.dataset.mdp, m=(window.MISSIONS||[]).filter(function(x){return String(x.id)===String(id);})[0];
    if(!m)return;
@@ -237,14 +253,23 @@ function rendreMissions(){
    if(saisie===null)return;
    var code=String(saisie).trim().toUpperCase();
    if(code.length<4){alert('Au moins 4 caractères.');return;}
-   ProfAuth.sha256(code).then(function(h){
-    var mm=missionsCourantes(); mm[String(id)]={code:code,hash:h,titre:m.titre}; enregistrerMissions(mm);
+   poserCode(id, code, m.titre);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll('[data-gen]'),function(b){
+  b.onclick=function(){
+   var id=b.dataset.gen, m=(window.MISSIONS||[]).filter(function(x){return String(x.id)===String(id);})[0];
+   if(!m)return;
+   var code=codeAleatoire(6);
+   poserCode(id, code, m.titre).then(function(){
+    if(navigator.clipboard)navigator.clipboard.writeText(code).catch(function(){});
+    if(window.Atelier)Atelier.toast('Code de la mission '+id+' : '+code+' (copié).');
    });
   };
  });
  Array.prototype.forEach.call(document.querySelectorAll('[data-retirer]'),function(b){
   b.onclick=function(){
-   var mm=missionsCourantes(); delete mm[b.dataset.retirer]; enregistrerMissions(mm);
+   var mm=missionsLocales(); mm[b.dataset.retirer]=null; enregistrerMissions(mm);
   };
  });
  Array.prototype.forEach.call(document.querySelectorAll('[data-copier-mdp]'),function(b){
@@ -275,20 +300,69 @@ $('m-appliquer').onclick=function(){
  var cibles=ciblesPortee();
  if(!cibles.length){alert('Aucune mission visée par cette portée.');return;}
  ProfAuth.sha256(code).then(function(h){
-  var mm=missionsCourantes();
+  var mm=missionsLocales();
   cibles.forEach(function(id){mm[id]={code:code,hash:h,titre:(window.MISSIONS.filter(function(x){return String(x.id)===id;})[0]||{}).titre||''};});
   enregistrerMissions(mm);
   $('m-code').value='';
  });
 };
+$('m-generer').onclick=function(){
+ var cibles=ciblesPortee();
+ if(!cibles.length){alert('Aucune mission visée par cette portée.');return;}
+ var mm=missionsLocales(), codes='';
+ Promise.all(cibles.map(function(id){
+  var c=codeAleatoire(6);
+  codes+='- mission '+id+' : '+c+'\n';
+  return ProfAuth.sha256(c).then(function(h){
+   mm[id]={code:c,hash:h,titre:(window.MISSIONS.filter(function(x){return String(x.id)===id;})[0]||{}).titre||''};
+  });
+ })).then(function(){
+  enregistrerMissions(mm);
+  if(navigator.clipboard)navigator.clipboard.writeText(codes).catch(function(){});
+  alert('Codes générés pour '+cibles.length+' mission(s) (copiés dans le presse-papiers) :\n'+codes);
+ });
+};
 $('m-retirer').onclick=function(){
- var mm=missionsCourantes();
- ciblesPortee().forEach(function(id){delete mm[id];});
+ var mm=missionsLocales();
+ ciblesPortee().forEach(function(id){mm[id]=null;});
  enregistrerMissions(mm);
 };
 $('m-aucun').onclick=function(){
  if(!confirm('Remettre TOUTES les missions en accès libre ?'))return;
- enregistrerMissions({});
+ var mm=missionsLocales();
+ (window.MISSIONS||[]).forEach(function(m){mm[String(m.id)]=null;});
+ enregistrerMissions(mm);
+};
+$('m-imprimer').onclick=function(){
+ var liste=window.MISSIONS||[], mm=missionsCourantes();
+ var w=window.open('','_blank');
+ if(!w){alert('Autorisez les fenêtres surgissantes pour imprimer.');return;}
+ var cfg=ProfAuth.codes();
+ var lignesA=['<h3>Codes de correction des ateliers</h3><table style="border-collapse:collapse">',
+  '<tr>'+['Atelier','Code'].map(function(t){return '<th style="border:1px solid #999;padding:6px;text-align:left">'+t+'</th>';}).join('')+'</tr>'];
+ Object.keys(cfg.ateliers||{}).forEach(function(a){
+  lignesA.push('<tr><td style="border:1px solid #999;padding:6px">'+ech(cfg.ateliers[a].nom)+'</td><td style="border:1px solid #999;padding:6px;font-weight:700">'+ech(cfg.ateliers[a].code)+'</td></tr>');
+ });
+ lignesA.push('</table>');
+ var corps='';
+ var groupes={},ordre=[];
+ liste.forEach(function(m){var g=m.categorie;if(!groupes[g]){groupes[g]=[];ordre.push(g);}groupes[g].push(m);});
+ ordre.sort(function(a,b){return rangNiveau((groupes[a][0]||{}).niveau)-rangNiveau((groupes[b][0]||{}).niveau)||a.localeCompare(b,'fr');});
+ ordre.forEach(function(g){
+  corps+='<h3 style="margin:14px 0 4px">'+ech(g)+'</h3><table style="border-collapse:collapse"><tr>'+['N°','Mission','Niveau','Code d\'accès'].map(function(t){return '<th style="border:1px solid #999;padding:5px;text-align:left">'+t+'</th>';}).join('')+'</tr>';
+  groupes[g].forEach(function(m){
+   var c=mm[String(m.id)];
+   corps+='<tr><td style="border:1px solid #999;padding:5px">'+m.id+'</td><td style="border:1px solid #999;padding:5px">'+ech(m.titre)+'</td><td style="border:1px solid #999;padding:5px">'+ech(m.niveau)+'</td><td style="border:1px solid #999;padding:5px;font-weight:700">'+(c?ech(c.code):'— libre —')+'</td></tr>';
+  });
+  corps+='</table>';
+ });
+ w.document.write('<html><head><meta charset="utf-8"><title>Codes des missions — ECBG</title></head><body style="font-family:Arial;font-size:12px">'+
+  '<h2 style="font-family:Arial">Missions Technologie ECBG — codes d\'accès</h2>'+
+  '<p>À communiquer aux élèves. Régénérez ou modifiez ces codes depuis l\'espace professeur, puis exportez codes.js et redéployez.</p>'+
+  lignesA.join('')+corps+'</body></html>');
+ w.document.close();
+ w.focus();
+ w.print();
 };
 $('m-recherche').addEventListener('input',rendreMissions);
 
