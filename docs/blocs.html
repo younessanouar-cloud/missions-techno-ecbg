@@ -5,36 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Blocs — Missions Technologie ECBG</title>
 <link rel="stylesheet" href="css/style.css">
-<style>
-.bloc-code{border:1px solid rgba(0,0,0,.15)}
-.b-param{display:inline-flex;align-items:center;gap:4px;margin-left:7px;font-size:11px}
-.b-param input{width:64px;border:1px solid rgba(255,255,255,.6);border-radius:5px;padding:2px 4px;font-size:11px;font-weight:800;background:rgba(255,255,255,.75);color:#14213A}
-.seq-ligne{display:flex;align-items:center;gap:6px;margin:5px 0}
-.seq-num{font-size:11px;color:#5B6B80;min-width:18px}
-.seq-btn{border:0;background:#E8EDF8;color:#1A237E;border-radius:6px;padding:3px 7px;cursor:pointer;font-size:11px}
-.journal{background:#0A1628;color:#D6E4F7;border-radius:10px;padding:11px 14px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;min-height:70px;max-height:190px;overflow:auto}
-.journal .ok{color:#2DD4BF}.journal .ko{color:#FCA5A5}.journal .info{color:#FFD166}
-.maquette{position:relative;height:240px;border-radius:12px;background:linear-gradient(#DCEAFF,#F3F8FF);border:1px solid #DCE3EC;overflow:hidden;margin:10px 0}
-.maquette .sol{position:absolute;left:0;right:0;bottom:0;height:34px;background:#E3EBF7;border-top:1px solid #CBD8EA}
-.maquette .cq{position:absolute;left:10px;top:8px;font-size:10px;font-weight:800;color:#5B6B80;letter-spacing:.4px}
-.mq-obj{position:absolute;font-size:32px;line-height:1;transform:translate(-50%,-50%);transition:all .5s ease;filter:grayscale(.3)}
-.mq-obj.on{filter:drop-shadow(0 0 14px #FFD166)}
-.mq-obj.rouge{filter:drop-shadow(0 0 14px #EF4444)}
-.mq-obj.vert{filter:drop-shadow(0 0 14px #22C55E)}
-.mq-obj.arret{opacity:.5}
-.mq-obj.cache{opacity:0;pointer-events:none}
-.mq-obj.ouvert{transform:translate(-50%,-50%) rotate(-70deg)}
-.mq-obj.spin{animation:mqspin 1.1s linear infinite}
-.mq-obj.gauche{transform:translate(-80%,-50%) rotate(-16deg)}
-.mq-obj.droite{transform:translate(-20%,-50%) rotate(16deg)}
-.mq-obj.monte{transform:translate(-50%,-170%)}
-.mq-obj.atterri{transform:translate(-50%,30%)}
-.mq-obj.tombe{transform:translate(-50%,110%)}
-@keyframes mqspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.capteur-ligne{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12px}
-.capteur-ligne label{min-width:160px;font-weight:700;color:#1A237E}
-.capteur-ligne input{flex:1}
-</style>
+<link rel="stylesheet" href="css/blocs.css">
 </head>
 <body>
 <header class="site-header">
@@ -43,23 +14,50 @@
   <nav class="site-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="catalogue.html">Les 83 missions</a><a href="#atelier">Atelier</a><a href="professeur.html">Espace professeur</a></nav>
  </div>
 </header>
-<main class="wrap" id="atelier">
+<main class="wrap sk-wrap" id="atelier">
  <h1>🧩 Studio Blocs — programme de la mission</h1>
  <p class="consigne" id="mission-info">Choisissez une mission depuis sa fiche.</p>
  <div class="etapes"><span class="etape active">1. Lire la mission</span><span class="etape">2. Composer le programme</span><span class="etape">3. Exécuter et valider</span></div>
- <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Réglez les capteurs avec les curseurs.</li><li>Glissez les blocs de la palette dans « Votre programme » (ou cliquez dessus).</li><li>Réglez les paramètres (durées, seuils) directement dans les blocs.</li><li>Exécutez : la maquette réagit et le journal affiche chaque étape.</li></ol></div></div>
+ <div class="sk-intro"><span>💡</span><div><b>Comment faire ?</b>
+  <ol>
+   <li>Réglez les capteurs : ce sont les <b>informations d'entrée</b> de la mission.</li>
+   <li>Dans la palette, choisissez une catégorie, puis <b>glissez un bloc</b> dans votre programme (un clic fonctionne aussi).</li>
+   <li>Emboîtez les blocs : une condition se glisse dans le trou de <b>si</b>, les actions vont <b>dans le ventre</b> du bloc.</li>
+   <li>Exécutez : le bloc en cours s'éclaire et la maquette réagit. <b>Deux programmes différents peuvent être justes</b> : on valide le résultat, pas l'ordre exact.</li>
+  </ol>
+ </div></div>
 
- <div class="panneau"><h3>Capteurs de la situation</h3><div id="capteurs"></div></div>
- <div class="panneau"><h3>Palette de blocs de cette mission</h3><div class="banc" id="palette"></div></div>
- <div class="panneau"><h3>Votre programme (ordre d'exécution)</h3>
-  <div id="sequence" class="bloc-seq"></div>
-  <div class="btn-row" style="margin-top:10px"><button class="btn sec small" id="retirer" type="button">↩ Retirer le dernier</button><button class="btn sec small" id="vider" type="button">🗑️ Vider</button></div>
+ <div class="sk-cols">
+  <section>
+   <div class="panneau"><h3>Capteurs de la situation</h3><div class="sk-capteurs" id="capteurs"></div></div>
+   <div class="panneau"><h3>Palette de blocs</h3>
+    <div class="sk-onglets" id="onglets" role="tablist"></div>
+    <div class="sk-palette" id="palette"></div>
+    <p class="sk-legend"><b>Légende :</b> bleu = événement/capteur · orange = contrôle · rouge = condition · jaune = action · violet = sous-programme.</p>
+   </div>
+  </section>
+  <section>
+   <div class="panneau"><h3>Votre programme (les blocs s'exécutent de haut en bas)</h3>
+    <div class="sk-racine"><div class="sk-slot sk-vide" id="racine" data-slot="racine"></div></div>
+    <div class="btn-row" style="margin-top:10px">
+     <button class="btn sec small" id="retirer" type="button">↩ Retirer le dernier</button>
+     <button class="btn sec small" id="vider" type="button">🗑️ Vider</button>
+    </div>
+   </div>
+   <div class="panneau"><h3>Maquette animée</h3>
+    <div class="sk-maquette" id="maquette"><span class="cq" id="maquette-nom">SITUATION</span><div class="sol"></div></div>
+    <div class="sk-journal" id="journal">Programme prêt. Appuyez sur « Exécuter ».</div>
+    <p class="sk-texte" id="explication"></p>
+   </div>
+   <div class="btn-row">
+    <button class="btn" id="executer" type="button">▶️ Exécuter</button>
+    <button class="btn" id="verifier" type="button">✅ Vérifier le programme</button>
+    <button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button>
+    <button class="btn sec" id="effacer" type="button">↺ Effacer</button>
+   </div>
+   <div id="verdict" class="sk-verdict" hidden aria-live="polite"></div>
+  </section>
  </div>
- <div class="panneau"><h3>Maquette animée</h3><div class="maquette" id="maquette"><span class="cq" id="maquette-nom">SITUATION</span><div class="sol"></div></div>
- <div class="journal" id="journal">Programme prêt. Appuyez sur « Exécuter ».</div>
- <p style="font-size:12px;color:#5B6B80" id="explication"></p></div>
- <div class="btn-row"><button class="btn" id="executer" type="button">▶️ Exécuter</button><button class="btn" id="verifier" type="button">✅ Vérifier le programme</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
- <p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
 </main>
 <button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier de programmation par blocs · BO n°9 du 29/02/2024<div class="pied-dwyn"><img src="img/dwyn.png" alt="DWYN Solutions"><span>Application développée par <b>DWYN Solutions</b></span></div></footer>
@@ -69,6 +67,7 @@
 <script src="js/missions_data.js"></script>
 <script src="js/scenes_par_mission.js"></script>
 <script src="js/blocs_scenes.js"></script>
+<script src="js/blocs_structures.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/rendu.js"></script>
@@ -77,287 +76,432 @@
  'use strict';
  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Blocs',info:'Programmez la mission demandée.',template:0};
- if (window.ProfAuth && ProfAuth.gateMission(id, sm.nom)) return;
+ if(window.ProfAuth&&ProfAuth.gateMission(id,sm.nom))return;
  var sc=(window.BLOCS_SCENES||{})[id]||{
-   titre:sm.nom,
-   capteurs:[{id:'capteur',nom:'Capteur',valeur:1,unite:'',min:0,max:1}],
-   palette:['capteur','si','attendre','allumer','eteindre','avancer'],
-   attendu:[['capteur'],['si'],['allumer','lampe'],['attendre',2],['eteindre','lampe']],
-   effects:'Scène générique.'
- };
- var seq=[], dragHelper=null, timer=null;
- var $ =function(x){return document.getElementById(x);};
+   titre:sm.nom,capteurs:[{id:'capteur',nom:'Capteur',valeur:1,unite:'',min:0,max:1}],
+   palette:['capteur','si','attendre','allumer','eteindre'],effects:'Scène générique.'};
+ var ref=(window.BLOCS_STRUCTURES||{})[id]||{
+   test:{cap:{}},arbre:[{id:'capteur',kind:'event'},{id:'allumer',kind:'action',v:'lampe'}]};
+ var $=function(x){return document.getElementById(x);};
+ var lg=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
 
- /* Définition des blocs : libellé, couleur Scratch, paramètre éventuel. */
+ /* ---------- Catalogue des blocs ---------- */
  var DEFS={
-  capteur:{t:'quand capteur',c:'b-sensor',p:null},
-  si:{t:'si condition alors',c:'b-control',p:null},
-  sinon:{t:'sinon',c:'b-control',p:null},
-  comparer:{t:'comparer à',c:'b-operator',p:{v:10,u:''}},
-  et:{t:'ET',c:'b-operator',p:null},
-  ou:{t:'OU',c:'b-operator',p:null},
-  non:{t:'NON',c:'b-operator',p:null},
-  repeter:{t:'répéter',c:'b-control',p:{v:5,u:'fois'}},
-  repeter_jusqua:{t:'répéter jusqu’à',c:'b-control',p:{v:100,u:''}},
-  attendre:{t:'attendre',c:'b-control',p:{v:2,u:'s'}},
-  variable:{t:'variable',c:'b-motion',p:{v:'valeur',u:''}},
-  incremente:{t:'incrémenter',c:'b-motion',p:{v:'valeur',u:''}},
-  decremente:{t:'décrementer',c:'b-motion',p:{v:'valeur',u:''}},
-  historique:{t:'historique des saisies',c:'b-sensor',p:null},
-  sous_programme:{t:'sous-programme',c:'b-control',p:{v:'routine',u:''}},
-  arret:{t:'arrêt',c:'b-control',p:null},
-  arreter:{t:'ARRÊTER',c:'b-motion',p:null},
-  rouge:{t:'feu rouge',c:'b-motion',p:null},
-  vert:{t:'feu vert',c:'b-motion',p:null},
-  livrer:{t:'livrer le colis',c:'b-motion',p:null},
-  arreter_moteur:{t:'arrêter le moteur',c:'b-motion',p:null},
-  demarrer_moteur:{t:'démarrer le moteur',c:'b-motion',p:null},
-  allumer:{t:'allumer',c:'b-motion',p:{v:'lampe',u:''}},
-  eteindre:{t:'éteindre',c:'b-motion',p:{v:'lampe',u:''}},
-  ouvrir:{t:'ouvrir',c:'b-motion',p:null},
-  fermer:{t:'FERMER',c:'b-motion',p:null},
-  ouvrir_trappe:{t:'ouvrir la trappe',c:'b-motion',p:null},
-  ouvrir_coffre:{t:'ouvrir le coffre',c:'b-motion',p:null},
-  sonner:{t:'sonner',c:'b-motion',p:{v:10,u:'s'}},
-  clignoter:{t:'clignoter',c:'b-motion',p:null},
-  ventiler:{t:'ventiler',c:'b-motion',p:null},
-  balayer:{t:'balayer',c:'b-motion',p:null},
-  arroser:{t:'arroser',c:'b-motion',p:{v:5,u:'s'}},
-  delivrer:{t:'délivrer la canette',c:'b-motion',p:null},
-  voyant_rouge:{t:'voyant rouge',c:'b-motion',p:null},
-  voyant_vert:{t:'voyant vert',c:'b-motion',p:null},
-  remise_a_zero:{t:'remise à zéro',c:'b-motion',p:{v:'credit',u:''}},
-  virer_gauche:{t:'virer à gauche',c:'b-motion',p:null},
-  virer_droite:{t:'virer à droite',c:'b-motion',p:null},
-  avancer:{t:'avancer',c:'b-motion',p:null},
-  ralentir:{t:'ralentir',c:'b-motion',p:null},
-  atterrir:{t:'atterrissage d’urgence',c:'b-motion',p:null},
-  charger:{t:'charger',c:'b-motion',p:null},
-  deconnecter:{t:'déconnecter',c:'b-motion',p:null},
-  monter:{t:'monter',c:'b-motion',p:null},
-  descendre:{t:'descendre',c:'b-motion',p:null},
-  afficher:{t:'afficher',c:'b-control',p:{v:'message',u:''}},
-  chauffer:{t:'chauffer',c:'b-motion',p:null},
-  climatiser:{t:'climatiser',c:'b-motion',p:null}
+  capteur:{t:'quand le capteur détecte',cat:'evenement',kind:'event',c:'b-sensor'},
+  variable:{t:'variable',cat:'evenement',kind:'var',c:'b-control',ch:[{k:'name',t:'text',v:'valeur'},{k:'v',t:'num',v:0}]},
+  incremente:{t:'incrémenter',cat:'evenement',kind:'var',c:'b-control',ch:[{k:'name',t:'text',v:'valeur'}]},
+  decremente:{t:'décrementer',cat:'evenement',kind:'var',c:'b-control',ch:[{k:'name',t:'text',v:'valeur'}]},
+  remise_a_zero:{t:'remise à zéro de',cat:'evenement',kind:'var',c:'b-control',ch:[{k:'name',t:'text',v:'valeur'}]},
+  historique:{t:'historique des saisies',cat:'evenement',kind:'call',c:'b-call',ch:[{k:'v',t:'text',v:'saisies'}]},
+  sous_programme:{t:'sous-programme',cat:'evenement',kind:'call',c:'b-call',ch:[{k:'v',t:'text',v:'routine'}]},
+  si:{t:'si',cat:'controle',kind:'if',c:'b-control'},
+  repeter:{t:'répéter',cat:'controle',kind:'repeat',c:'b-control',ch:[{k:'n',t:'num',v:5,l:'',u:'fois'}]},
+  attendre:{t:'attendre',cat:'controle',kind:'wait',c:'b-control',ch:[{k:'v',t:'num',v:2,l:'',u:'s'}]},
+  arret:{t:'arrêt',cat:'controle',kind:'action',c:'b-control'},
+  comparer:{t:'comparer',cat:'operateur',kind:'cond',c:'b-operator',ch:[{k:'cap',t:'cap',v:null},{k:'op',t:'op',v:'>='},{k:'v',t:'num',v:10}]},
+  et:{t:'ET',cat:'operateur',kind:'cond',c:'b-operator',parts:2},
+  ou:{t:'OU',cat:'operateur',kind:'cond',c:'b-operator',parts:2},
+  non:{t:'NON',cat:'operateur',kind:'cond',c:'b-operator',parts:1},
+  rouge:{t:'feu rouge',cat:'action',kind:'action',c:'b-motion'},
+  vert:{t:'feu vert',cat:'action',kind:'action',c:'b-motion'},
+  livrer:{t:'livrer le colis',cat:'action',kind:'action',c:'b-motion'},
+  arreter_moteur:{t:'arrêter le moteur',cat:'action',kind:'action',c:'b-motion'},
+  demarrer_moteur:{t:'démarrer le moteur',cat:'action',kind:'action',c:'b-motion'},
+  allumer:{t:'allumer',cat:'action',kind:'action',c:'b-motion',ch:[{k:'v',t:'text',v:'lampe'}]},
+  eteindre:{t:'éteindre',cat:'action',kind:'action',c:'b-motion',ch:[{k:'v',t:'text',v:'lampe'}]},
+  ouvrir:{t:'ouvrir',cat:'action',kind:'action',c:'b-motion'},
+  fermer:{t:'FERMER',cat:'action',kind:'action',c:'b-motion'},
+  ouvrir_trappe:{t:'ouvrir la trappe',cat:'action',kind:'action',c:'b-motion'},
+  ouvrir_coffre:{t:'ouvrir le coffre',cat:'action',kind:'action',c:'b-motion'},
+  sonner:{t:'sonner',cat:'action',kind:'action',c:'b-motion',ch:[{k:'v',t:'num',v:10,l:'',u:'s'}]},
+  ventiler:{t:'ventiler',cat:'action',kind:'action',c:'b-motion'},
+  balayer:{t:'balayer',cat:'action',kind:'action',c:'b-motion'},
+  arroser:{t:'arroser',cat:'action',kind:'action',c:'b-motion',ch:[{k:'v',t:'num',v:5,l:'',u:'s'}]},
+  delivrer:{t:'délivrer la canette',cat:'action',kind:'action',c:'b-motion'},
+  voyant_rouge:{t:'voyant rouge',cat:'action',kind:'action',c:'b-motion'},
+  voyant_vert:{t:'voyant vert',cat:'action',kind:'action',c:'b-motion'},
+  virer_gauche:{t:'virer à gauche',cat:'action',kind:'action',c:'b-motion'},
+  virer_droite:{t:'virer à droite',cat:'action',kind:'action',c:'b-motion'},
+  avancer:{t:'avancer',cat:'action',kind:'action',c:'b-motion'},
+  ralentir:{t:'ralentir',cat:'action',kind:'action',c:'b-motion'},
+  atterrir:{t:'atterrissage d’urgence',cat:'action',kind:'action',c:'b-motion'},
+  charger:{t:'charger',cat:'action',kind:'action',c:'b-motion'},
+  deconnecter:{t:'déconnecter',cat:'action',kind:'action',c:'b-motion'},
+  monter:{t:'monter',cat:'action',kind:'action',c:'b-motion'},
+  descendre:{t:'descendre',cat:'action',kind:'action',c:'b-motion'},
+  afficher:{t:'afficher',cat:'action',kind:'action',c:'b-control',ch:[{k:'v',t:'text',v:'message'}]},
+  chauffer:{t:'chauffer',cat:'action',kind:'action',c:'b-motion'},
+  climatiser:{t:'climatiser',cat:'action',kind:'action',c:'b-motion'}
  };
+ var CATS=[{id:'evenement',t:'Événements'},{id:'controle',t:'Contrôle'},{id:'operateur',t:'Conditions'},{id:'action',t:'Actions'}];
+ function def(x){return DEFS[x]||{t:x,cat:'action',kind:'action',c:'b-motion'};}
+ var OPS=[{v:'>=',t:'≥'},{v:'>',t:'>'},{v:'<=',t:'≤'},{v:'<',t:'<'},{v:'==',t:'='}];
+ function nomsVariables(){var a=[];function walk(l){l.forEach(function(n){if(n&&n.name&&a.indexOf(n.name)<0)a.push(n.name);['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k]))walk(n[k]);});if(n.part)walk([n.part]);if(n.test)walk([n.test]);});}walk(ref.arbre);return a;}
 
- function def(x){return DEFS[x]||{t:x,c:'b-motion',p:null};}
- function fmt(x){
-   var d=def(x.id);
-   if(d.p&&x.param!==undefined&&x.param!=='')return d.t+' '+x.param+(d.p.u?' '+d.p.u:'');
-   return d.t;
+ /* La palette doit toujours permettre de construire la correction. */
+ function idsArbre(){var a=[];function walk(l){l.forEach(function(n){if(!n)return;if(a.indexOf(n.id)<0)a.push(n.id);['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k]))walk(n[k]);});if(n.part)walk([n.part]);if(n.test)walk([n.test]);});}walk(ref.arbre);return a;}
+ idsArbre().forEach(function(bid){if(sc.palette.indexOf(bid)<0)sc.palette.push(bid);});
+
+ /* ---------- Modèle : arbre de blocs ---------- */
+ var uidc=0, slots={}, prog=[], actif='racine', catActive='evenement', timer=null;
+ function neuf(bid){
+  var d=def(bid), n={uid:'b'+(++uidc),id:bid,kind:d.kind};
+  (d.ch||[]).forEach(function(f){
+   var v=f.v;
+   if(f.t==='cap')v=sc.capteurs.length?sc.capteurs[0].id:'valeur';
+   n[f.k]=v;
+  });
+  if(bid==='si'){n.test=null;n.alors=[];n.sinon=[];}
+  if(bid==='repeter'){n.n=5;n.corps=[];}
+  if(d.parts){n.parts=new Array(d.parts).fill(null);}
+  if(bid==='non')n.part=null;
+  if(bid==='repeter')n.n=5;
+  return n;
  }
- function lg(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+ function copier(list){return list.map(function(n){
+  var o={uid:'b'+(++uidc),id:n.id,kind:n.kind};
+  Object.keys(n).forEach(function(k){if(k==='uid')return;
+   if(Array.isArray(n[k]))o[k]=copier(n[k]);
+   else if(n[k]&&typeof n[k]==='object'&&n[k].id)o[k]=copier([n[k]])[0];
+     else o[k]=n[k];
+  });
+  if(o.id==='si'){if(!o.test)o.test=null;if(!Array.isArray(o.alors))o.alors=[];if(!Array.isArray(o.sinon))o.sinon=[];}
+  if(o.id==='repeter'&&!Array.isArray(o.corps))o.corps=[];
+  if(def(o.id).parts&&!Array.isArray(o.parts))o.parts=new Array(def(o.id).parts).fill(null);
+  if(o.id==='non'&&!o.part)o.part=null;
+  return o;});}
+
+ /* ---------- Emplacements ----------
+  * container = un TABLEAU (suite de blocs, cle = null pour ajouter à la fin,
+  *   ou un index pour une entrée de ET/OU) ou un NOEUD (cle = 'test'/'part').
+  */
+ function slot(container,cle,racine){
+  var sid=racine?'racine':'s'+(++uidc), el=document.createElement('div');
+  var estPlein=cle!=null?!!(Array.isArray(container)?container[cle]:container[cle]):(container.length>0);
+  el.className='sk-slot'+(estPlein?'':' sk-vide')+(actif===sid?' sk-actif':'');
+  el.dataset.slot=sid;slots[sid]={container:container,cle:cle};
+  /* Rendu récursif : un bloc déjà placé dans un trou ou un ventre doit être visible. */
+  if(cle==null){ if(Array.isArray(container)&&container.length)rendreListe(container,el); }
+  else { var deja=container[cle]; if(deja)rendreListe([deja],el); }
+  el.addEventListener('click',function(ev){ev.stopPropagation();actif=sid;document.querySelectorAll('.sk-slot').forEach(function(s){s.classList.toggle('sk-actif',s.dataset.slot===actif);});});
+  el.addEventListener('dragover',function(ev){ev.preventDefault();ev.stopPropagation();el.classList.add('sk-survol');});
+  el.addEventListener('dragleave',function(){el.classList.remove('sk-survol');});
+  el.addEventListener('drop',function(ev){
+   ev.preventDefault();ev.stopPropagation();el.classList.remove('sk-survol');
+   var raw=ev.dataTransfer.getData('text/plain');if(!raw)return;
+   var data;try{data=JSON.parse(raw);}catch(e){return;}
+   actif=sid;
+   if(data.src==='palette')poser(neuf(data.id));
+   else if(data.src==='prog')deplacer(data.uid,sid);
+  });
+  return el;
+ }
+ function poser(n){
+  var s=slots[actif]||slots.racine;
+  if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;
+  rendre();if(window.Atelier)Atelier.marquerEtapes('.etape',1,true);
+ }
+ function retirer(uid){
+  function walk(l){for(var i=0;i<l.length;i++){var n=l[i];
+   if(!n)continue;if(n.uid===uid){l.splice(i,1);return true;}
+   var found=false;['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k])&&walk(n[k]))found=true;});
+   if(n.part&&walk([n.part]))found=true;if(n.test&&walk([n.test]))found=true;
+   if(found)return true;}return false;}
+  walk(prog);rendre();
+ }
+ function trouver(uid){var res=null;function walk(l,p,k){l.forEach(function(n,i){
+  if(!n)return;if(n.uid===uid){res={list:l,index:i,parent:p,key:k};return;}
+  ['corps','alors','sinon','parts'].forEach(function(key){if(Array.isArray(n[key]))walk(n[key],n,key);});
+  if(n.part)walk([n.part],n,'part');if(n.test)walk([n.test],n,'test');});}walk(prog,null,null);return res;}
+ function deplacer(uid,sid){
+  var t=trouver(uid);if(!t)return;
+  var s=slots[sid];if(!s)return;
+  /* garde-fou : interdire de glisser un bloc dans son propre descendant */
+  function contient(n,cible){if(!n)return false;if(n.uid===cible)return true;var ok=false;
+   ['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k]))n[k].forEach(function(x){if(contient(x,cible))ok=true;});});
+   if(n.part&&contient(n.part,cible))ok=true;if(n.test&&contient(n.test,cible))ok=true;return ok;}
+  var cible=s.cle==null?null:s.container[s.cle];
+  if(cible&&contient(cible,uid))return;
+  var n=t.list[t.index];t.list.splice(t.index,1);
+  if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;
+  rendre();
+ }
+
+ /* ---------- Rendu ---------- */
+ function champHTML(n,f){
+  var val=n[f.k]==null?'':n[f.k];
+  if(f.t==='num')return '<span class="sk-champ">'+(f.l?lg(f.l):'')+'<input type="number" data-k="'+f.k+'" value="'+lg(val)+'">'+(f.u?'<em>'+lg(f.u)+'</em>':'')+'</span>';
+  if(f.t==='text')return '<span class="sk-champ"><input type="text" data-k="'+f.k+'" value="'+lg(val)+'" aria-label="'+lg(f.k)+'"></span>';
+  if(f.t==='op')return '<span class="sk-champ"><select data-k="'+f.k+'">'+OPS.map(function(o){return '<option value="'+o.v+'"'+(String(val)===o.v?' selected':'')+'>'+o.t+'</option>';}).join('')+'</select></span>';
+  if(f.t==='cap'){
+   var opts=sc.capteurs.map(function(k){return '<option value="'+lg(k.id)+'"'+(String(val)===k.id?' selected':'')+'>'+lg(k.nom)+'</option>';});
+   nomsVariables().forEach(function(v){opts.push('<option value="'+lg(v)+'"'+(String(val)===v?' selected':'')+'>variable '+lg(v)+'</option>');});
+   return '<span class="sk-champ"><select data-k="'+f.k+'">'+opts.join('')+'</select></span>';
+  }
+  return '';
+ }
+ function noeudHTML(n){
+  var d=def(n.id), cls='sk-block '+d.c+' '+(d.kind==='cond'?'bool ':'')+(d.kind==='event'?'chapeau ':'empilable ');
+  if(n.id==='si'||n.id==='repeter')return '';
+  var ch=(d.ch||[]).map(function(f){return champHTML(n,f);}).join(' ');
+  return '<span class="sk-block '+d.c+' '+(d.kind==='cond'?'bool ':(d.kind==='event'?'chapeau ':'empilable '))+'" data-uid="'+n.uid+'" draggable="true">'+
+    lg(d.t)+ch+(d.parts?' <span class="sk-texte">('+d.parts+' entrées)</span>':'')+'</span>';
+ }
+ function rendreListe(list,conteneur){
+  list.forEach(function(n,i){
+   if(!n)return;
+   var ligne=document.createElement('div');ligne.className='sk-ligne';
+   var actions=document.createElement('div');actions.className='sk-actions';
+   actions.innerHTML='<button class="sk-mini" data-up="'+n.uid+'" title="Monter">↑</button><button class="sk-mini" data-down="'+n.uid+'" title="Descendre">↓</button><button class="sk-mini danger" data-del="'+n.uid+'" title="Retirer">×</button>';
+   var corps=document.createElement('div');corps.style.flex='1';corps.style.minWidth='0';
+   if(n.id==='si'||n.id==='repeter'){
+    var c=document.createElement('div');c.className='sk-c '+(n.id==='si'?'si':'repeat');c.dataset.uid=n.uid;
+    var hd=document.createElement('header');hd.innerHTML='<span>'+(n.id==='si'?'SI':'RÉPÉTER')+'</span>';
+    if(n.id==='si'){
+     var trou=document.createElement('span');trou.className='sk-trou';trou.appendChild(slot(n,'test',false));hd.appendChild(trou);
+    }else{
+     hd.innerHTML+='<input type="number" data-k="n" value="'+lg(n.n==null?5:n.n)+'" min="0" max="30"> <em>fois</em>';
+    }
+    c.appendChild(hd);
+    var co=document.createElement('div');co.className='sk-corps';co.appendChild(slot(n.id==='si'?n.alors:n.corps,null,false));c.appendChild(co);
+    if(n.id==='si'){
+     var lb=document.createElement('div');lb.className='sk-lbl-sinon';lb.textContent='SINON';c.appendChild(lb);
+     var sn=document.createElement('div');sn.className='sk-sinon';var sco=document.createElement('div');sco.className='sk-corps';sco.appendChild(slot(n.sinon,null,false));sn.appendChild(sco);c.appendChild(sn);
+    }
+    var ft=document.createElement('footer');c.appendChild(ft);
+    corps.appendChild(c);
+   }else{
+    var dd=def(n.id);
+    if(dd.kind==='cond'&&dd.parts){
+     var bo=document.createElement('div');bo.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
+     bo.innerHTML='<span class="sk-block '+dd.c+' bool" data-uid="'+n.uid+'" draggable="true">'+lg(dd.t)+'</span>';
+     (n.parts||[]).forEach(function(p,j){
+      var holder=document.createElement('div');holder.style.minWidth='0';holder.appendChild(slot(n.parts,j,false));bo.appendChild(holder);
+     });
+     corps.appendChild(bo);
+     }else{
+      var wrap=document.createElement('div');wrap.innerHTML=noeudHTML(n);corps.appendChild(wrap.firstChild);
+     }
+    }
+   ligne.appendChild(actions);ligne.appendChild(corps);conteneur.appendChild(ligne);
+  });
+ }
+ function rendre(){
+  slots={};var racine=$('racine');racine.innerHTML='';racine.className='sk-slot'+(prog.length?'':' sk-vide');
+  document.querySelectorAll('.sk-slot').forEach(function(s){if(s.dataset.slot==='racine')s.className='sk-slot'+(prog.length?'':' sk-vide')+(actif==='racine'?' sk-actif':'');});
+  rendreListe(prog,racine);
+  racine.dataset.slot='racine';slots.racine={container:prog,cle:null};
+  racine.onclick=function(ev){if(ev.target!==racine)return;actif='racine';document.querySelectorAll('.sk-slot').forEach(function(s){s.classList.toggle('sk-actif',s.dataset.slot==='racine');});};
+  racine.ondragover=function(ev){ev.preventDefault();racine.classList.add('sk-survol');};
+  racine.ondragleave=function(){racine.classList.remove('sk-survol');};
+  racine.ondrop=function(ev){ev.preventDefault();racine.classList.remove('sk-survol');var raw=ev.dataTransfer.getData('text/plain');if(!raw)return;
+   var data;try{data=JSON.parse(raw);}catch(e){return;}actif='racine';if(data.src==='palette')poser(neuf(data.id));else if(data.src==='prog')deplacer(data.uid,'racine');};
+  document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){retirer(this.dataset.del);};});
+  document.querySelectorAll('[data-up]').forEach(function(b){b.onclick=function(){var t=trouver(this.dataset.up);if(t&&t.index>0){var x=t.list[t.index];t.list[t.index]=t.list[t.index-1];t.list[t.index-1]=x;rendre();}};});
+  document.querySelectorAll('[data-down]').forEach(function(b){b.onclick=function(){var t=trouver(this.dataset.down);if(t&&t.index<t.list.length-1){var x=t.list[t.index];t.list[t.index]=t.list[t.index+1];t.list[t.index+1]=x;rendre();}};});
+  document.querySelectorAll('.sk-block[data-uid]').forEach(function(el){
+   el.addEventListener('dragstart',function(ev){ev.stopPropagation();ev.dataTransfer.setData('text/plain',JSON.stringify({src:'prog',uid:el.dataset.uid}));});
+   var uid=el.dataset.uid;
+   el.querySelectorAll('[data-k]').forEach(function(inp){inp.onclick=function(ev){ev.stopPropagation();};inp.onchange=function(ev){
+     ev.stopPropagation();var t=trouver(uid);if(!t)return;var n=t.list[t.index];if(!n)return;
+     n[this.dataset.k]=this.type==='number'?+this.value:this.value;};});
+  });
+  /* les paramètres des blocs C (répéter) */
+  document.querySelectorAll('.sk-c [data-k]').forEach(function(inp){inp.onchange=function(){var el=this.closest('.sk-c');var t=trouver(el.dataset.uid);if(t&&t.list[t.index])t.list[t.index].n=+this.value;};});
+ }
 
  function rendreCapteurs(){
   $('capteurs').innerHTML=sc.capteurs.map(function(k,i){
-    return '<div class="capteur-ligne"><label for="cap-'+i+'">'+lg(k.nom)+' <b id="capv-'+i+'">'+k.valeur+lg(k.unite)+'</b></label>'+
-      '<input id="cap-'+i+'" type="range" min="'+k.min+'" max="'+k.max+'" value="'+k.valeur+'"></div>';
+   return '<div class="sk-capteur"><label for="cap-'+i+'"><span>'+lg(k.nom)+'</span><b id="capv-'+i+'">'+lg(k.valeur)+lg(k.unite)+'</b></label><input id="cap-'+i+'" type="range" min="'+k.min+'" max="'+k.max+'" value="'+k.valeur+'"></div>';
   }).join('');
-  sc.capteurs.forEach(function(k,i){
-    $('cap-'+i).addEventListener('input',function(){k.valeur=+this.value;$('capv-'+i).textContent=k.valeur+lg(k.unite);});
-  });
+  sc.capteurs.forEach(function(k,i){$('cap-'+i).addEventListener('input',function(){k.valeur=+this.value;$('capv-'+i).textContent=k.valeur+lg(k.unite);});});
  }
-
  function rendrePalette(){
-  $('palette').innerHTML='';
-  sc.palette.forEach(function(bid){
-    var d=def(bid), e=document.createElement('button');
-    e.type='button';e.className='bloc-code '+d.c;e.dataset.id=bid;
-    e.innerHTML=lg(d.t)+(d.p?' <span class="b-param">'+lg(d.p.u||'')+' <input type="text" value="'+lg(String(d.p.v))+'" data-param="'+(d.p.u||'v')+'" aria-label="paramètre"></span>':'');
-    $('palette').appendChild(e);
-    e.addEventListener('click',function(ev){
-      if(window.Atelier&&Atelier.justDragged())return;
-      if(ev.target.tagName==='INPUT')return;
-      ajouter(bid,lireParam(e));
-    });
+  $('onglets').innerHTML=CATS.map(function(c){return '<button class="sk-onglet" type="button" role="tab" data-cat="'+c.id+'" aria-selected="'+(catActive===c.id)+'">'+c.t+'</button>';}).join('');
+  $('onglets').querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){catActive=this.dataset.cat;rendrePalette();};});
+  var ids=sc.palette.filter(function(bid){return def(bid).cat===catActive;});
+  $('palette').innerHTML='<div class="sk-cat">'+CATS.filter(function(c){return c.id===catActive;})[0].t+'</div>'+
+   (ids.length?ids.map(function(bid){
+    var d=def(bid),ch='';
+    if(bid==='comparer')ch=' <span class="sk-texte">'+(sc.capteurs[0]?lg(sc.capteurs[0].nom):'capteur')+' ≥ 10</span>';
+    if(d.ch)ch=' <span class="sk-texte">'+(d.ch.map(function(f){return f.t==='num'?f.u||'':f.k;}).filter(Boolean).join(' '))+'</span>';
+    return '<span class="sk-block '+d.c+' '+(d.kind==='cond'?'bool ':(d.kind==='event'?'chapeau ':'empilable '))+'" data-id="'+bid+'" draggable="true" title="Glissez dans votre programme ou cliquez">'+lg(d.t)+ch+'</span>';
+   }).join(''):'<span class="sk-texte">Aucun bloc dans cette catégorie pour cette mission.</span>');
+  $('palette').querySelectorAll('[data-id]').forEach(function(el){
+   var bid=el.dataset.id;
+   el.addEventListener('dragstart',function(ev){ev.dataTransfer.setData('text/plain',JSON.stringify({src:'palette',id:bid}));});
+   el.addEventListener('click',function(){poser(neuf(bid));});
   });
-  if(dragHelper)dragHelper.refresh();
  }
 
- function lireParam(e){var inp=e.querySelector('[data-param]');return inp?inp.value.trim():null;}
-
- function ajouter(bid,param){
-   var d=def(bid);
-   seq.push({id:bid,param:(d.p?param:null)});
-   rendreSequence();
-   Atelier.marquerEtapes('.etape',1,true);
- }
-
- function rendreSequence(){
-  $('sequence').innerHTML='';
-  if(!seq.length){$('sequence').innerHTML='<em style="color:#5B6B80;font-size:13px">Glissez un bloc ici, ou cliquez dans la palette…</em>';}
-  seq.forEach(function(b,i){
-    var d=def(b), l=document.createElement('div');
-    l.className='seq-ligne';
-    l.innerHTML='<span class="seq-num">'+(i+1)+'.</span><span class="bloc-code '+d.c+'">'+lg(fmt(b))+'</span>'+
-      '<button class="seq-btn" data-up="'+i+'" title="Monter">↑</button><button class="seq-btn" data-down="'+i+'" title="Descendre">↓</button><button class="seq-btn" data-del="'+i+'" title="Retirer">×</button>';
-    $('sequence').appendChild(l);
-  });
-  $('sequence').querySelectorAll('[data-up]').forEach(function(btn){btn.onclick=function(){
-    var i=+this.dataset.up;if(i>0){var t=seq[i];seq[i]=seq[i-1];seq[i-1]=t;rendreSequence();}};});
-  $('sequence').querySelectorAll('[data-down]').forEach(function(btn){btn.onclick=function(){
-    var i=+this.dataset.down;if(i<seq.length-1){var t=seq[i];seq[i]=seq[i+1];seq[i+1]=t;rendreSequence();}};});
-  $('sequence').querySelectorAll('[data-del]').forEach(function(btn){btn.onclick=function(){seq.splice(+this.dataset.del,1);rendreSequence();};});
-  if(dragHelper)dragHelper.refresh();
- }
-
- /* ---- Maquette pilotée par rôles (une scène par mission) ---- */
- var ROLES={
-  feu:{e:'🚦',x:48,y:30}, voiture:{e:'🚗',x:78,y:76}, pieton:{e:'🚶',x:14,y:76}, passage:{e:'🚸',x:48,y:84},
-  lampe:{e:'💡',x:18,y:28}, personne:{e:'🚶',x:64,y:74},
-  moteur:{e:'⚙️',x:30,y:62}, tapis:{e:'🛒',x:58,y:74}, caissiere:{e:'🧍',x:84,y:66}, article:{e:'🛍️',x:58,y:50},
-  ventilateur:{e:'🌀',x:44,y:40}, plante:{e:'🌱',x:24,y:72}, thermometre:{e:'🌡️',x:82,y:26},
-  essuieglace:{e:'🧽',x:46,y:40}, parebrise:{e:'🚗',x:46,y:74},
-  balance:{e:'⚖️',x:30,y:56}, trappe:{e:'▭',x:62,y:62}, voyant:{e:'⚫',x:82,y:24},
-  barriere:{e:'🚧',x:46,y:66}, afficheur:{e:'🖥️',x:22,y:24}, canette:{e:'🥤',x:62,y:80},
-  sirene:{e:'🚨',x:74,y:22}, porte:{e:'🚪',x:50,y:52},
-  radiateur:{e:'🔥',x:30,y:68}, climatiseur:{e:'❄️',x:68,y:34}, portail:{e:'🚪',x:50,y:60},
-  vanne:{e:'🚿',x:50,y:36}, robot:{e:'🤖',x:46,y:72}, ligne:{e:'➖',x:46,y:90},
-  coffre:{e:'🔐',x:44,y:50}, cabine:{e:'🛗',x:44,y:50},
-  drone:{e:'🚁',x:58,y:26}, colis:{e:'📦',x:58,y:70}, batterie:{e:'🔋',x:76,y:58},
-  soleil:{e:'☀️',x:78,y:14}, poule:{e:'🐔',x:22,y:72}
- };
+ /* ---------- Maquette ---------- */
+ var ROLES={feu:{e:'🚦',x:48,y:30},voiture:{e:'🚗',x:78,y:76},pieton:{e:'🚶',x:14,y:76},passage:{e:'🚸',x:48,y:84},
+  lampe:{e:'💡',x:18,y:28},personne:{e:'🚶',x:64,y:74},moteur:{e:'⚙️',x:30,y:62},tapis:{e:'🛒',x:58,y:74},
+  caissiere:{e:'🧍',x:84,y:66},article:{e:'🛍️',x:58,y:50},ventilateur:{e:'🌀',x:44,y:40},plante:{e:'🌱',x:24,y:72},
+  thermometre:{e:'🌡️',x:82,y:26},essuieglace:{e:'🧽',x:46,y:40},parebrise:{e:'🚗',x:46,y:74},balance:{e:'⚖️',x:30,y:56},
+  trappe:{e:'▭',x:62,y:62},voyant:{e:'⚫',x:82,y:24},barriere:{e:'🚧',x:46,y:66},afficheur:{e:'🖥️',x:22,y:24},
+  canette:{e:'🥤',x:62,y:80},sirene:{e:'🚨',x:74,y:22},porte:{e:'🚪',x:50,y:52},radiateur:{e:'🔥',x:30,y:68},
+  climatiseur:{e:'❄️',x:68,y:34},portail:{e:'🚪',x:50,y:60},vanne:{e:'🚿',x:50,y:36},robot:{e:'🤖',x:46,y:72},
+  ligne:{e:'➖',x:46,y:90},coffre:{e:'🔐',x:44,y:50},cabine:{e:'🛗',x:44,y:50},drone:{e:'🚁',x:58,y:26},
+  colis:{e:'📦',x:58,y:70},batterie:{e:'🔋',x:76,y:58},soleil:{e:'☀️',x:78,y:14},poule:{e:'🐔',x:22,y:72}};
  var BASE={colis:'cache',canette:'cache',article:'cache'};
- var MAJ={
-  allumer:{lampe:'on'}, eteindre:{lampe:'off'},
-  rouge:{feu:'rouge',voiture:'arret'}, vert:{feu:'vert',voiture:'ok'},
-  ouvrir:{barriere:'ouvert',portail:'ouvert',trappe:'ouvert'}, fermer:{barriere:'ferme',portail:'ferme'},
-  demarrer_moteur:{moteur:'spin',tapis:'on'}, arreter_moteur:{moteur:'off',tapis:'off'},
-  ventiler:{ventilateur:'spin'}, balayer:{essuieglace:'spin'}, arroser:{vanne:'on'},
-  delivrer:{canette:'visible'}, livrer:{colis:'visible'},
-  ouvrir_trappe:{trappe:'ouvert'}, ouvrir_coffre:{coffre:'on'},
-  sonner:{sirene:'on'}, voyant_rouge:{voyant:'rouge'}, voyant_vert:{voyant:'vert'},
-  avancer:{robot:'on',voiture:'on'}, virer_gauche:{robot:'gauche'}, virer_droite:{robot:'droite'}, ralentir:{voiture:'on'},
-  monter:{cabine:'monte'}, descendre:{cabine:'descendre'}, atterrir:{drone:'atterri'},
-  charger:{batterie:'on'}, deconnecter:{batterie:'off'}, chauffer:{radiateur:'on'}, climatiser:{climatiseur:'on'},
-  arreter:{moteur:'off',robot:'off'}, arret:{moteur:'off',robot:'off',voiture:'arret'},
-  remise_a_zero:{afficheur:'off'}
- };
- var TEXTES={
-  allumer:'💡 Lampe allumée', eteindre:'💡 Lampe éteinte',
-  rouge:'🔴 Feu rouge — les voitures s’arrêtent', vert:'🟢 Feu vert — circulation',
-  ouvrir:'🚧 Ouvert', fermer:'🚧 Fermé', demarrer_moteur:'⚙️ Moteur démarré', arreter_moteur:'⏹️ Moteur arrêté',
-  ventiler:'🌀 Ventilation', balayer:'🧽 Balayage', arroser:'💧 Arrosage', delivrer:'🥤 Canette délivrée',
-  livrer:'📦 Colis livré', ouvrir_trappe:'📤 Trappe ouverte', ouvrir_coffre:'🔐 Coffre ouvert',
-  sonner:'🔔 Sirène', voyant_rouge:'🔴 Voyant rouge', voyant_vert:'🟢 Voyant vert',
-  avancer:'▶️ Avance', virer_gauche:'↰ Virage à gauche', virer_droite:'↱ Virage à droite',
-  monter:'⬆️ La cabine monte', descendre:'⬇️ La cabine descend', atterrir:'🚁 Atterrissage d’urgence',
-  charger:'🔋 Charge en cours', deconnecter:'🔌 Déconnexion', chauffer:'🔥 Chauffage', climatiser:'❄️ Climatisation',
-  arreter:'⏹️ Arrêt', arret:'⏹️ Arrêt', remise_a_zero:'↺ Remise à zéro'
- };
- function baseRole(role){return 'mq-obj'+(BASE[role]?' '+BASE[role]:'');}
+ var MAJ={allumer:{lampe:'on'},eteindre:{lampe:'off'},rouge:{feu:'rouge',voiture:'arret'},vert:{feu:'vert',voiture:'ok'},
+  ouvrir:{barriere:'ouvert',portail:'ouvert',trappe:'ouvert'},fermer:{barriere:'ferme',portail:'ferme'},
+  demarrer_moteur:{moteur:'spin',tapis:'on'},arreter_moteur:{moteur:'off',tapis:'off'},ventiler:{ventilateur:'spin'},
+  balayer:{essuieglace:'spin'},arroser:{vanne:'on'},delivrer:{canette:'visible'},livrer:{colis:'visible'},
+  ouvrir_trappe:{trappe:'ouvert'},ouvrir_coffre:{coffre:'on'},sonner:{sirene:'on'},voyant_rouge:{voyant:'rouge'},
+  voyant_vert:{voyant:'vert'},avancer:{robot:'on',voiture:'on'},virer_gauche:{robot:'gauche'},virer_droite:{robot:'droite'},
+  ralentir:{voiture:'on'},monter:{cabine:'monte'},descendre:{cabine:'descendre'},atterrir:{drone:'atterri'},
+  charger:{batterie:'on'},deconnecter:{batterie:'off'},chauffer:{radiateur:'on'},climatiser:{climatiseur:'on'},
+  arreter:{moteur:'off',robot:'off'},arret:{moteur:'off',robot:'off',voiture:'arret'},remise_a_zero:{afficheur:'off'}};
+ var TEXTES={allumer:'💡 Lampe allumée',eteindre:'💡 Lampe éteinte',rouge:'🔴 Feu rouge — les voitures s’arrêtent',
+  vert:'🟢 Feu vert — circulation',ouvrir:'🚧 Ouvert',fermer:'🚧 Fermé',demarrer_moteur:'⚙️ Moteur démarré',
+  arreter_moteur:'⏹️ Moteur arrêté',ventiler:'🌀 Ventilation',balayer:'🧽 Balayage',arroser:'💧 Arrosage',
+  delivrer:'🥤 Canette délivrée',livrer:'📦 Colis livré',ouvrir_trappe:'📤 Trappe ouverte',ouvrir_coffre:'🔐 Coffre ouvert',
+  sonner:'🔔 Sirène',voyant_rouge:'🔴 Voyant rouge',voyant_vert:'🟢 Voyant vert',avancer:'▶️ Avance',
+  virer_gauche:'↰ Virage à gauche',virer_droite:'↱ Virage à droite',monter:'⬆️ La cabine monte',
+  descendre:'⬇️ La cabine descend',atterrir:'🚁 Atterrissage d’urgence',charger:'🔋 Charge en cours',
+  deconnecter:'🔌 Déconnexion',chauffer:'🔥 Chauffage',climatiser:'❄️ Climatisation',arreter:'⏹️ Arrêt',
+  arret:'⏹️ Arrêt',remise_a_zero:'↺ Remise à zéro',afficher:'🖥️ Affichage'};
+ function baseRole(r){return 'sk-obj'+(BASE[r]?' '+BASE[r]:'');}
  function rendreMaquette(){
-  var box=$('maquette');
-  Array.prototype.forEach.call(box.querySelectorAll('.mq-obj'),function(n){n.remove();});
+  var box=$('maquette');Array.prototype.forEach.call(box.querySelectorAll('.sk-obj'),function(n){n.remove();});
   var liste=(sc.maquette&&sc.maquette.length)?sc.maquette:((window.BLOCS_MAQUETTES||{})[id]||['lampe','robot','voyant']);
-  liste.forEach(function(item){
-   var role=(typeof item==='string')?item:item.role, info=ROLES[role]||{e:'•',x:50,y:50};
-   var el=document.createElement('span');
-   el.className=baseRole(role); el.dataset.role=role;
-   el.style.left=((typeof item==='object'&&item.x!=null)?item.x:info.x)+'%';
-   el.style.top=((typeof item==='object'&&item.y!=null)?item.y:info.y)+'%';
-   el.textContent=((typeof item==='object'&&item.emoji)||info.e);
-   el.title=role;
-   box.appendChild(el);
+  liste.forEach(function(item){var r=(typeof item==='string')?item:item.role,info=ROLES[r]||{e:'•',x:50,y:50};
+   var el=document.createElement('span');el.className=baseRole(r);el.dataset.role=r;
+   el.style.left=((typeof item==='object'&&item.x!=null)?item.x:info.x)+'%';el.style.top=((typeof item==='object'&&item.y!=null)?item.y:info.y)+'%';
+   el.textContent=(typeof item==='object'&&item.emoji)||info.e;el.title=r;box.appendChild(el);});
+  $('maquette-nom').textContent=(sc.situation||sm.nom||'SITUATION').toLowerCase();
+ }
+ function resetMaquette(){Array.prototype.forEach.call($('maquette').querySelectorAll('.sk-obj'),function(el){el.className=baseRole(el.dataset.role);});
+  document.querySelectorAll('.en-cours').forEach(function(el){el.classList.remove('en-cours');});
+  $('journal').textContent='Programme prêt. Appuyez sur « Exécuter ».';}
+
+ /* ---------- Moteur : l'exécution teste VRAIMENT les conditions ---------- */
+ function lireValeur(n,env){return env.cap[n.cap]!==undefined?env.cap[n.cap]:(env.vars[n.cap]||0);}
+ function evalCond(n,env){
+  if(!n)return true;
+  if(n.id==='comparer'){
+   var a=lireValeur(n,env),b=+n.v||0;
+   switch(n.op||'>='){case '>=':return a>=b;case '>':return a>b;case '<=':return a<=b;case '<':return a<b;case '==':return a===b;}
+   return a>=b;
+  }
+  if(n.id==='et')return (n.parts||[]).every(function(p){return !!p&&evalCond(p,env);});
+  if(n.id==='ou')return (n.parts||[]).some(function(p){return !!p&&evalCond(p,env);});
+  if(n.id==='non')return !evalCond(n.part,env);
+  return true;
+ }
+ function signature(n){return n.id+'@'+(n.v===undefined||n.v===null?'':n.v);}
+ function execList(list,env,events){
+  (list||[]).forEach(function(n){
+   if(!n)return;
+   events.push({t:'hl',uid:n.uid});
+   var d=def(n.id);
+   switch(n.kind){
+    case 'event':events.push({t:'log',x:'⚡ '+d.t+' — programme déclenché','c':'info'});break;
+    case 'var':
+     if(n.id==='variable')env.vars[n.name]=+n.v||0;
+     else if(n.id==='incremente')env.vars[n.name]=(env.vars[n.name]||0)+1;
+     else if(n.id==='decremente')env.vars[n.name]=(env.vars[n.name]||0)-1;
+     else if(n.id==='remise_a_zero')env.vars[n.name]=0;
+     events.push({t:'log',x:'📝 '+d.t+' '+lg(n.name||'')+' = '+env.vars[n.name],'c':'info'});break;
+    case 'call':events.push({t:'log',x:'🔧 '+d.t+' '+lg(n.v||''),'c':'info'});break;
+    case 'cond':events.push({t:'log',x:'◇ Condition '+d.t+' (à placer dans le trou de « si »)','c':'cond'});break;
+    case 'if':
+     var ok=evalCond(n.test,env);
+     events.push({t:'log',x:'❓ SI '+decrireCond(n.test,env)+' → '+(ok?'VRAI':'FAUX'),'c':'cond'});
+     execList(ok?(n.alors||[]):(n.sinon||[]),env,events);break;
+    case 'repeat':
+     var k=Math.max(0,Math.min(30,+n.n||0));
+     for(var i=0;i<k;i++){events.push({t:'log',x:'🔁 Répétition '+(i+1)+' / '+k,'c':'info'});execList(n.corps,env,events);}
+     break;
+    case 'wait':events.push({t:'log',x:'⏳ Attendre '+(n.v||0)+' s','c':'info'});break;
+    default:
+     env.trace.push(signature(n));
+     var c=MAJ[n.id]||{};Object.keys(c).forEach(function(r){events.push({t:'mq',role:r,state:c[r]});});
+     var txt=TEXTES[n.id]||('• '+d.t);
+     if(n.id==='sonner'||n.id==='arroser')txt+=' '+(n.v||'')+' s';
+     if(n.id==='afficher')txt+=' : '+lg(n.v||'');
+     events.push({t:'log',x:txt,'c':'ok'});
+   }
   });
-  if($('maquette-nom'))$('maquette-nom').textContent=(sc.situation||sm.nom||'SITUATION').toLowerCase();
  }
- function etatRole(role,state){
-  var el=$('maquette').querySelector('.mq-obj[data-role="'+role+'"]');
-  if(!el)return;
-  if(state==='off'||state==='ferme'||state==='ok'){el.className=baseRole(role);return;}
-  el.className=baseRole(role)+' '+state;
+ function decrireCond(n,env){
+  if(!n)return '(aucune condition)';
+  if(n.id==='comparer')return lg(n.cap)+' '+({'>=':'≥','>':'>','<=':'≤','<':'<','==':'='})[n.op||'>=']+' '+lg(n.v);
+  if(n.id==='et')return 'ET ('+(n.parts||[]).map(function(p){return decrireCond(p,env);}).join(' ; ')+')';
+  if(n.id==='ou')return 'OU ('+(n.parts||[]).map(function(p){return decrireCond(p,env);}).join(' ; ')+')';
+  if(n.id==='non')return 'NON '+decrireCond(n.part,env);
+  return def(n.id).t;
  }
-
- function resetMaquette(){
-  Array.prototype.forEach.call($('maquette').querySelectorAll('.mq-obj'),function(el){
-   el.className=baseRole(el.dataset.role);
-  });
-  $('journal').textContent='Programme prêt. Appuyez sur « Exécuter ».';
+ function simuler(arbre,caps,vars){
+  var env={cap:JSON.parse(JSON.stringify(caps||{})),vars:JSON.parse(JSON.stringify(vars||{})),trace:[]},events=[];
+  execList(arbre,env,events);return {trace:env.trace,events:events,vars:env.vars};
  }
-
- function effet(b,logger){
-  var p=b.param, idb=b.id, cibles=MAJ[idb];
-  if(cibles){Object.keys(cibles).forEach(function(r){etatRole(r,cibles[r]);});}
-  var txt=TEXTES[idb]||('• '+fmt(b));
-  if(idb==='sonner')txt+=' '+(p||10)+' s';
-  if(idb==='arroser')txt+=' '+(p||5)+' s';
-  logger(txt,idb==='atterrir'?'ko':'ok');
- }
-
- function log(txt,classe){
-  var j=$('journal');
-  j.innerHTML+='\n<span class="'+(classe||'info')+'">'+lg(txt)+'</span>';
-  j.scrollTop=j.scrollHeight;
- }
+ function capteursReels(){var o={};sc.capteurs.forEach(function(k){o[k.id]=k.valeur;});return o;}
+ function testCap(){var t=ref.test||{},o=JSON.parse(JSON.stringify(t.cap||capteursReels()));return o;}
+ function testVars(){var v=JSON.parse(JSON.stringify((ref.test||{}).vars||{}));
+  function walk(l){l.forEach(function(n){if(!n)return;if(n.kind==='var'&&n.id==='variable'&&v[n.name]===undefined)v[n.name]=+n.v||0;
+   ['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k]))walk(n[k]);});if(n.part)walk([n.part]);if(n.test)walk([n.test]);});}
+  walk(ref.arbre);return v;}
 
  function executer(){
-  if(!seq.length){log('Aucun bloc à exécuter.','ko');return;}
-  resetMaquette();Atelier.marquerEtapes('.etape',2,true);
-  var vals={};sc.capteurs.forEach(function(k){vals[k.id]=k.valeur;});
-  var i=0, saut=false, timer=setInterval(function(){
-    if(i>=seq.length){clearInterval(timer);log('✅ Fin du programme.', 'ok');return;}
-    var b=seq[i];
-    if(b.id==='comparer'||b.id==='si'){
-      var k=sc.capteurs[0], seuil=(b.param!==null&&b.param!==''&&!isNaN(+b.param))?+b.param:1;
-      var ok=vals[k.id]>=seuil;
-      log((b.id==='si'?'Condition ':'Comparaison ')+k.nom+' ('+vals[k.id]+lg(k.unite)+') '+(ok?'>=':'<')+' '+seuil+' → '+(ok?'vrai':'faux'),ok?'ok':'ko');
-    } else if(b.id==='et'){
-      var tous=sc.capteurs.every(function(k){return vals[k.id]>0;});
-      log('ET : '+(tous?'toutes les conditions vraies':'condition fausse'),tous?'ok':'ko');
-    } else if(b.id==='ou'){
-      var un=sc.capteurs.some(function(k){return vals[k.id]>0;});
-      log('OU : '+(un?'au moins une condition vraie':'aucune condition vraie'),un?'ok':'ko');
-    } else if(b.id==='non'){
-      log('NON : inversion de la condition','info');
-    } else if(b.id==='attendre'){
-      log('⏳ Attente '+(b.param||2)+' s','info');
-    } else effet(b,log);
-    i++;
-  },550);
+  if(!prog.length){log('Aucun bloc à exécuter.','ko');return;}
+  resetMaquette();if(window.Atelier)Atelier.marquerEtapes('.etape',2,true);
+  var r=simuler(prog,capteursReels(),testVars());
+  if(!r.trace.length)log('ℹ️ Aucune action déclenchée : les conditions ne sont pas réunies avec ces valeurs. Modifiez les capteurs, ou relancez pour faire évoluer les variables ( compteur, crédit...).','info');
+  var i=0;function pas(){if(i>=r.events.length){log('✅ Fin du programme.','ok');return;}
+   var e=r.events[i++];
+   if(e.t==='log')log(e.x,e.c);
+   else if(e.t==='mq'){var el=$('maquette').querySelector('.sk-obj[data-role="'+e.role+'"]');if(el)el.className=baseRole(e.role)+(e.state==='off'||e.state==='ferme'||e.state==='ok'?'':' '+e.state);}
+   else if(e.t==='hl'){document.querySelectorAll('.en-cours').forEach(function(x){x.classList.remove('en-cours');});
+    var n=trouver(e.uid);var el2=document.querySelector('.sk-block[data-uid="'+e.uid+'"]')||document.querySelector('.sk-c[data-uid="'+e.uid+'"]');if(el2)el2.classList.add('en-cours');}
+   timer=setTimeout(pas,520);}
+  pas();
  }
-
+ function log(txt,classe){var j=$('journal');j.innerHTML+='\n<span class="'+(classe||'info')+'">'+lg(txt)+'</span>';j.scrollTop=j.scrollHeight;}
+ function eq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
  function verifier(){
-  var ok=seq.length===sc.attendu.length;
-  var details=[];
-  for(var i=0;i<Math.max(seq.length,sc.attendu.length);i++){
-    var a=seq[i], e=sc.attendu[i];
-    var bon=a&&e&&a.id===e[0]&&(e[1]===undefined||String(a.param)===String(e[1]));
-    if(!bon){ok=false;details.push((i+1)+' : attendu « '+fmt({id:e?e[0]:'?',param:e?e[1]:null})+' », obtenu « '+(a?fmt(a):'(rien)')+' »');}
+  var v=$('verdict');v.hidden=false;v.className='sk-verdict';
+  if(!prog.length){v.classList.add('ko');v.textContent='❌ Le programme est vide : ajoutez des blocs depuis la palette.';return;}
+  var attendu=simuler(ref.arbre,testCap(),testVars()).trace;
+  var obtenu=simuler(prog,testCap(),testVars()).trace;
+  var aEvent=JSON.stringify(prog).indexOf('"kind":"event"')>=0;
+  var rEvent=JSON.stringify(ref.arbre).indexOf('"kind":"event"')>=0;
+  if(!eq(obtenu,attendu)){
+   var n=Math.max(obtenu.length,attendu.length),diff=-1;
+   for(var i=0;i<n;i++)if(obtenu[i]!==attendu[i]){diff=i;break;}
+   var msg=diff<0?'Le programme ne produit pas la même suite d’actions que la mission.':
+    ('À l’étape '+(diff+1)+', votre programme fait « '+(obtenu[diff]||'(rien)')+' » alors que la mission demande « '+(attendu[diff]||'(rien)')+' ».');
+   v.classList.add('ko');v.textContent='❌ '+msg+' Vérifiez les conditions et les actions dans le ventre des blocs.';
+   Atelier.toast('Programme incorrect — regardez le journal après exécution.','avert');return;
   }
-  $('verdict').textContent=ok?'✅ Programme correct — la maquette réagit comme attendu.':'❌ Programme à corriger : '+details.slice(0,3).join(' ; ');
-  if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Programme validé !');}
-  else Atelier.toast('Programme incorrect — vérifiez les blocs et leurs paramètres.','avert');
+  if(rEvent&&!aEvent){v.classList.add('ko');v.textContent='❌ Le résultat est bon, mais il manque le bloc « quand le capteur détecte » : le programme doit être déclenché par la situation.';return;}
+  v.classList.add('ok');v.textContent='✅ Programme correct : avec ces capteurs, la maquette réagit exactement comme la mission le demande. '+
+   (eq(obtenu,attendu)&&JSON.stringify(prog)!==JSON.stringify(ref.arbre)?'Votre organisation des blocs est différente de la correction, mais elle donne le même résultat : bravo !':'');
+  Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Programme validé !');
  }
 
- /* Câblage */
- dragHelper=Atelier.drag({
-  source:'#palette .bloc-code', target:'#sequence',
-  onDrop:function(src){ajouter(src.dataset.id,lireParam(src));}
- });
- $('retirer').onclick=function(){seq.pop();rendreSequence();};
- $('vider').onclick=function(){seq=[];rendreSequence();resetMaquette();};
- $('effacer').onclick=function(){seq=[];rendreSequence();resetMaquette();$('verdict').textContent='';};
+ /* ---------- Câblage ---------- */
+ $('retirer').onclick=function(){if(prog.length){prog.pop();rendre();}};
+ $('vider').onclick=function(){prog=[];rendre();resetMaquette();$('verdict').hidden=true;};
+ $('effacer').onclick=function(){prog=[];rendre();resetMaquette();$('verdict').hidden=true;};
  $('executer').onclick=executer;
  $('verifier').onclick=verifier;
- $('corriger').onclick=function(){
-  seq=sc.attendu.map(function(x){return {id:x[0],param:x[1]===undefined?null:x[1]};});
-  rendreSequence();$('verdict').textContent='Correction affichée : '+sc.effects;
-  Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Correction chargée.');
- };
-
- /* État pour la fiche à rendre */
+ $('corriger').onclick=function(){prog=copier(ref.arbre);rendre();$('verdict').hidden=false;$('verdict').className='sk-verdict ok';
+  $('verdict').textContent='Correction affichée : '+sc.effects;Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Correction chargée.');};
  window.ETAT_SCHEMA=function(){
-  return 'Mission : '+sm.nom+'\n'+
-    'Capteurs : '+sc.capteurs.map(function(k){return k.nom+'='+k.valeur+(k.unite||'');}).join(', ')+'\n'+
-    (seq.length?seq.map(function(b,i){return (i+1)+'. '+fmt(b);}).join('\n'):'(programme vide)');
+  var lignes=[];function walk(l,ind){l.forEach(function(n){if(!n)return;
+   var d=def(n.id),extra=(d.ch||[]).map(function(f){return n[f.k];}).filter(function(x){return x!==null&&x!==undefined;}).join(' ');
+   lignes.push('  '.repeat(ind)+'• '+d.t+(extra?' : '+extra:''));
+   if(n.test)walk([n.test],ind+1);['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k]))walk(n[k],ind+1);});if(n.part)walk([n.part],ind+1);});}
+  walk(prog,0);
+  return 'Mission : '+sm.nom+'\nCapteurs : '+sc.capteurs.map(function(k){return k.nom+'='+k.valeur+(k.unite||'');}).join(', ')+'\nProgramme :\n'+(lignes.length?lignes.join('\n'):'(vide)');
  };
 
- /* Initialisation */
  $('mission-info').textContent=sm.info||sc.effects;
  $('explication').textContent=sc.effects||'';
- rendreCapteurs();rendrePalette();rendreSequence();rendreMaquette();resetMaquette();
+ rendreCapteurs();rendrePalette();rendreMaquette();rendre();resetMaquette();
  Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:(sm.niveau||''),categorie:sm.categorie||''});
  ProfAuth.proteger($('corriger'),'blocs');
 })();
