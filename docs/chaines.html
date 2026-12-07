@@ -3,192 +3,86 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Chaînes — Collège ECBG</title>
-<meta name="description" content="Banc d'essai des chaînes d'énergie et d'information : 21 missions de technologie du cycle 4, schéma à compléter, instruments cohérents avec l'énoncé.">
+<meta name="description" content="Banc d'essai des chaînes d'énergie et d'information : 21 missions de technologie du cycle 4, schéma simple à compléter.">
 <link rel="icon" href="img/ecbg.png" type="image/png">
 <link rel="stylesheet" href="css/style.css">
-<style>
-/* ---------- Banc « Chaînes » : une case = un repère de l'énoncé ---------- */
-.banc-chaines .bn-barre{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
-.banc-chaines .bn-badge{display:inline-flex;align-items:center;gap:8px;background:#EDF3FF;border:1px solid #C9D9F5;color:#274A85;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700}
-.banc-chaines .bn-niveau{background:#0A1628;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800}
-.banc-chaines .bn-situation{background:#EDF3FF;border:1px solid #C9D9F5;border-radius:12px;padding:12px 15px;color:#274A85;font-size:13px;line-height:1.55;margin:0 0 12px}
-.banc-chaines .bn-infos{margin:0;padding-left:20px;font-size:13px;line-height:1.6;color:#33455C}
-.banc-chaines .bn-infos li{margin:4px 0}
-.banc-chaines .bn-consignes{margin:0;padding-left:20px;font-size:13px;line-height:1.6}
-.banc-chaines .bn-consignes li{margin:4px 0}
-
-/* Rangée de maillons */
-.banc-chaines .bn-rangee{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0 0}
-.banc-chaines .bn-etapes-titre{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 0}
-.banc-chaines .bn-etapes-titre .lab{font-weight:800;font-size:13.5px;color:#1A237E}
-.banc-chaines .bn-etapes-titre .sous{font-size:11.5px;color:#5B6B80}
-
-.banc-chaines .bn-maillon{flex:0 1 auto;width:152px;background:#fff;border:1px solid var(--trait);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 2px rgba(10,22,40,.05)}
-.banc-chaines .bn-verbe{font-size:11.5px;font-weight:800;color:#1A237E;text-transform:uppercase;letter-spacing:.03em}
-.banc-chaines .bn-role{font-size:11px;color:#5B6B80;line-height:1.3;min-height:29px}
-.banc-chaines .bn-io{flex:0 1 auto;width:152px;background:#F7F9FD;border:1px dashed #9DB4D8;border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:5px}
-.banc-chaines .bn-io-titre{font-size:10px;font-weight:800;color:#5B6B80;text-transform:uppercase;letter-spacing:.04em;line-height:1.25;min-height:26px}
-.banc-chaines .bn-fleche{flex:0 1 auto;width:132px;display:flex;flex-direction:column;justify-content:center;gap:2px;align-items:stretch}
-.banc-chaines .bn-fleche-signe{font-size:20px;line-height:1;color:#2563EB;text-align:center;font-weight:800}
-.banc-chaines .bn-fleche-simple{align-self:center;color:#2563EB;font-weight:800;font-size:20px;padding:0 1px}
-
-/* Case à remplir */
-.banc-chaines .bn-slot{width:100%;min-height:50px;padding:5px 6px;display:flex;flex-direction:column;justify-content:center;gap:1px;cursor:pointer}
-.banc-chaines .bn-repere{font-size:9.5px;font-weight:800;color:#2563EB;letter-spacing:.05em}
-.banc-chaines .bn-valeur{font-size:11.5px;line-height:1.18;font-weight:700}
-.banc-chaines .bn-slot.remplie .bn-repere{color:#0A6B4A}
-.banc-chaines .bn-slot.ko{border-color:#DC2626!important;background:#FDECEC!important;color:#991B1B!important;box-shadow:0 0 0 3px rgba(220,38,38,.16)}
-.banc-chaines .bn-slot.remplie .bn-valeur{font-weight:800}
-.banc-chaines .bn-fixe{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;background:#EDF3FF;border:1px solid #C9D9F5;border-radius:9px;padding:6px;font-size:11.5px;font-weight:700;color:#274A85;line-height:1.2}
-
-/* Banque */
-.banc-chaines .bn-groupe-titre{font-size:12px;font-weight:800;color:#1A237E;margin:12px 0 7px}
-.banc-chaines .bn-groupe-titre:first-of-type{margin-top:0}
-.banc-chaines .bn-banque{display:flex;flex-wrap:wrap;gap:8px}
-.banc-chaines .piece{font-size:12px}
-.banc-chaines .piece.selected{box-shadow:0 0 0 3px rgba(45,212,191,.55);border-color:#2DD4BF}
-
-/* Pont des ordres */
-.banc-chaines .bn-pont{text-align:center;margin:8px 0}
-.banc-chaines .bn-pont span{display:inline-block;background:#EDF3FF;border:1px dashed #9DB4D8;color:#274A85;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700}
-
-/* Simulation + instruments */
-.banc-chaines .bn-reglage{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.banc-chaines .bn-reglage label{font-size:12.5px;font-weight:700;color:#5B6B80;flex:1 1 240px;margin:0}
-.banc-chaines .bn-reglage input[type=range]{flex:1 1 170px;cursor:pointer}
-.banc-chaines .bn-reglage .valeur{font-weight:800;color:#1A237E;min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
-.banc-chaines .bn-etat{border-radius:11px;padding:10px 14px;font-weight:700;font-size:13.5px;margin:6px 0 8px;border:1px solid transparent}
-.banc-chaines .bn-etat.on{background:#E7F8F1;border-color:#9EE6C8;color:#0A6B4A}
-.banc-chaines .bn-etat.off{background:#F1F4F9;border-color:#DCE3EC;color:#5B6B80}
-.banc-chaines .bn-etat-desc{font-size:12.5px;color:#5B6B80;line-height:1.5;margin:0 0 10px}
-.banc-chaines .bn-instruments{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
-.banc-chaines .bn-instrument{background:#fff;border:1px solid var(--trait);border-left:4px solid #2563EB;border-radius:10px;padding:8px 11px}
-.banc-chaines .bn-instrument .lab{font-size:10px;font-weight:800;color:#5B6B80;text-transform:uppercase;letter-spacing:.04em;line-height:1.2;min-height:24px}
-.banc-chaines .bn-instrument .val{font-size:18px;font-weight:800;color:#0A1628;font-variant-numeric:tabular-nums;line-height:1.2}
-.banc-chaines .bn-instrument .sub{font-size:11px;color:#5B6B80;line-height:1.35}
-
-@media(max-width:760px){
-  .banc-chaines .bn-maillon,.banc-chaines .bn-io,.banc-chaines .bn-fleche{width:calc(50% - 4px)}
-  .banc-chaines .bn-fleche-simple{display:none}
-}
-</style>
+<link rel="stylesheet" href="css/chaines.css">
 </head>
 <body>
 <header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html" aria-label="Accueil Missions Technologie ECBG">
-      <img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG">
-      <span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span>
-    </a>
-    <nav class="site-nav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="catalogue.html?interface=chaines">Missions Chaînes</a>
-      <a href="index.html#ateliers">Ateliers</a>
-      <a href="professeur.html">Espace professeur</a>
-    </nav>
-  </div>
+ <div class="header-inner">
+  <a class="brand" href="index.html" aria-label="Accueil Missions Technologie ECBG">
+   <img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG">
+   <span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Navigation principale">
+   <a href="index.html">Accueil</a><a href="catalogue.html?interface=chaines">Missions Chaînes</a>
+   <a href="index.html#ateliers">Ateliers</a><a href="professeur.html">Espace professeur</a>
+  </nav>
+ </div>
 </header>
+<main class="wrap cn-wrap">
+ <p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Chaînes de fonctionnement</p>
+ <div class="atelier">
+  <h2>⚡ Banc Chaînes — compléter, tester, comprendre</h2>
+  <p class="consigne">Choisissez le bon élément dans chaque case, réglez la situation, puis mettez le système sous tension pour voir les instruments réagir.</p>
+  <div class="cn-intro"><span>💡</span><div><b>Comment faire ?</b>
+   <ol>
+    <li>Lisez la <b>situation</b> : elle décrit le système et son rôle.</li>
+    <li>Dans chaque case du schéma, <b>choisissez</b> le composant ou la forme d’énergie dans la liste (ou glissez-le depuis la réserve).</li>
+    <li>Un <b>?</b> vous donne un indice si vous bloquez.</li>
+    <li>Cliquez <b>⚡ Mettre sous tension</b> : les appareils de mesure s’allument.</li>
+   </ol>
+  </div></div>
+  <div class="etapes"><span class="etape active">1. Lire la situation</span><span class="etape">2. Compléter le schéma</span><span class="etape">3. Tester et relever</span></div>
 
-<main class="wrap banc-chaines">
-<p class="fil-ariane"><a href="index.html">Accueil</a> › Atelier Chaînes de fonctionnement</p>
-
-<div class="atelier">
-  <h2>⚡ Banc Chaînes de Fonctionnement</h2>
-  <p class="consigne">Complétez les cases repérées du synoptique, réglez les conditions de la situation, puis mettez le système sous tension : les instruments affichent alors ses caractéristiques réelles.</p>
-
-  <div class="aide"><span aria-hidden="true">💡</span><div><strong>Mode d'emploi</strong><ol>
-    <li>Cliquez un élément de la réserve, puis la case repérée où il doit aller (ou glissez-le).</li>
-    <li>Réglez les curseurs pour reproduire la situation décrite dans la fiche technique.</li>
-    <li>Cliquez « ⚡ Mettre sous tension &amp; Tester » : les instruments de mesure s'allument.</li>
-    <li>Reportez le schéma et les valeurs sur la fiche à rendre en bas de page.</li>
-  </ol></div></div>
-
-  <div class="etapes"><span class="etape active">1. Lire la fiche technique</span><span class="etape">2. Compléter le synoptique</span><span class="etape">3. Tester et relever</span></div>
-
-  <!-- Mission -->
   <div class="panneau">
-    <div class="bn-barre">
-      <h3 style="margin:0">Choix de la mission</h3>
-      <div class="bn-badge" id="bn-badge" hidden></div>
+   <div class="cn-objectif"><div class="lab">Mission en cours</div><div class="texte" id="cn-titre"></div></div>
+   <details><summary style="cursor:pointer;font-size:12px;color:#5B6B80">Changer de mission</summary>
+    <div class="field" style="max-width:640px;margin-top:10px"><label for="mission">Mission (21 missions de l’atelier Chaînes)</label><select id="mission"></select></div>
+   </details>
+  </div>
+
+  <div class="panneau"><h3>📘 Situation et fiche technique</h3>
+   <p class="cn-situation" id="cn-situation" style="font-size:13px;line-height:1.55;color:#274A85"></p>
+   <p id="cn-desc" style="font-size:12.5px;color:#5B6B80"></p>
+   <ul class="cn-info-list" id="cn-infos"></ul>
+  </div>
+
+  <div class="cn-cols">
+   <section>
+    <div class="panneau"><h3>🔧 Schéma à compléter</h3>
+     <div class="cn-progression"><div class="barre"><i id="cn-barre"></i></div><span class="txt" id="cn-progress">0 / 0 cases</span></div>
+     <div id="cn-indice" class="cn-indice-panel" hidden></div>
+     <div id="row-info"><div class="cn-chaine info"><header><b>🔵 Chaîne d’information</b><span>Capte, traite, décide</span></header><div class="cn-rangee" id="flow-info"></div><div class="cn-ligne-out">⬇️ Ordres envoyés vers la chaîne d’énergie</div></div></div>
+     <div id="row-energie"><div class="cn-chaine energie"><header><b>🟠 Chaîne d’énergie</b><span>Alimente, distribue, convertit, transmet</span></header><div class="cn-rangee" id="flow-energie"></div></div></div>
     </div>
-    <div class="field" style="max-width:640px;margin-top:10px">
-      <label for="mission">Mission (21 missions de l'atelier Chaînes)</label>
-      <select id="mission"></select>
+   </section>
+   <section>
+    <div class="panneau"><h3>🎛️ Conditions de la situation</h3>
+     <div id="sim-sliders"></div>
+     <div class="cn-etat off" id="cn-etat">Système hors tension — complétez le schéma puis cliquez sur « Mettre sous tension ».</div>
+     <p id="cn-etat-desc" style="font-size:12px;color:#5B6B80;line-height:1.5"></p>
     </div>
-    <p id="bn-aide-mission" style="font-size:12px;color:#5B6B80;margin-top:8px"></p>
-  </div>
-
-  <!-- Situation + fiche technique -->
-  <div class="panneau">
-    <h3>📘 Situation et fiche technique du système</h3>
-    <p class="bn-situation" id="bn-situation"></p>
-    <p style="font-size:12.5px;color:#5B6B80;margin:0 0 6px" id="bn-desc"></p>
-    <ul class="bn-infos" id="bn-infos"></ul>
-  </div>
-
-  <!-- Consignes -->
-  <div class="panneau">
-    <h3>🎯 Travail à réaliser</h3>
-    <ol class="bn-consignes">
-      <li>Placez dans chaque case repérée (<strong>1a</strong> à <strong>2f</strong>) le composant ou la forme d'énergie qui convient, choisi dans la réserve.</li>
-      <li>Réglez les curseurs de simulation pour reproduire les conditions de la situation.</li>
-      <li>Cliquez « <strong>⚡ Mettre sous tension &amp; Tester</strong> » et vérifiez que le système réagit comme prévu.</li>
-      <li>Relevez sur votre fiche à rendre les valeurs des instruments de mesure et expliquez les transformations d'énergie.</li>
-    </ol>
-  </div>
-
-  <!-- Synoptique -->
-  <div class="panneau">
-    <h3>🔧 Synoptique à compléter</h3>
-
-    <div id="row-info" hidden>
-      <div class="bn-etapes-titre"><span class="lab">🔵 Chaîne d'information</span><span class="sous">Capte les grandeurs physiques et décide des ordres</span></div>
-      <div class="bn-rangee" id="flow-info"></div>
-      <div class="bn-pont" id="order-bridge"><span>⬇️ Ordres de commande envoyés par la chaîne d'information vers le bloc <strong>Distribuer</strong> ⬇️</span></div>
+    <div class="panneau"><h3>📊 Appareils de mesure</h3>
+     <div class="cn-instruments" id="cn-instruments"></div>
     </div>
-
-    <div id="row-energie">
-      <div class="bn-etapes-titre"><span class="lab">🟠 Chaîne d'énergie</span><span class="sous">Transforme et transmet l'énergie pour réaliser l'action</span></div>
-      <div class="bn-rangee" id="flow-energie"></div>
-    </div>
-
-    <p style="font-size:11.5px;color:#5B6B80;margin:10px 0 0" id="bn-legende"></p>
+   </section>
   </div>
 
-  <!-- Réserve -->
-  <div class="panneau">
-    <h3>🧰 Réserve d'éléments</h3>
-    <div class="bn-groupe-titre">🔧 Composants et solutions techniques</div>
-    <div class="bn-banque" id="bank-composants"></div>
-    <div class="bn-groupe-titre">⚡ Grandeurs, énergies et actions</div>
-    <div class="bn-banque" id="bank-flux"></div>
-    <p style="font-size:11.5px;color:#5B6B80;margin:10px 0 0">Cliquez une case remplie pour la vider. Les éléments déjà posés sont grisés dans la réserve.</p>
-  </div>
-
-  <!-- Simulation -->
-  <div class="panneau">
-    <h3>🎛️ Conditions de simulation</h3>
-    <div id="sim-sliders"></div>
-    <div class="bn-etat off" id="bn-etat">Système hors tension — complétez le synoptique puis cliquez sur « Mettre sous tension &amp; Tester ».</div>
-    <p class="bn-etat-desc" id="bn-etat-desc"></p>
-  </div>
-
-  <!-- Instruments -->
-  <div class="panneau">
-    <h3>📊 Appareils de mesure</h3>
-    <p style="font-size:12.5px;color:#5B6B80;margin:0 0 10px">Ces instruments affichent les caractéristiques du système lorsque la chaîne est correcte et sous tension.</p>
-    <div class="bn-instruments" id="bn-instruments"></div>
-  </div>
+  <div class="panneau"><details><summary style="cursor:pointer;font-size:12px;color:#5B6B80">🧰 Réserve d’éléments (glisser-déposer)</summary>
+   <p style="font-size:11.5px;color:#5B6B80;margin:8px 0 4px">Composants et solutions techniques</p><div class="cn-banque" id="bank-composants"></div>
+   <p style="font-size:11.5px;color:#5B6B80;margin:10px 0 4px">Grandeurs, énergies et actions</p><div class="cn-banque" id="bank-flux"></div>
+  </details></div>
 
   <div class="btn-row">
-    <button class="btn" id="tester" type="button">⚡ Mettre sous tension &amp; Tester</button>
-    <button class="btn sec" id="corriger" type="button">👁️ Afficher la correction (prof)</button>
-    <button class="btn sec" id="effacer" type="button">↺ Effacer</button>
+   <button class="btn" id="tester" type="button">⚡ Mettre sous tension &amp; Tester</button>
+   <button class="btn sec" id="corriger" type="button">👁️ Afficher la correction (prof)</button>
+   <button class="btn sec" id="effacer" type="button">↺ Effacer</button>
   </div>
-  <p id="verdict" style="font-weight:700;margin-top:12px;line-height:1.5" aria-live="polite"></p>
-</div>
+  <div id="verdict" class="cn-verdict info" hidden aria-live="polite"></div>
+ </div>
 </main>
-
 <button class="retour-haut" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier Chaînes de fonctionnement · 21 missions<div class="pied-dwyn"><img src="img/dwyn.png" alt="DWYN Solutions"><span>Application développée par <b>DWYN Solutions</b></span></div></footer>
 
@@ -201,562 +95,149 @@
 <script src="js/auth.js"></script>
 <script>
 (function () {
-  'use strict';
+ 'use strict';
+ var DATA = window.CHAINES_MISSIONS || {}, SITE = window.MISSIONS || [];
+ var params = new URLSearchParams(location.search);
+ var idDemande = parseInt(params.get('mission'), 10);
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function fmtFr(v){if(v==null)return '';return String(v).replace(/(\d+)\.(\d+)/g,'$1,$2');}
+ function sansBalises(s){var d=document.createElement('div');d.innerHTML=String(s==null?'':s);return (d.textContent||'').replace(/\s+/g,' ').trim();}
+ function cleDe(id){var m=SITE.filter(function(x){return x.id===id;})[0];return m?(m.niveau+'-'+m.slug_source):null;}
+ var KEYS=Object.keys(DATA);
+ function cleDefaut(){return idDemande?(cleDe(idDemande)||null):null;}
 
-  var DATA = window.CHAINES_MISSIONS || {};
-  var SITE = window.MISSIONS || [];
-  var params = new URLSearchParams(location.search);
-  var idDemande = parseInt(params.get('mission'), 10);
+ var currentKey=cleDefaut()||KEYS[0], placements={}, selectedItem=null, tested=false, sliderValues={};
+ var dernierEtat='',dernierDesc='',dernierMeters=[];
+ var el={mission:document.getElementById('mission'),titre:document.getElementById('cn-titre'),
+  situation:document.getElementById('cn-situation'),desc:document.getElementById('cn-desc'),infos:document.getElementById('cn-infos'),
+  rowInfo:document.getElementById('row-info'),rowEnergie:document.getElementById('row-energie'),
+  flowInfo:document.getElementById('flow-info'),flowEnergie:document.getElementById('flow-energie'),
+  barre:document.getElementById('cn-barre'),progress:document.getElementById('cn-progress'),indice:document.getElementById('cn-indice'),
+  bankComposants:document.getElementById('bank-composants'),bankFlux:document.getElementById('bank-flux'),
+  sliders:document.getElementById('sim-sliders'),etat:document.getElementById('cn-etat'),etatDesc:document.getElementById('cn-etat-desc'),
+  instruments:document.getElementById('cn-instruments'),verdict:document.getElementById('verdict'),
+  tester:document.getElementById('tester'),corriger:document.getElementById('corriger'),effacer:document.getElementById('effacer')};
+ function mission(){return DATA[currentKey];}
+ function tousLesSlots(m){return m.infoBlocks.concat(m.energieBlocks).filter(function(b){return !!b.slotId;});}
 
-  /* ---------- utilitaires ---------- */
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+ /* ---------- Sélecteur de mission ---------- */
+ function rendreSelect(){el.mission.innerHTML=KEYS.map(function(k){var m=DATA[k];
+  return '<option value="'+esc(k)+'"'+(k===currentKey?' selected':'')+'>'+esc(m.title||k)+'</option>';}).join('');
+  el.mission.onchange=function(){currentKey=this.value;reinitialiser();};}
+
+ /* ---------- Schéma : une case = un menu direct ---------- */
+ function optionsSelect(b){
+  var m=mission(),choisi=placements[b.slotId]||'',out='<option value="">— Choisir —</option>';
+  function grp(titre,liste){return '<optgroup label="'+esc(titre)+'">'+liste.map(function(x){
+   return '<option value="'+esc(x)+'"'+(x===choisi?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</optgroup>';}
+  if(m.composantsBank.length)out+=grp('Composants',m.composantsBank);
+  if(m.fluxBank.length)out+=grp('Énergies et grandeurs',m.fluxBank);
+  return out;
+ }
+ function caseEl(b){
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:4px;align-items:flex-start';
+  var s=document.createElement('select');s.className='cn-case';s.dataset.slot=b.slotId;s.innerHTML=optionsSelect(b);
+  if(tested&&placements[b.slotId])s.classList.add(placements[b.slotId]===b.correct?'ok':'ko');
+  s.onchange=function(){placer(b.slotId,this.value);};
+  s.addEventListener('dragover',function(ev){ev.preventDefault();});
+  s.addEventListener('drop',function(ev){ev.preventDefault();var item=ev.dataTransfer.getData('text/plain');if(item)placer(b.slotId,item);});
+  wrap.appendChild(s);
+  if(b.hint){var q=document.createElement('button');q.type='button';q.className='cn-indice';q.textContent='?';q.title='Indice';
+   q.onclick=function(){el.indice.hidden=false;el.indice.textContent='💡 '+b.hint;};wrap.appendChild(q);}
+  return wrap;
+ }
+ function fixeEl(txt){var d=document.createElement('div');d.className='cn-fixe';d.textContent=txt;return d;}
+ function blocEl(b){
+  var w=document.createElement('div');w.className='cn-maillon'+(b.type==='io'?' io':'');
+  if(b.type==='io'){
+   var t=document.createElement('div');t.className='cn-verbe';t.textContent=b.title||'Entrée / sortie';w.appendChild(t);
+   w.appendChild(b.fixed?fixeEl(b.fixed):caseEl(b));return w;
   }
-  function fmtFr(v) {
-    if (v == null) return '';
-    return String(v).replace(/(\d+)\.(\d+)/g, '$1,$2');
-  }
-  function sansBalises(s) {
-    var d = document.createElement('div');
-    d.innerHTML = String(s == null ? '' : s);
-    return (d.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
-  }
-  function cleDe(id) {
-    var m = SITE.filter(function (x) { return x.id === id; })[0];
-    return m ? (m.niveau + '-' + m.slug_source) : null;
-  }
+  var v=document.createElement('div');v.className='cn-verbe';v.textContent=b.verb||'';
+  var r=document.createElement('div');r.className='cn-role';r.textContent=b.role||'';
+  w.appendChild(v);w.appendChild(r);w.appendChild(b.fixed?fixeEl(b.fixed):caseEl(b));return w;
+ }
+ function rendreRangee(blocks,conteneur){conteneur.innerHTML='';blocks.forEach(function(b,i){
+  conteneur.appendChild(blocEl(b));var n=blocks[i+1];
+  if(n&&b.type!=='arrow'&&n.type!=='arrow'){var f=document.createElement('div');f.className='cn-fleche';f.textContent='→';conteneur.appendChild(f);}
+ });}
+ function rendreChaines(){var m=mission();
+  el.rowInfo.hidden=m.infoBlocks.length===0;rendreRangee(m.infoBlocks,el.flowInfo);rendreRangee(m.energieBlocks,el.flowEnergie);
+  var slots=tousLesSlots(m),nb=slots.filter(function(b){return !!placements[b.slotId];}).length;
+  el.progress.textContent=nb+' / '+slots.length+' cases';el.barre.style.width=(slots.length?Math.round(nb/slots.length*100):0)+'%';
+  document.querySelectorAll('.etape').forEach(function(e,i){e.classList.toggle('active',i===1);e.classList.toggle('fait',i<1);});
+ }
 
-  /* ---------- état ---------- */
-  var currentKey = null;
-  var placements = {};
-  var selectedItem = null;
-  var activeSlot = null;
-  var tested = false;
-  var sliderValues = {};
-  var dernierEtat = 'Système hors tension.';
-  var dernierDesc = '';
-  var dernierMeters = [];
+ /* ---------- Réserve (glisser-déposer conservé) ---------- */
+ function rendreBanque(){var m=mission(),utilises={};
+  Object.keys(placements).forEach(function(k){if(placements[k])utilises[placements[k]]=true;});
+  function groupe(cont,liste){cont.innerHTML='';liste.forEach(function(item){
+   var b=document.createElement('button');b.type='button';b.className='cn-piece'+(utilises[item]?' utilise':'')+(item===selectedItem?' select':'');
+   b.dataset.piece=item;b.textContent=item;b.draggable=!utilises[item];
+   b.onclick=function(){if(utilises[item])return;selectedItem=item;rendreBanque();};
+   b.ondragstart=function(ev){ev.dataTransfer.setData('text/plain',item);};
+   cont.appendChild(b);});}
+  groupe(el.bankComposants,m.composantsBank);groupe(el.bankFlux,m.fluxBank);
+ }
 
-  var el = {
-    mission: document.getElementById('mission'),
-    badge: document.getElementById('bn-badge'),
-    aideMission: document.getElementById('bn-aide-mission'),
-    situation: document.getElementById('bn-situation'),
-    desc: document.getElementById('bn-desc'),
-    infos: document.getElementById('bn-infos'),
-    rowInfo: document.getElementById('row-info'),
-    rowEnergie: document.getElementById('row-energie'),
-    flowInfo: document.getElementById('flow-info'),
-    flowEnergie: document.getElementById('flow-energie'),
-    bridge: document.getElementById('order-bridge'),
-    legende: document.getElementById('bn-legende'),
-    bankComposants: document.getElementById('bank-composants'),
-    bankFlux: document.getElementById('bank-flux'),
-    sliders: document.getElementById('sim-sliders'),
-    etat: document.getElementById('bn-etat'),
-    etatDesc: document.getElementById('bn-etat-desc'),
-    instruments: document.getElementById('bn-instruments'),
-    verdict: document.getElementById('verdict')
-  };
+ /* ---------- Simulation ---------- */
+ function rendreCurseurs(){var m=mission();el.sliders.innerHTML='';m.sliders.forEach(function(s){
+  var row=document.createElement('div');row.className='cn-reglage';
+  var lab=document.createElement('label');lab.setAttribute('for','slider-'+s.id);lab.textContent=s.label;
+  var input=document.createElement('input');input.type='range';input.id='slider-'+s.id;
+  input.min=s.min;input.max=s.max;input.step=1;input.value=sliderValues[s.id];
+  var val=document.createElement('span');val.className='val';val.textContent=fmtFr(sliderValues[s.id])+' '+(s.unit||'');
+  input.oninput=function(){sliderValues[s.id]=Number(input.value);val.textContent=fmtFr(sliderValues[s.id])+' '+(s.unit||'');majSimulation(estValide());};
+  row.appendChild(lab);row.appendChild(input);row.appendChild(val);el.sliders.appendChild(row);});}
+ function estValide(){var m=mission();return tested&&tousLesSlots(m).every(function(b){return placements[b.slotId]===b.correct;});}
+ function majSimulation(valide){var m=mission(),res=m.computeMeters(sliderValues,!!valide);
+  dernierEtat=res.stateText||'';dernierDesc=res.stateDesc||'';dernierMeters=res.meters||[];
+  el.etat.className='cn-etat '+(res.actif?'on':'off');el.etat.textContent=dernierEtat;el.etatDesc.textContent=fmtFr(dernierDesc);
+  el.instruments.innerHTML='';dernierMeters.forEach(function(mt){
+   var d=document.createElement('div');d.className='cn-instrument';
+   d.innerHTML='<div class="lab">'+esc(mt.label)+'</div><div class="val">'+esc(fmtFr(mt.value))+'</div><div class="sub">'+esc(fmtFr(mt.sub))+'</div>';
+   el.instruments.appendChild(d);});}
+ function bandeau(txt,type){el.verdict.hidden=!txt;el.verdict.className='cn-verdict '+type;el.verdict.textContent=txt;}
 
-  function mission() { return DATA[currentKey]; }
-  function siteMission() {
-    var m = mission();
-    if (!m) return null;
-    return SITE.filter(function (x) { return x.niveau + '-' + x.slug_source === m.id; })[0] || null;
-  }
-  function tousLesSlots(m) {
-    return m.infoBlocks.concat(m.energieBlocks).filter(function (b) { return !!b.slotId; });
-  }
+ function placer(slotId,valeur){if(valeur)placements[slotId]=valeur;else delete placements[slotId];
+  tested=false;selectedItem=null;rendreChaines();rendreBanque();bandeau('','info');majSimulation(false);}
+ function tester(){var m=mission(),slots=tousLesSlots(m),vides=[],bons=0,faux=[];
+  slots.forEach(function(b){var v=placements[b.slotId];
+   if(!v){vides.push(b.slotId);return;}
+   if(v===b.correct)bons++;else faux.push(b.slotId);});
+  rendreChaines();
+  /* colorer les selects */
+  document.querySelectorAll('.cn-case').forEach(function(s){var b=slots.filter(function(x){return x.slotId===s.dataset.slot;})[0];
+   s.classList.remove('ok','ko');if(b&&placements[b.slotId])s.classList.add(placements[b.slotId]===b.correct?'ok':'ko');});
+  tested=vides.length===0&&faux.length===0;
+  if(vides.length){bandeau('⚠️ Il manque ' + vides.length + ' case(s) : '+vides.join(', ')+'.','ko');majSimulation(false);return;}
+  if(faux.length){bandeau('❌ '+faux.length+' réponse(s) à corriger (en rouge). Cliquez sur le ? pour avoir un indice.','ko');majSimulation(false);return;}
+  bandeau('✅ Chaîne correcte (' + bons + '/' + slots.length + ') : mettez la situation sous tension avec les curseurs.','ok');
+  majSimulation(true);
+  if(window.Atelier){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Chaîne validée !');}
+ }
+ function reinitialiser(){placements={};selectedItem=null;tested=false;sliderValues={};
+  var m=mission();m.sliders.forEach(function(s){sliderValues[s.id]=s.val;});
+  el.indice.hidden=true;bandeau('','info');
+  el.titre.textContent=(m.icon||'')+' '+(m.title||currentKey);
+  el.situation.textContent=m.desc||'';el.desc.textContent='';
+  el.infos.innerHTML=(m.infos||[]).map(function(x){return '<li>'+x+'</li>';}).join('');
+  rendreSelect();rendreChaines();rendreBanque();rendreCurseurs();majSimulation(false);
+ }
+ window.ETAT_SCHEMA=function(){var m=mission();
+  return 'Mission : '+(m.title||currentKey)+'\n'+
+   tousLesSlots(m).map(function(b){return b.slotId+' : '+(placements[b.slotId]||'(vide)');}).join('\n')+'\n'+
+   'État : '+(tested?'chaîne validée':'non testée')+'\n'+dernierEtat+'\n'+
+   dernierMeters.map(function(x){return x.label+' : '+x.value;}).join(' | ');};
 
-  /* ---------- rendu du synoptique ---------- */
-  function slotNode(slotId) {
-    return document.querySelector('.bn-slot[data-slot="' + slotId + '"]');
-  }
-
-  function caseEl(b) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'boite bn-slot';
-    btn.dataset.slot = b.slotId;
-    btn.dataset.correct = b.correct;
-    btn.dataset.hint = b.hint || '';
-    var val = placements[b.slotId];
-    if (val) { btn.dataset.rempli = val; btn.classList.add('remplie'); }
-    if (activeSlot === b.slotId) btn.classList.add('active');
-    btn.innerHTML = '<span class="bn-repere">' + esc(b.slotId) + '</span>' +
-      '<span class="bn-valeur">' + (val ? esc(val) : 'Placer') + '</span>';
-    return btn;
-  }
-
-  function fixeEl(txt) {
-    var d = document.createElement('div');
-    d.className = 'bn-fixe';
-    d.textContent = txt;
-    return d;
-  }
-
-  function blocEl(b) {
-    var node, wrap;
-    if (b.type === 'io') {
-      wrap = document.createElement('div');
-      wrap.className = 'bn-io';
-      var t = document.createElement('div');
-      t.className = 'bn-io-titre';
-      t.textContent = b.title || '';
-      wrap.appendChild(t);
-      wrap.appendChild(b.fixed ? fixeEl(b.fixed) : caseEl(b));
-      return wrap;
-    }
-    if (b.type === 'arrow') {
-      wrap = document.createElement('div');
-      wrap.className = 'bn-fleche';
-      var s = document.createElement('span');
-      s.className = 'bn-fleche-signe';
-      s.setAttribute('aria-hidden', 'true');
-      s.textContent = '→';
-      wrap.appendChild(s);
-      wrap.appendChild(b.fixed ? fixeEl(b.fixed) : caseEl(b));
-      return wrap;
-    }
-    wrap = document.createElement('div');
-    wrap.className = 'bn-maillon';
-    var v = document.createElement('div');
-    v.className = 'bn-verbe';
-    v.textContent = b.verb || '';
-    var r = document.createElement('div');
-    r.className = 'bn-role';
-    r.textContent = b.role || '';
-    wrap.appendChild(v);
-    wrap.appendChild(r);
-    wrap.appendChild(caseEl(b));
-    return wrap;
-  }
-
-  function rendreRangee(blocks, conteneur) {
-    conteneur.innerHTML = '';
-    blocks.forEach(function (b, i) {
-      conteneur.appendChild(blocEl(b));
-      var next = blocks[i + 1];
-      if (next && b.type !== 'arrow' && next.type !== 'arrow') {
-        var f = document.createElement('div');
-        f.className = 'bn-fleche-simple';
-        f.setAttribute('aria-hidden', 'true');
-        f.textContent = '→';
-        conteneur.appendChild(f);
-      }
-    });
-  }
-
-  function rendreChaines() {
-    var m = mission();
-    el.rowInfo.hidden = m.infoBlocks.length === 0;
-    el.bridge.hidden = m.infoBlocks.length === 0;
-    rendreRangee(m.infoBlocks, el.flowInfo);
-    rendreRangee(m.energieBlocks, el.flowEnergie);
-    var slots = tousLesSlots(m);
-    el.legende.textContent = slots.length
-      ? 'Cases à compléter : ' + slots[0].slotId + ' à ' + slots[slots.length - 1].slotId + ' (' + slots.length + ' repères).'
-      : '';
-    document.querySelectorAll('.etape').forEach(function (e, i) {
-      e.classList.toggle('active', i === 1);
-      e.classList.toggle('fait', i < 1);
-    });
-  }
-
-  /* ---------- réserve ---------- */
-  function rendreBanque() {
-    var m = mission();
-    var utilises = {};
-    Object.keys(placements).forEach(function (k) { if (placements[k]) utilises[placements[k]] = true; });
-
-    function groupe(conteneur, liste) {
-      conteneur.innerHTML = '';
-      liste.forEach(function (item) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'piece';
-        b.dataset.piece = item;
-        b.textContent = item;
-        if (item === selectedItem) b.classList.add('selected');
-        if (utilises[item]) b.classList.add('utilise');
-        conteneur.appendChild(b);
-      });
-    }
-    groupe(el.bankComposants, m.composantsBank);
-    groupe(el.bankFlux, m.fluxBank);
-    if (dragHelper) dragHelper.refresh();
-  }
-
-  /* ---------- curseurs ---------- */
-  function rendreCurseurs() {
-    var m = mission();
-    el.sliders.innerHTML = '';
-    m.sliders.forEach(function (s) {
-      var row = document.createElement('div');
-      row.className = 'bn-reglage';
-      var lab = document.createElement('label');
-      lab.setAttribute('for', 'slider-' + s.id);
-      lab.textContent = s.label;
-      var input = document.createElement('input');
-      input.type = 'range';
-      input.id = 'slider-' + s.id;
-      input.min = s.min;
-      input.max = s.max;
-      input.step = 1;
-      input.value = sliderValues[s.id];
-      var val = document.createElement('span');
-      val.className = 'valeur';
-      val.id = 'val-' + s.id;
-      val.textContent = fmtFr(sliderValues[s.id]) + ' ' + s.unit;
-      input.addEventListener('input', function () {
-        sliderValues[s.id] = Number(input.value);
-        val.textContent = fmtFr(sliderValues[s.id]) + ' ' + (s.unit || '');
-        var m2 = mission();
-        var valide = tested && tousLesSlots(m2).every(function (b) { return placements[b.slotId] === b.correct; });
-        majSimulation(valide);
-      });
-      row.appendChild(lab);
-      row.appendChild(input);
-      row.appendChild(val);
-      el.sliders.appendChild(row);
-    });
-  }
-
-  /* ---------- instruments ---------- */
-  function majSimulation(estValide) {
-    var m = mission();
-    var res = m.computeMeters(sliderValues, !!estValide);
-    dernierEtat = res.stateText || '';
-    dernierDesc = res.stateDesc || '';
-    dernierMeters = res.meters || [];
-
-    el.etat.className = 'bn-etat ' + (res.actif ? 'on' : 'off');
-    el.etat.textContent = dernierEtat;
-    el.etatDesc.textContent = fmtFr(dernierDesc);
-
-    el.instruments.innerHTML = '';
-    dernierMeters.forEach(function (mt) {
-      var d = document.createElement('div');
-      d.className = 'bn-instrument';
-      d.innerHTML = '<div class="lab">' + esc(mt.label) + '</div>' +
-        '<div class="val">' + esc(fmtFr(mt.value)) + '</div>' +
-        '<div class="sub">' + esc(fmtFr(mt.sub)) + '</div>';
-      el.instruments.appendChild(d);
-    });
-  }
-
-  function bandeau(texte, type) {
-    el.verdict.textContent = texte;
-    el.verdict.style.color = type === 'ok' ? '#0A6B4A' : type === 'ko' ? '#991B1B' : '#274A85';
-  }
-
-  /* ---------- actions ---------- */
-  function placer(slotId, valeur) {
-    placements[slotId] = valeur;
-    tested = false;
-    selectedItem = null;
-    activeSlot = null;
-    rendreChaines();
-    rendreBanque();
-    bandeau('', 'info');
-    majSimulation(false);
-  }
-
-  function vider(slotId) {
-    delete placements[slotId];
-    tested = false;
-    rendreChaines();
-    rendreBanque();
-    bandeau('', 'info');
-    majSimulation(false);
-  }
-
-  function tester() {
-    var m = mission();
-    var slots = tousLesSlots(m);
-    tested = true;
-    var vides = [], bons = 0, premierFaux = null;
-
-    slots.forEach(function (b) {
-      var node = slotNode(b.slotId);
-      if (node) node.classList.remove('ok', 'ko');
-      var v = placements[b.slotId];
-      if (!v) { vides.push(b.slotId); return; }
-      if (v === b.correct) {
-        bons++;
-        if (node) node.classList.add('ok');
-      } else {
-        if (!premierFaux) premierFaux = b;
-        if (node) node.classList.add('ko');
-      }
-    });
-
-    if (vides.length) {
-      tested = false;
-      bandeau('⚠️ Montage incomplet : complétez d\'abord les cases ' + vides.join(', ') + ' avant de mettre sous tension.', 'ko');
-      majSimulation(false);
-      return;
-    }
-    if (premierFaux) {
-      bandeau('❌ ' + bons + ' case(s) correcte(s) sur ' + slots.length + '. À revoir en priorité : repère ' + premierFaux.slotId + ' — ' + (premierFaux.hint || 'relisez la fiche technique.'), 'ko');
-      majSimulation(false);
-      return;
-    }
-    bandeau('✅ Chaîne correcte : le système est sous tension. Les instruments affichent ses caractéristiques — relevez-les sur votre fiche à rendre.', 'ok');
-    document.querySelectorAll('.etape').forEach(function (e, i) {
-      e.classList.toggle('active', i === 2);
-      e.classList.toggle('fait', i < 2);
-    });
-    majSimulation(true);
-    if (window.Atelier) Atelier.toast('Synoptique correct : système sous tension !');
-  }
-
-  function effacer() {
-    placements = {};
-    tested = false;
-    selectedItem = null;
-    activeSlot = null;
-    rendreChaines();
-    rendreBanque();
-    bandeau('', 'info');
-    majSimulation(false);
-    document.querySelectorAll('.etape').forEach(function (e, i) {
-      e.classList.toggle('active', i === 0);
-      e.classList.remove('fait');
-    });
-  }
-
-  function corriger() {
-    var m = mission();
-    tousLesSlots(m).forEach(function (b) { placements[b.slotId] = b.correct; });
-    rendreChaines();
-    rendreBanque();
-    tester();
-    bandeau('Correction affichée : ce sont les réponses attendues pour cette mission.', 'info');
-  }
-
-  /* ---------- chargement d'une mission ---------- */
-  function charger(cle) {
-    if (!DATA[cle]) return;
-    currentKey = cle;
-    placements = {};
-    selectedItem = null;
-    activeSlot = null;
-    tested = false;
-    var m = mission();
-    sliderValues = {};
-    m.sliders.forEach(function (s) { sliderValues[s.id] = s.val; });
-
-    var sm = siteMission();
-    el.badge.hidden = false;
-    el.badge.innerHTML = '<span class="bn-niveau">' + esc(m.level) + '</span> ' + esc(m.title);
-
-    el.situation.textContent = sm ? sm.description : m.desc;
-    el.desc.textContent = m.desc;
-    el.infos.innerHTML = m.infos.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-
-    if (el.mission) el.mission.value = cle;
-
-    rendreChaines();
-    rendreBanque();
-    rendreCurseurs();
-    majSimulation(false);
-    majFiche(sm, m);
-    bandeau('', 'info');
-    if (sm && sm.id) {
-      try { history.replaceState(null, '', '?mission=' + sm.id); } catch (e) {}
-    }
-  }
-
-  function majFiche(sm, m) {
-    var f = document.getElementById('fiche-rendu');
-    if (!f) return;
-    f.querySelector('h2').textContent = '📝 Travail à rendre — ' + (sm ? sm.titre : m.title);
-    f.querySelector('.fr-situation').innerHTML = '<strong>Situation / problématique :</strong><br>' +
-      esc(sm ? sm.description : m.desc);
-    var sch = document.getElementById('fr-schema');
-    if (sch) sch.textContent = window.ETAT_SCHEMA ? window.ETAT_SCHEMA() : '(schéma non renseigné)';
-  }
-
-  /* ---------- sélecteur ---------- */
-  function construireSelecteur() {
-    var groupes = { '5e': [], '4e': [], '3e': [] };
-    SITE.forEach(function (x) {
-      if (String(x.categorie || '').indexOf('Chaînes') !== 0) return;
-      var cle = x.niveau + '-' + x.slug_source;
-      if (!DATA[cle]) return;
-      groupes[x.niveau].push({ cle: cle, id: x.id, titre: x.titre });
-    });
-    el.mission.innerHTML = '';
-    ['5e', '4e', '3e'].forEach(function (niv) {
-      if (!groupes[niv].length) return;
-      var g = document.createElement('optgroup');
-      g.label = 'Classe de ' + niv;
-      groupes[niv].sort(function (a, b) { return a.id - b.id; }).forEach(function (o) {
-        var opt = document.createElement('option');
-        opt.value = o.cle;
-        opt.textContent = o.titre;
-        g.appendChild(opt);
-      });
-      el.mission.appendChild(g);
-    });
-  }
-
-  /* ---------- ETAT_SCHEMA (jamais de sortie anticipée) ---------- */
-  window.ETAT_SCHEMA = function () {
-    var m = mission();
-    var lignes = [];
-    if (!m) { return '(mission non chargée)'; }
-    lignes.push('MISSION : ' + m.title + '  (' + m.level + ')');
-    lignes.push('');
-    lignes.push('CHAÎNE D\'INFORMATION');
-    if (!m.infoBlocks.length) {
-      lignes.push('  (cette mission n\'utilise qu\'une chaîne d\'énergie)');
-    } else {
-      m.infoBlocks.forEach(function (b) {
-        if (b.type === 'io') {
-          lignes.push('  [' + b.slotId + '] ' + sansBalises(b.title) + ' : ' + (placements[b.slotId] || (b.fixed ? sansBalises(b.fixed) : '(vide)')));
-        } else if (b.type === 'arrow') {
-          lignes.push('      ↓ ' + (placements[b.slotId] || (b.fixed ? sansBalises(b.fixed) : '(vide)')));
-        } else {
-          lignes.push('  [' + b.slotId + '] ' + sansBalises(b.verb) + ' — ' + sansBalises(b.role) + ' : ' + (placements[b.slotId] || '(vide)'));
-        }
-      });
-    }
-    lignes.push('');
-    lignes.push('CHAÎNE D\'ÉNERGIE');
-    m.energieBlocks.forEach(function (b) {
-      if (b.type === 'io') {
-        lignes.push('  [' + b.slotId + '] ' + sansBalises(b.title) + ' : ' + (placements[b.slotId] || (b.fixed ? sansBalises(b.fixed) : '(vide)')));
-      } else if (b.type === 'arrow') {
-        lignes.push('      ↓ ' + (placements[b.slotId] || (b.fixed ? sansBalises(b.fixed) : '(vide)')));
-      } else {
-        lignes.push('  [' + b.slotId + '] ' + sansBalises(b.verb) + ' — ' + sansBalises(b.role) + ' : ' + (placements[b.slotId] || '(vide)'));
-      }
-    });
-    lignes.push('');
-    lignes.push('CONDITIONS DE SIMULATION');
-    m.sliders.forEach(function (s) {
-      lignes.push('  ' + s.label + ' : ' + fmtFr(sliderValues[s.id]) + ' ' + (s.unit || ''));
-    });
-    lignes.push('');
-    lignes.push('ÉTAT DU SYSTÈME : ' + sansBalises(dernierEtat));
-    if (dernierDesc) lignes.push('  ' + fmtFr(dernierDesc));
-    lignes.push('');
-    lignes.push('APPAREILS DE MESURE');
-    if (!dernierMeters.length) {
-      lignes.push('  (système hors tension : aucune mesure)');
-    } else {
-      dernierMeters.forEach(function (mt) {
-        lignes.push('  ' + sansBalises(mt.label) + ' : ' + fmtFr(mt.value) + '  (' + fmtFr(mt.sub) + ')');
-      });
-    }
-    return lignes.join('\n');
-  };
-
-  /* ---------- fiche à rendre ---------- */
-  (function () {
-    var sm = idDemande ? SITE.filter(function (x) { return x.id === idDemande; })[0] : null;
-    Rendu.installer({
-      id: sm ? sm.id : '',
-      titre: sm ? sm.titre : 'Atelier Chaînes de fonctionnement',
-      description: sm ? sm.description : 'Complétez le synoptique de la chaîne, testez et relevez les mesures.',
-      niveau: sm ? sm.niveau : '',
-      categorie: sm ? sm.categorie : 'Chaînes d\'énergie et d\'information'
-    });
-  })();
-
-  /* ---------- couleurs des familles ---------- */
-  Couleurs.surveiller({
-    banque: '#bank-composants .piece, #bank-flux .piece',
-    cible: '.bn-slot',
-    racine: '#bank-composants, #bank-flux, #flow-info, #flow-energie',
-    idBanque: 'piece',
-    idCible: 'rempli',
-    famille: function (node) {
-      /* La couleur de famille n'apparaît que dans la réserve : une case du
-         synoptique ne doit pas trahir la réponse attendue. */
-      return node.classList.contains('piece')
-        ? Couleurs.dans(node.dataset.piece || node.textContent)
-        : null;
-    }
-  });
-
-  /* ---------- glisser-déposer ---------- */
-  var dragHelper = Atelier.drag({
-    source: '#bank-composants .piece, #bank-flux .piece',
-    target: '.bn-slot',
-    onDrop: function (src, dst) {
-      placer(dst.dataset.slot, src.dataset.piece);
-      Atelier.toast('« ' + src.dataset.piece + ' » placé au repère ' + dst.dataset.slot + '.');
-    }
-  });
-
-  /* ---------- clics (repli accessible du glisser-déposer) ---------- */
-  document.addEventListener('click', function (e) {
-    if (window.Atelier && Atelier.justDragged()) return;
-
-    var piece = e.target.closest ? e.target.closest('.piece') : null;
-    if (piece) {
-      var valeur = piece.dataset.piece;
-      if (activeSlot) { placer(activeSlot, valeur); return; }
-      selectedItem = (selectedItem === valeur) ? null : valeur;
-      rendreBanque();
-      if (selectedItem) {
-        bandeau('Élément sélectionné : « ' + selectedItem + ' ». Cliquez maintenant la case repérée où l\'installer.', 'info');
-      } else {
-        bandeau('', 'info');
-      }
-      return;
-    }
-
-    var slot = e.target.closest ? e.target.closest('.bn-slot') : null;
-    if (slot) {
-      var id = slot.dataset.slot;
-      if (selectedItem) { placer(id, selectedItem); return; }
-      if (placements[id]) { vider(id); return; }
-      activeSlot = (activeSlot === id) ? null : id;
-      rendreChaines();
-      bandeau(activeSlot ? 'Case ' + activeSlot + ' sélectionnée : cliquez un élément de la réserve pour l\'y placer.' : '', 'info');
-    }
-  });
-
-  /* ---------- boutons ---------- */
-  el.mission.addEventListener('change', function () {
-    var cible = SITE.filter(function (x) { return x.niveau + '-' + x.slug_source === el.mission.value; })[0];
-    if (window.ProfAuth && cible && !ProfAuth.missionDeverrouillee(cible.id)) {
-      location.href = 'chaines.html?mission=' + cible.id;
-      return;
-    }
-    charger(el.mission.value);
-  });
-  document.getElementById('tester').addEventListener('click', tester);
-  document.getElementById('effacer').addEventListener('click', effacer);
-  document.getElementById('corriger').addEventListener('click', corriger);
-
-  /* ---------- démarrage ---------- */
-  construireSelecteur();
-
-  var cleDepart = idDemande ? cleDe(idDemande) : null;
-  if (window.ProfAuth && idDemande) {
-    var mCible = SITE.filter(function (x) { return x.id === idDemande; })[0];
-    if (ProfAuth.gateMission(idDemande, mCible ? mCible.titre : ('Mission n° ' + idDemande))) return;
-  }
-  if (cleDepart && DATA[cleDepart]) {
-    charger(cleDepart);
-    el.mission.disabled = true;
-    el.aideMission.textContent = 'Mission imposée par le lien : « ' + mission().title + ' ». Ouvrez la page sans paramètre pour choisir une autre mission.';
-  } else {
-    charger(el.mission.value);
-    if (idDemande) {
-      el.aideMission.textContent = 'La mission n° ' + idDemande + ' ne fait pas partie de l\'atelier Chaînes : choisissez une mission ci-dessus.';
-    }
-  }
-
-  ProfAuth.proteger(document.getElementById('corriger'), 'chaines');
+ el.tester.onclick=tester;
+ el.effacer.onclick=function(){placements={};tested=false;rendreChaines();rendreBanque();bandeau('','info');majSimulation(false);};
+ el.corriger.onclick=function(){var m=mission();tousLesSlots(m).forEach(function(b){placements[b.slotId]=b.correct;});
+  rendreChaines();rendreBanque();bandeau('Correction affichée : '+tousLesSlots(m).length+' réponses.','info');majSimulation(false);
+  if(window.Atelier)Atelier.toast('Correction chargée.');};
+ reinitialiser();
+ Rendu.installer({id:idDemande,titre:(mission()||{}).title||'',description:(mission()||{}).desc||''});
+ ProfAuth.proteger(el.corriger,'chaines');
 })();
 </script>
 </body>

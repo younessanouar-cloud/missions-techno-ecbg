@@ -1,0 +1,69 @@
+/* Atelier Chaînes — version « simple d'utilisation » (07/12/2026, Centre ECBG)
+ * Les données officielles (chaines_officielles.js) ne changent pas : on rend
+ * seulement la manipulation plus directe. Une case = un menu déroulant, pas
+ * de sélection croisée réserve → case obligatoire.
+ */
+.cn-wrap{max-width:1240px;margin:0 auto}
+.cn-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:14px;align-items:start}
+.cn-cols>section{min-width:0;max-width:100%}
+@media(max-width:900px){.cn-cols{grid-template-columns:minmax(0,1fr)}}
+.cn-intro{display:flex;gap:12px;align-items:flex-start;background:#EDF3FF;border:1px solid #C9D9F5;border-radius:12px;padding:12px 15px;margin:0 0 14px;font-size:13px;color:#274A85}
+.cn-intro b{color:#163A75}.cn-intro ol{margin:6px 0 0;padding-left:20px}
+
+.cn-objectif{background:linear-gradient(135deg,#0A1628,#12325E);color:#EAF2FF;border-radius:12px;padding:13px 16px;margin-bottom:10px}
+.cn-objectif .lab{font-size:11px;font-weight:900;letter-spacing:1px;color:#2DD4BF;text-transform:uppercase}
+.cn-objectif .texte{font-size:15px;font-weight:800;margin-top:5px;line-height:1.35}
+.cn-info-list{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.6;color:#33455C}
+.cn-info-list li{margin:4px 0}
+
+.cn-progression{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+.cn-progression .barre{flex:1;height:9px;background:#E6ECF6;border-radius:999px;overflow:hidden}
+.cn-progression .barre i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2DD4BF,#2563EB);border-radius:999px;transition:width .25s}
+.cn-progression .txt{font-size:12px;font-weight:900;color:#1A237E;white-space:nowrap}
+
+.cn-chaine{border:1px solid #DCE3EC;border-radius:12px;padding:11px;margin:10px 0;background:#FBFCFF}
+.cn-chaine.info{border-left:5px solid #5CBFEB}
+.cn-chaine.energie{border-left:5px solid #F59E0B}
+.cn-chaine>header{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.cn-chaine>header b{font-size:13.5px;color:#1A237E}
+.cn-chaine>header span{font-size:11.5px;color:#5B6B80}
+.cn-rangee{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap}
+.cn-maillon{flex:1 1 128px;min-width:118px;max-width:180px;background:#fff;border:1px solid #DCE3EC;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.cn-maillon.io{background:#F7F9FD;border-style:dashed}
+.cn-verbe{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#1A237E}
+.cn-chaine.info .cn-verbe{color:#1B7FA8}
+.cn-chaine.energie .cn-verbe{color:#A16207}
+.cn-role{font-size:11px;line-height:1.3;color:#5B6B80;min-height:28px}
+.cn-case{width:100%;border:1px solid #C9D9F5;border-radius:8px;padding:6px 7px;font-size:12px;font-weight:800;color:#1A237E;background:#fff;min-height:42px}
+.cn-case:focus{outline:3px solid rgba(37,99,235,.25);outline-offset:1px}
+.cn-case.ok{border-color:#0E9F6E;background:#E7F8F1;color:#0A6B4A}
+.cn-case.ko{border-color:#DC2626;background:#FDECEC;color:#991B1B}
+.cn-fixe{font-size:11px;font-weight:700;color:#274A85;background:#EDF3FF;border-radius:8px;padding:7px;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;line-height:1.25}
+.cn-fleche{display:flex;align-items:center;color:#2563EB;font-weight:900;font-size:18px;padding:0 1px}
+.cn-ligne-out{width:100%;text-align:center;font-size:11px;color:#5B6B80;margin-top:6px}
+.cn-indice{border:0;background:#EDF3FF;color:#274A85;border-radius:50%;width:20px;height:20px;font-size:11px;font-weight:900;cursor:pointer;padding:0}
+.cn-indice:hover{background:#D9E5FA}
+
+.cn-banque{display:flex;gap:6px;flex-wrap:wrap}
+.cn-piece{border:1px solid #CBD8EA;background:#fff;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;color:#33455C;cursor:grab}
+.cn-piece.utilise{opacity:.45;cursor:default;text-decoration:line-through}
+.cn-piece.select{border-color:#2DD4BF;box-shadow:0 0 0 3px rgba(45,212,191,.4)}
+
+.cn-reglage{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:7px 0}
+.cn-reglage label{font-size:12px;font-weight:700;color:#42526B;flex:1 1 210px;margin:0}
+.cn-reglage input[type=range]{flex:1 1 150px}
+.cn-reglage .val{font-weight:900;color:#1A237E;min-width:66px;text-align:right}
+.cn-etat{border-radius:11px;padding:10px 13px;font-weight:800;font-size:13px;margin:7px 0;border:1px solid transparent;line-height:1.4}
+.cn-etat.on{background:#E7F8F1;border-color:#9EE6C8;color:#0A6B4A}
+.cn-etat.off{background:#F1F4F9;border-color:#DCE3EC;color:#5B6B80}
+.cn-instruments{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.cn-instrument{background:#fff;border:1px solid #DCE3EC;border-left:4px solid #2563EB;border-radius:10px;padding:8px 10px}
+.cn-instrument .lab{font-size:10px;font-weight:900;color:#5B6B80;text-transform:uppercase}
+.cn-instrument .val{font-size:17px;font-weight:900;color:#0A1628}
+.cn-instrument .sub{font-size:11px;color:#5B6B80;line-height:1.35}
+.cn-verdict{border-radius:9px;padding:9px 12px;font-weight:800;font-size:13px;margin-top:10px;line-height:1.5}
+.cn-verdict.ok{background:#E7F8F1;color:#0A6B4A;border:1px solid #A7E4CC}
+.cn-verdict.ko{background:#FFF1F0;color:#9A241A;border:1px solid #F3C4BE}
+.cn-verdict.info{background:#EDF3FF;color:#274A85;border:1px solid #C9D9F5}
+.cn-indice-panel{background:#FFF9E6;border:1px solid #F5D97A;border-radius:9px;padding:8px 11px;font-size:12px;color:#7A4A00;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.cn-progression .barre i{transition:none}}
