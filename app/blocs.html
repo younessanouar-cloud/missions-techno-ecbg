@@ -196,10 +196,28 @@
   });
   return el;
  }
+  function invalider(){
+    var v=$('verdict');
+    if(v&&!v.hidden&&v.textContent)v.textContent='✏️ Programme modifié — relancez la vérification.';
+  }
+  function controleStructure(){
+    function comptage(list){var c={};
+      (list||[]).forEach(function(n){if(!n)return;
+        c[n.id]=(c[n.id]||0)+1;
+        var merge=function(d){Object.keys(d).forEach(function(id){c[id]=(c[id]||0)+d[id];});};
+        ['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k]))merge(comptage(n[k]));});
+        if(n.part)merge(comptage([n.part]));
+        if(n.test)merge(comptage([n.test]));
+      });return c;}
+    var a=comptage(prog),b=comptage(ref.arbre),manquants=[];
+    Object.keys(b).forEach(function(id){if((a[id]||0)<b[id])manquants.push(def(id).t+(b[id]>1?' ×'+b[id]:''));});
+    if((ref.arbre[0]||{}).kind==='event'&&(!prog[0]||prog[0].id!==ref.arbre[0].id))manquants.unshift('bloc déclencheur en première position');
+    return{ok:manquants.length===0,manquants:manquants};
+  }
  function poser(n){
   var s=slots[actif]||slots.racine;
   if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;
-  rendre();if(window.Atelier)Atelier.marquerEtapes('.etape',1,true);
+  rendre();invalider();if(window.Atelier)Atelier.marquerEtapes('.etape',1,true);
  }
  function retirer(uid){
   function walk(l){for(var i=0;i<l.length;i++){var n=l[i];
@@ -207,7 +225,7 @@
    var found=false;['corps','alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k])&&walk(n[k]))found=true;});
    if(n.part&&walk([n.part]))found=true;if(n.test&&walk([n.test]))found=true;
    if(found)return true;}return false;}
-  walk(prog);rendre();
+  walk(prog);rendre();invalider();
  }
  function trouver(uid){var res=null;function walk(l,p,k){l.forEach(function(n,i){
   if(!n)return;if(n.uid===uid){res={list:l,index:i,parent:p,key:k};return;}
@@ -224,7 +242,7 @@
   if(cible&&contient(cible,uid))return;
   var n=t.list[t.index];t.list.splice(t.index,1);
   if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;
-  rendre();
+  rendre();invalider();
  }
 
  /* ---------- Rendu ---------- */
@@ -304,10 +322,10 @@
    var uid=el.dataset.uid;
    el.querySelectorAll('[data-k]').forEach(function(inp){inp.onclick=function(ev){ev.stopPropagation();};inp.onchange=function(ev){
      ev.stopPropagation();var t=trouver(uid);if(!t)return;var n=t.list[t.index];if(!n)return;
-     n[this.dataset.k]=this.type==='number'?+this.value:this.value;};});
+     n[this.dataset.k]=this.type==='number'?+this.value:this.value;invalider();};});
   });
   /* les paramètres des blocs C (répéter) */
-  document.querySelectorAll('.sk-c [data-k]').forEach(function(inp){inp.onchange=function(){var el=this.closest('.sk-c');var t=trouver(el.dataset.uid);if(t&&t.list[t.index])t.list[t.index].n=+this.value;};});
+  document.querySelectorAll('.sk-c [data-k]').forEach(function(inp){inp.onchange=function(){var el=this.closest('.sk-c');var t=trouver(el.dataset.uid);if(t&&t.list[t.index]){t.list[t.index].n=+this.value;invalider();}};});
  }
 
  function rendreCapteurs(){
@@ -466,8 +484,7 @@
   if(!prog.length){v.classList.add('ko');v.textContent='❌ Le programme est vide : ajoutez des blocs depuis la palette.';return;}
   var attendu=simuler(ref.arbre,testCap(),testVars()).trace;
   var obtenu=simuler(prog,testCap(),testVars()).trace;
-  var aEvent=JSON.stringify(prog).indexOf('"kind":"event"')>=0;
-  var rEvent=JSON.stringify(ref.arbre).indexOf('"kind":"event"')>=0;
+   var st=controleStructure();
   if(!eq(obtenu,attendu)){
    var n=Math.max(obtenu.length,attendu.length),diff=-1;
    for(var i=0;i<n;i++)if(obtenu[i]!==attendu[i]){diff=i;break;}
@@ -476,16 +493,16 @@
    v.classList.add('ko');v.textContent='❌ '+msg+' Vérifiez les conditions et les actions dans le ventre des blocs.';
    Atelier.toast('Programme incorrect — regardez le journal après exécution.','avert');return;
   }
-  if(rEvent&&!aEvent){v.classList.add('ko');v.textContent='❌ Le résultat est bon, mais il manque le bloc « quand le capteur détecte » : le programme doit être déclenché par la situation.';return;}
+   if(!st.ok){v.classList.add('ko');v.textContent='❌ Il manque : '+st.manquants.join(', ')+'. Replacez ces blocs puis vérifiez.';return;}
   v.classList.add('ok');v.textContent='✅ Programme correct : avec ces capteurs, la maquette réagit exactement comme la mission le demande. '+
    (eq(obtenu,attendu)&&JSON.stringify(prog)!==JSON.stringify(ref.arbre)?'Votre organisation des blocs est différente de la correction, mais elle donne le même résultat : bravo !':'');
   Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Programme validé !');
  }
 
  /* ---------- Câblage ---------- */
- $('retirer').onclick=function(){if(prog.length){prog.pop();rendre();}};
- $('vider').onclick=function(){prog=[];rendre();resetMaquette();$('verdict').hidden=true;};
- $('effacer').onclick=function(){prog=[];rendre();resetMaquette();$('verdict').hidden=true;};
+ $('retirer').onclick=function(){if(prog.length){prog.pop();rendre();invalider();}};
+ $('vider').onclick=function(){prog=[];rendre();invalider();resetMaquette();$('verdict').hidden=true;};
+ $('effacer').onclick=function(){prog=[];rendre();invalider();resetMaquette();$('verdict').hidden=true;};
  $('executer').onclick=executer;
  $('verifier').onclick=verifier;
  $('corriger').onclick=function(){prog=copier(ref.arbre);rendre();$('verdict').hidden=false;$('verdict').className='sk-verdict ok';

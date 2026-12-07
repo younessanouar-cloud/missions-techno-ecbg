@@ -134,24 +134,50 @@
    actif=sid;if(data.src==='palette')poser(neuf(data.id));else if(data.src==='prog')deplacer(data.uid,sid);});
   return el;
  }
+ function invalider(){
+   var vv=$('verdict');
+   if(vv&&!vv.hidden&&vv.textContent)vv.textContent='✏️ Logigramme modifié — relancez les scénarios pour vérifier.';
+   if(window.LOGI_SCENES)rendreScenarios({});
+   $('maquette').classList.remove('actif');
+   $('etat-maquette').textContent='Maquette au repos';
+  }
+ function controleStructure(){
+   function comptage(list){var c={};
+     (list||[]).forEach(function(n){if(!n)return;
+       c[n.id]=(c[n.id]||0)+1;
+       var merge=function(d){Object.keys(d).forEach(function(id){c[id]=(c[id]||0)+d[id];});};
+       ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k]))merge(comptage(n[k]));});
+       if(n.part)merge(comptage([n.part]));
+       if(n.test)merge(comptage([n.test]));
+     });return c;}
+   var a=comptage(prog),b=comptage(ref.arbre),manquants=[];
+   Object.keys(b).forEach(function(id){if((a[id]||0)<b[id])manquants.push(def(id).t+(b[id]>1?' ×'+b[id]:''));});
+   if((ref.arbre[0]||{}).kind==='event'&&(!prog[0]||prog[0].id!==ref.arbre[0].id))
+     manquants.unshift('bloc déclencheur en première position');
+   return{ok:manquants.length===0,manquants:manquants};
+  }
  function poser(n){var s=slots[actif]||slots.racine;
   if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;
-  rendre();if(window.Atelier)Atelier.marquerEtapes('.etape',1,true);}
+  rendre();invalider();if(window.Atelier)Atelier.marquerEtapes('.etape',1,true);}
+
  function retirer(uid){function walk(l){for(var i=0;i<l.length;i++){var n=l[i];if(!n)continue;
-  if(n.uid===uid){l.splice(i,1);return true;}var f=false;
-  ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k])&&walk(n[k]))f=true;});
-  if(n.part&&walk([n.part]))f=true;if(n.test&&walk([n.test]))f=true;if(f)return true;}return false;}walk(prog);rendre();}
+   if(n.uid===uid){l.splice(i,1);return true;}var f=false;
+   ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k])&&walk(n[k]))f=true;});
+   if(n.part&&walk([n.part]))f=true;if(n.test&&walk([n.test]))f=true;if(f)return true;}return false;}
+  walk(prog);rendre();invalider();}
+
  function trouver(uid){var r=null;function walk(l,p,k){l.forEach(function(n,i){if(!n)return;
   if(n.uid===uid){r={list:l,index:i};return;}
   ['alors','sinon','corps','parts'].forEach(function(key){if(Array.isArray(n[key]))walk(n[key],n,key);});
   if(n.part)walk([n.part],n,'part');if(n.test)walk([n.test],n,'test');});}walk(prog,null,null);return r;}
  function deplacer(uid,sid){var t=trouver(uid),s=slots[sid];if(!t||!s)return;
-  function contient(n,c){if(!n)return false;if(n.uid===c)return true;var ok=false;
-   ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k]))n[k].forEach(function(x){if(contient(x,c))ok=true;});});
-   if(n.part&&contient(n.part,c))ok=true;if(n.test&&contient(n.test,c))ok=true;return ok;}
-  var cible=s.cle==null?null:s.container[s.cle];if(cible&&contient(cible,uid))return;
-  var n=t.list[t.index];t.list.splice(t.index,1);
-  if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;rendre();}
+   function contient(n,c){if(!n)return false;if(n.uid===c)return true;var ok=false;
+    ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k]))n[k].forEach(function(x){if(contient(x,c))ok=true;});});
+    if(n.part&&contient(n.part,c))ok=true;if(n.test&&contient(n.test,c))ok=true;return ok;}
+   var cible=s.cle==null?null:s.container[s.cle];if(cible&&contient(cible,uid))return;
+   var n=t.list[t.index];t.list.splice(t.index,1);
+   if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;rendre();invalider();}
+
 
  function champHTML(n,f){var val=n[f.k]==null?'':n[f.k];
   if(f.t==='num')return '<span class="sk-champ">'+(f.l?lg(f.l):'')+'<input type="number" data-k="'+f.k+'" value="'+lg(val)+'"></span>';
@@ -202,7 +228,12 @@
   document.querySelectorAll('[data-down]').forEach(function(b){b.onclick=function(){var t=trouver(this.dataset.down);if(t&&t.index<t.list.length-1){var x=t.list[t.index];t.list[t.index]=t.list[t.index+1];t.list[t.index+1]=x;rendre();}};});
   document.querySelectorAll('.sk-block[data-uid],[data-uid].sk-trou').forEach(function(el){el.addEventListener('dragstart',function(ev){ev.stopPropagation();ev.dataTransfer.setData('text/plain',JSON.stringify({src:'prog',uid:el.dataset.uid}));});});
   document.querySelectorAll('.sk-block[data-uid]').forEach(function(el){var uid=el.dataset.uid;
-   el.querySelectorAll('[data-k]').forEach(function(inp){inp.onclick=function(ev){ev.stopPropagation();};inp.onchange=function(ev){ev.stopPropagation();var t=trouver(uid);if(!t)return;var n=t.list[t.index];if(n)n[this.dataset.k]=this.type==='number'?+this.value:this.value;};});});
+   el.querySelectorAll('[data-k]').forEach(function(inp){
+     inp.onclick=function(ev){ev.stopPropagation();};
+     inp.onchange=function(ev){ev.stopPropagation();var t=trouver(uid);if(!t)return;var n=t.list[t.index];
+       if(n){n[this.dataset.k]=this.type==='number'?+this.value:this.value;invalider();}};
+   });
+  });
  }
 
  function rendreCapteurs(){$('capteurs').innerHTML=ref.capteurs.map(function(k,i){
@@ -259,12 +290,15 @@
   if(window.Atelier)Atelier.toast(ok?'Scénario validé : '+s.action:'Action non déclenchée — vérifiez la condition.','avert');
   Atelier.marquerEtapes('.etape',2,true);return ok;}
  function executerTous(){
-  if(!prog.length){log('Composez d’abord le logigramme.','ko');var vv=$('verdict');vv.hidden=false;vv.className='sk-verdict ko';vv.textContent='❌ Le logigramme est vide : ajoutez des blocs logiques.';return;}
-  $('journal').textContent='Test des scénarios…';var etat={},okTous=true;
-  ref.scenarios.forEach(function(s,i){etat[i]=jouer(i);if(!etat[i])okTous=false;});
-  rendreScenarios(etat);
-  var v=$('verdict');v.hidden=false;v.className='sk-verdict '+(okTous?'ok':'ko');
-  v.textContent=okTous?'✅ Tous les scénarios sont validés par votre logigramme.':'❌ Certains scénarios échouent : regardez le journal.';}
+   if(!prog.length){log('Composez d’abord le logigramme.','ko');var vv=$('verdict');vv.hidden=false;vv.className='sk-verdict ko';vv.textContent='❌ Le logigramme est vide : ajoutez des blocs logiques.';return;}
+   $('journal').textContent='Test des scénarios…';var etat={},okTous=true;
+   ref.scenarios.forEach(function(s,i){etat[i]=jouer(i);if(!etat[i])okTous=false;});
+   rendreScenarios(etat);
+   var st=controleStructure(),okFinal=okTous&&st.ok;
+   var v=$('verdict');v.hidden=false;v.className='sk-verdict '+(okFinal?'ok':'ko');
+   v.textContent=okFinal?'✅ Tous les scénarios sont validés par votre logigramme.':
+     (st.ok?'❌ Certains scénarios échouent : regardez le journal.':'❌ Il manque : '+st.manquants.join(', ')+'. Replacez ces blocs puis relancez les scénarios.');}
+
  function verifier(){executerTous();}
  function reset(){prog=[];$('journal').textContent='Composez le logigramme, puis lancez un scénario.';
   $('verdict').hidden=true;$('verdict').textContent='';$('maquette').classList.remove('actif');$('etat-maquette').textContent='Maquette au repos';
