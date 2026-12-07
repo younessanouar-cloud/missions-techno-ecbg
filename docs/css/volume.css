@@ -1,0 +1,63 @@
+/* Atelier Modélisation Volumique — façon guidée (07/12/2026, Centre ECBG)
+ * Objectif : rendre visible CE QUE fait chaque cote et POURQUOI la pièce est
+ * placée là. On garde le moteur de calcul existant, on change la lisibilité.
+ */
+.vol-wrap{max-width:1240px;margin:0 auto}
+.vol-cols{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);gap:14px;align-items:start}
+.vol-cols>section{min-width:0;max-width:100%}
+@media(max-width:900px){.vol-cols{grid-template-columns:minmax(0,1fr)}}
+
+.vol-intro{display:flex;gap:12px;align-items:flex-start;background:#EDF3FF;border:1px solid #C9D9F5;border-radius:12px;padding:12px 15px;margin:0 0 14px;font-size:13px;color:#274A85}
+.vol-intro b{color:#163A75}.vol-intro ol{margin:6px 0 0;padding-left:20px}
+
+/* Objectif et contradictoires en direct */
+.vol-objectif{background:linear-gradient(135deg,#0A1628,#12325E);color:#EAF2FF;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.vol-objectif .vok{font-size:11px;font-weight:900;letter-spacing:1px;color:#2DD4BF;text-transform:uppercase}
+.vol-objectif .texte{font-size:15px;font-weight:800;margin:6px 0 4px;line-height:1.35}
+.vol-objectif .cible{display:inline-flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.1);border-radius:9px;padding:6px 10px;margin-top:6px;font-size:12px}
+.vol-objectif .cible b{font-size:22px;color:#FFD166}
+.vol-liste{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.vol-item{display:flex;gap:8px;align-items:flex-start;background:#F7F9FD;border:1px solid #E1E8F2;border-radius:9px;padding:7px 9px;font-size:12px;color:#42526B;line-height:1.35}
+.vol-item .ico{flex:0 0 18px;text-align:center;font-weight:900;color:#B42318}
+.vol-item.ok{background:#E7F8F1;border-color:#A7E4CC;color:#0A6B4A}
+.vol-item.ok .ico{color:#0E9F6E}
+.vol-mesures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.vol-mes{background:#F7F9FD;border:1px solid #E1E8F2;border-radius:9px;padding:8px 10px}
+.vol-mes span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#7A8AA1;font-weight:800}
+.vol-mes b{font-size:17px;color:#1A237E;display:block;margin-top:2px}
+.vol-reperes{font-size:11px;color:#5B6B80;line-height:1.7;margin-top:10px;background:#FBFCFF;border:1px dashed #CBD8EA;border-radius:9px;padding:9px 11px}
+.vol-reperes b{color:#1A237E}
+.vol-reperes code{background:#EDF3FF;border-radius:4px;padding:1px 4px;color:#1A237E;font-weight:800}
+
+/* Cartes de pièces */
+.vol-piece{background:#FBFCFF;border:1px solid var(--trait,#DCE3EC);border-radius:11px;padding:10px;margin:8px 0}
+.vol-piece.moins{border-color:#F3C4BE;background:#FFF8F7}
+.vol-piece>header{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.vol-piece>header .nom{font-weight:900;font-size:13px;color:#1A237E;flex:1;min-width:120px}
+.vol-badge{border-radius:999px;padding:3px 8px;font-size:10px;font-weight:900}
+.vol-badge.plus{background:#E1E9FF;color:#1A237E}.vol-badge.moins{background:#FFE1DE;color:#9A241A}
+.vol-badge.forme{background:#F0F3F9;color:#42526B}
+.vol-groupe{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.vol-champ{display:flex;flex-direction:column;gap:2px;min-width:62px}
+.vol-champ label{font-size:10px;font-weight:800;color:#5B6B80;text-transform:uppercase;letter-spacing:.3px}
+.vol-champ input,.vol-champ select{border:1px solid #C9D9F5;border-radius:6px;padding:5px 6px;font-size:12px;font-weight:800;color:#14213A;background:#fff;width:100%}
+.vol-champ select{font-weight:700}
+.vol-soustitre{font-size:10px;font-weight:900;letter-spacing:.7px;color:#7A8AA1;text-transform:uppercase;margin:8px 0 2px}
+.vol-mini{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#5B6B80;margin-left:6px}
+
+/* Vues 3D */
+.vol-vues{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.vol-vue-btn{border:1px solid #CBD8EA;background:#F4F7FD;color:#42526B;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer}
+.vol-vue-btn[aria-pressed="true"]{background:#0A1628;color:#fff;border-color:#0A1628}
+.vol-scene{width:100%;height:330px;background:linear-gradient(#EAF2FF,#F7FBFF);border:1px solid #DCE3EC;border-radius:12px;display:block}
+.vol-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#5B6B80;margin-top:8px}
+.vol-legend i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.vol-legend .plus{background:rgba(37,99,235,.30);border:2px solid #1A237E}
+.vol-legend .moins{background:rgba(239,68,68,.25);border:2px dashed #B91C1C}
+.vol-cote{font-size:11px;font-weight:900;fill:#1A237E}
+.vol-axe{font-size:11px;font-weight:800;fill:#5B6B80}
+.vol-journal{background:#0A1628;color:#D6E4F7;border-radius:10px;padding:10px 13px;font-family:Consolas,monospace;font-size:12px;line-height:1.55;min-height:56px;max-height:140px;overflow:auto;white-space:pre-wrap;margin-top:8px}
+.vol-verdict{border-radius:9px;padding:9px 12px;font-weight:800;font-size:13px;margin-top:10px}
+.vol-verdict.ok{background:#E7F8F1;color:#0A6B4A;border:1px solid #A7E4CC}
+.vol-verdict.ko{background:#FFF1F0;color:#9A241A;border:1px solid #F3C4BE}
+@media(prefers-reduced-motion:reduce){.vol-piece{transition:none}}

@@ -5,39 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Modélisation Volumique — Missions Technologie ECBG</title>
 <link rel="stylesheet" href="css/style.css">
-<style>
-.forme-ligne{display:flex;gap:5px;align-items:center;margin:5px 0;flex-wrap:wrap}
-.forme-ligne input{width:62px;border:1px solid #B8C6DA;border-radius:6px;padding:5px;font-size:11px}
-.forme-ligne select{border:1px solid #B8C6DA;border-radius:6px;padding:5px;font-size:11px}
-.forme-ligne .nom{min-width:120px;font-weight:700;font-size:12px;color:#1A237E}
-.operation-moins{color:#B91C1C;font-weight:900}
-.svg-forme-plus{fill:#2563EB;fill-opacity:.3;stroke:#1A237E;stroke-width:2}
-.svg-forme-moins{fill:#EF4444;fill-opacity:.28;stroke:#B91C1C;stroke-width:2;stroke-dasharray:5 4}
-.objectif{background:#EDF3FF;border-left:4px solid #1A237E;border-radius:9px;padding:10px 12px;color:#274A85;font-size:13px;font-weight:700;margin:8px 0}
-.journal-vol{background:#0A1628;color:#D6E4F7;border-radius:10px;padding:10px 13px;font-family:Consolas,monospace;font-size:12px;min-height:60px;max-height:150px;overflow:auto}
-.vue3d svg{width:100%;height:280px}
-@media(max-width:680px){.forme-ligne .nom{min-width:100%}}
-</style>
+<link rel="stylesheet" href="css/volume.css">
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
  <a class="brand" href="index.html"><img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG"><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
  <nav class="site-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="catalogue.html">Les 83 missions</a><a href="#atelier">Atelier</a><a href="professeur.html">Espace professeur</a></nav>
 </div></header>
-<main class="wrap" id="atelier">
- <h1>🧊 Modélisation volumique — mission</h1>
+<main class="wrap vol-wrap" id="atelier">
+ <h1>🧊 Modélisation volumique — construire pas à pas</h1>
  <p class="consigne" id="mission-info">Ouvrez une mission depuis sa fiche.</p>
- <div class="etapes"><span class="etape active">1. Lire l'objectif</span><span class="etape">2. Coter et placer les formes</span><span class="etape">3. Vérifier</span></div>
- <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Ajoutez les formes de la mission (boîte ou cylindre).</li><li>Réglez L, P, H, X, Y, Z, l'opération (+ matière / − perçage) et l'orientation.</li><li>Comparez le volume total et la cote demandée à l'objectif, puis vérifiez.</li></ol></div></div>
+ <div class="etapes"><span class="etape active">1. Comprendre l’objectif</span><span class="etape">2. Construire les pièces</span><span class="etape">3. Vérifier</span></div>
+ <div class="vol-intro"><span>💡</span><div><b>Comment faire ?</b>
+  <ol>
+   <li>Lisez la <b>consigne</b> : elle dit ce qu’il faut obtenir (une cote, un volume, un assemblage).</li>
+   <li>Ajoutez les <b>pièces</b>. Une pièce = des dimensions + une position + une opération.</li>
+   <li>Regardez la <b>check-list</b> : chaque ✓ apparaît dès que la condition est remplie.</li>
+   <li>Changez de <b>vue</b> (3D, face, dessus) pour vérifier le placement.</li>
+  </ol>
+ </div></div>
 
- <div class="panneau"><h3>Objectif de la mission</h3><div class="objectif" id="objectif"></div>
-  <p id="mission-consigne" style="font-size:12px;color:#5B6B80"></p></div>
- <div class="panneau"><h3>Formes à construire</h3><div id="formes"></div>
-  <div class="btn-row" style="margin-top:10px"><button class="btn sec small" id="ajouter-boite" type="button">＋ Parallélépipède</button><button class="btn sec small" id="ajouter-cylindre" type="button">＋ Cylindre / perçage</button></div></div>
- <div class="panneau"><h3>Vue 3D (projection isométrique simplifiée)</h3><div class="vue3d"><svg id="vue" viewBox="0 0 600 300" aria-label="Vue isométrique des formes"></svg></div>
-  <div class="journal-vol" id="journal" style="margin-top:8px">Modèle prêt.</div></div>
- <div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier la mission</button><button class="btn sec" id="exemple" type="button">👁️ Charger l'exemple (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
- <p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
+ <div class="vol-cols">
+  <section>
+   <div class="panneau"><h3>Objectif de la mission</h3>
+    <div class="vol-objectif" id="objectif"></div>
+    <p id="mission-consigne" style="font-size:12px;color:#5B6B80"></p>
+    <div class="vol-liste" id="checklist"></div>
+   </div>
+   <div class="panneau"><h3>Mesures en direct</h3><div class="vol-mesures" id="mesures"></div>
+    <div class="vol-reperes">
+     <b>Repères pour les cotes</b><br>
+     <code>X</code> : gauche → droite &nbsp; <code>Y</code> : avant → arrière &nbsp; <code>Z</code> : bas → haut<br>
+     <code>＋ matière</code> : on ajoute une pièce &nbsp; <code>− perçage</code> : on retire de la matière<br>
+     <code>debout</code> : la hauteur est verticale &nbsp; <code>couché</code> : la hauteur est horizontale
+    </div>
+   </div>
+  </section>
+  <section>
+   <div class="panneau"><h3>Vue de la pièce</h3>
+    <div class="vol-vues" id="vues">
+     <button class="vol-vue-btn" type="button" data-vue="iso" aria-pressed="true">🧊 Vue 3D</button>
+     <button class="vol-vue-btn" type="button" data-vue="face" aria-pressed="false">⬛ Vue de face</button>
+     <button class="vol-vue-btn" type="button" data-vue="dessus" aria-pressed="false">⬛ Vue de dessus</button>
+    </div>
+    <svg class="vol-scene" id="vue" viewBox="0 0 600 330" aria-label="Vue de la modélisation"></svg>
+    <div class="vol-legend"><span><i class="plus"></i> matière ajoutée</span><span><i class="moins"></i> matière retirée (perçage)</span><span id="vue-aide">Axes : X horizontal, Y profondeur, Z vertical</span></div>
+    <div class="vol-journal" id="journal">Modèle prêt.</div>
+   </div>
+   <div class="panneau"><h3>Pièces à construire</h3><div id="formes"></div>
+    <div class="btn-row" style="margin-top:10px">
+     <button class="btn sec small" id="ajouter-boite" type="button">＋ Boîte (parallélépipède)</button>
+     <button class="btn sec small" id="ajouter-cylindre" type="button">＋ Cylindre / perçage</button>
+    </div>
+   </div>
+   <div class="btn-row">
+    <button class="btn" id="verifier" type="button">✅ Vérifier la mission</button>
+    <button class="btn sec" id="exemple" type="button">👁️ Charger l’exemple (prof)</button>
+    <button class="btn sec" id="effacer" type="button">↺ Effacer</button>
+   </div>
+   <div id="verdict" class="vol-verdict" hidden aria-live="polite"></div>
+  </section>
+ </div>
 </main>
 <button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier volumique · BO n°9 du 29/02/2024<div class="pied-dwyn"><img src="img/dwyn.png" alt="DWYN Solutions"><span>Application développée par <b>DWYN Solutions</b></span></div></footer>
@@ -55,215 +83,187 @@
  'use strict';
  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Volume',info:''};
- if (window.ProfAuth && ProfAuth.gateMission(id, sm.nom)) return;
+ if(window.ProfAuth&&ProfAuth.gateMission(id,sm.nom))return;
  var sc=(window.VOLUME_SCENES||{})[id]||{titre:sm.nom,objectif:{texte:sm.info||'',dimension:'volume',valeur:0,tolerance:1},minFormes:2,formes:[],exemple:''};
- var formes=[], NS='http://www.w3.org/2000/svg';
+ var formes=[],vue='iso',NS='http://www.w3.org/2000/svg';
  var $=function(x){return document.getElementById(x);};
  function lg(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+ /* ---------- Calculs (moteur conservé) ---------- */
  function vol(f){var v=(f.type==='cylindre'?Math.PI*Math.pow(f.l/2,2)*f.h:f.l*f.p*f.h);return f.operation==='-'?-v:v;}
  function total(){return formes.reduce(function(s,f){return s+vol(f);},0);}
  function hauteur(){return formes.reduce(function(m,f){return Math.max(m,(f.z||0)+f.h);},0);}
- function nbPositif(){return formes.filter(function(f){return f.operation!=='-';}).length;}
+ function pos(){return formes.filter(function(f){return f.operation!=='-';});}
+ function neg(){return formes.filter(function(f){return f.operation==='-';});}
+ function prox(a,b,t){return Math.abs(a-b)<=(t==null?0.5:t);}
+ function centre(f,ax){return ax==='x'?f.x+f.l/2:f.y+f.p/2;}
+ function dans(f,g,t){t=t==null?0.5:t;return f.x>=g.x-t&&f.y>=g.y-t&&f.x+f.l<=g.x+g.l+t&&f.y+f.p<=g.y+g.p+t;}
+ function poses(){var p=pos(),out=[];p.forEach(function(a){p.forEach(function(b){if(a===b)return;
+  if(prox(b.z,a.z+a.h,0.6)&&dans(b,a,0.6))out.push([a,b]);});});return out;}
+ function plusGros(liste){var m=null;liste.forEach(function(f){if(!m||f.l*f.p>m.l*m.p)m=f;});return m;}
 
+ var REGLES={
+  'deux-pieces':function(){var p=pos();return{ok:p.length===2,msg:'2 pièces en matière (obtenu '+p.length+')'};},
+  'cale-ronde':function(){var ok=pos().some(function(f){return f.type==='cylindre';});return{ok:ok,msg:'cale ronde (cylindre) '+(ok?'présente':'manquante')};},
+  'poteau-sur-base':function(){var ps=poses();return{ok:ps.length>0,msg:ps.length?'poteau posé sur la base':'poteau non posé sur la base'};},
+  'poteau-centre':function(){var ok=poses().some(function(pr){return prox(centre(pr[1],'x'),centre(pr[0],'x'),0.6)&&prox(centre(pr[1],'y'),centre(pr[0],'y'),0.6);});return{ok:ok,msg:'poteau '+(ok?'centré sur la base':'non centré sur la base')};},
+  'trois-pieces':function(){var p=pos();return{ok:p.length===3,msg:'3 pièces en matière (obtenu '+p.length+')'};},
+  'dossier-couche':function(){var ok=pos().some(function(f){return f.orientation==='couché';});return{ok:ok,msg:'dossier en couche '+(ok?'présent':'manquant')};},
+  'bords-occupes':function(){var p=pos(),socle=plusGros(p);if(!socle)return{ok:false,msg:'socle manquant'};
+   var dessus=p.filter(function(f){return f!==socle&&prox(f.z,socle.z+socle.h,0.6);});
+   var fond=dessus.some(function(f){return prox(f.y,socle.y,0.6);});
+   var avant=dessus.some(function(f){return prox(f.y+f.p,socle.y+socle.p,0.6);});
+   return{ok:fond&&avant,msg:'pièces sur les deux bords (fond '+(fond?'oui':'non')+', avant '+(avant?'oui':'non')+')'};},
+  'disque':function(){var ok=pos().some(function(f){return f.type==='cylindre'&&prox(f.h,2.3,0.1);});return{ok:ok,msg:'disque à 2,3 mm d’épaisseur '+(ok?'ok':'manquant')};},
+  'oeillet':function(){var p=pos(),n=neg(),d=p.filter(function(f){return f.type==='cylindre';})[0];if(!d)return{ok:false,msg:'disque manquant'};
+   var h=n.filter(function(f){return f.type==='cylindre';})[0];if(!h)return{ok:false,msg:'œillet (perçage) manquant'};
+   var ok=prox(centre(h,'x'),centre(d,'x'),0.6)&&prox(centre(h,'y'),centre(d,'y'),0.6);
+   return{ok:ok,msg:'œillet '+(ok?'centré sur le disque':'mal placé')};},
+  'fente-20':function(){var ok=neg().some(function(f){return prox(f.l,20,0.5);});return{ok:ok,msg:'fente de 20 mm '+(ok?'ok':'manquante')};},
+  'trou-equidistant':function(){var p=plusGros(pos()),n=neg();if(!p)return{ok:false,msg:'plaque manquante'};
+   var slot=n.filter(function(f){return f.l>f.p;}).sort(function(a,b){return b.l-a.l;})[0];
+   var trou=n.filter(function(f){return f!==slot;})[0];if(!slot||!trou)return{ok:false,msg:'fente ou trou de vis manquant'};
+   var dFente=Math.abs(trou.y-(slot.y+slot.p)),dBord=Math.abs((p.y+p.p)-(trou.y+trou.p));
+   var ok=Math.abs(dFente-dBord)<=0.6&&dFente>0;
+   return{ok:ok,msg:'trou à '+Math.round(dFente*10)/10+' mm de la fente et '+Math.round(dBord*10)/10+' mm du bord'};},
+  'parois-4':function(){var cap=pos()[0],cav=neg()[0];if(!cap||!cav)return{ok:false,msg:'capot ou cavité manquant'};
+   var g=[cav.x-cap.x,cap.x+cap.l-(cav.x+cav.l),cav.y-cap.y,cap.y+cap.p-(cav.y+cav.p)];
+   var ok=g.every(function(d){return prox(d,4,0.3);});return{ok:ok,msg:'parois '+g.map(function(d){return Math.round(d*10)/10;}).join('/')+' mm (4 attendu)'};},
+  'ouies':function(){var cap=plusGros(pos()),n=neg();if(!cap)return{ok:false,msg:'capot manquant'};
+   var cav=n.slice().sort(function(a,b){return (b.l*b.p*b.h)-(a.l*a.p*a.h);})[0];
+   var ouies=n.filter(function(f){return f!==cav;});
+   var avant=ouies.some(function(f){return prox(f.y,cap.y,0.6);});
+   var arriere=ouies.some(function(f){return prox(f.y+f.p,cap.y+cap.p,0.6);});
+   var centres=ouies.every(function(f){return prox(centre(f,'x'),centre(cap,'x'),1);});
+   var ok=ouies.length>=2&&avant&&arriere&&centres;
+   return{ok:ok,msg:'2 ouïes centrées avant/arrière '+(ok?'ok':'incomplètes')};},
+  'cavite-ouverte-bas':function(){var b=pos()[0],n=neg();if(!b)return{ok:false,msg:'boîtier manquant'};
+   var cav=n.filter(function(f){return prox(f.z,b.z,0.1)&&f.z+f.h<b.z+b.h+0.1;})[0];
+   return{ok:!!cav,msg:cav?'cavité ouverte en bas':'cavité non ouverte en bas'};},
+  'trou-bouton':function(){var b=pos()[0],n=neg();if(!b)return{ok:false,msg:'boîtier manquant'};
+   var t=n.filter(function(f){return f.type==='cylindre'&&f.orientation==='debout'&&dans(f,b,0.5)&&prox(f.z+f.h,b.z+b.h,0.5);})[0];
+   return{ok:!!t,msg:t?'trou du bouton traversant le dessus':'trou du bouton manquant'};},
+  'passe-cable':function(){var b=pos()[0],n=neg();if(!b)return{ok:false,msg:'boîtier manquant'};
+   var t=n.filter(function(f){if(f.type!=='cylindre'||f.orientation!=='couché'||!dans(f,b,0.5))return false;
+    if(f.z<b.z-0.5||f.z+f.h>b.z+b.h+0.5)return false;
+    return prox(f.x,b.x,0.5)||prox(f.x+f.l,b.x+b.l,0.5)||prox(f.y,b.y,0.5)||prox(f.y+f.p,b.y+b.p,0.5);})[0];
+   return{ok:!!t,msg:t?'passe-câble couché dans une paroi':'passe-câble manquant'};},
+  'montant-bord':function(){var ok=poses().some(function(pr){var a=pr[0],b=pr[1];
+   return prox(b.x,a.x,0.5)||prox(b.x+b.l,a.x+a.l,0.5)||prox(b.y,a.y,0.5)||prox(b.y+b.p,a.y+a.p,0.5);});
+   return{ok:ok,msg:'montant sur un bord de l’embase '+(ok?'ok':'manquant')};},
+  'trou-axe':function(){var ps=poses(),n=neg(),ok=false;
+   ps.forEach(function(pr){var b=pr[1];n.forEach(function(f){
+    if(f.type==='cylindre'&&f.orientation==='couché'&&dans(f,b,0.5)&&f.z>=b.z-0.5&&f.z+f.h<=b.z+b.h+0.5)ok=true;});});
+   return{ok:ok,msg:'trou d’axe couché dans le montant '+(ok?'ok':'manquant')};},
+  'fente':function(){var p=pos(),base=plusGros(p),n=neg();if(!base)return{ok:false,msg:'embase manquante'};
+   var ok=n.some(function(f){return f.type==='boite'&&dans(f,base,0.5)&&f.z>=base.z-0.5&&f.z+f.h<=base.z+base.h+0.5&&Math.max(f.l,f.p)>=20;});
+   return{ok:ok,msg:'fente de réglage dans l’embase '+(ok?'ok':'manquante')};}
+ };
+ function evaluerObjectif(){var o=sc.objectif||{},ok=false,detail='';
+  if(o.dimension==='volume'){var v=Math.round(total()*100)/100;ok=Math.abs(v-(o.valeur||0))<=(o.tolerance||0.1);detail='volume '+v+' mm³ (attendu '+(o.valeur||0)+')';}
+  else if(o.dimension==='hauteur'){var h=Math.round(hauteur()*10)/10;ok=Math.abs(h-o.valeur)<=(o.tolerance||5);detail='hauteur '+h+' mm (attendue '+o.valeur+')';}
+  else if(o.dimension==='ecart'){var pi=pos();var e=pi.length>=2?Math.abs((pi[1].x||0)-((pi[0].x||0)+(pi[0].l||0))):0;
+   ok=Math.abs(e-o.valeur)<=(o.tolerance||0.5);detail='écart X '+Math.round(e*10)/10+' mm (attendu '+o.valeur+')';}
+  else if(o.dimension==='epaisseur'){var plus=pos()[0],moins=neg()[0];
+   var ep=plus&&moins?Math.round(((plus.l-moins.l)/2)*10)/10:0;ok=Math.abs(ep-o.valeur)<=(o.tolerance||0.5);detail='épaisseur '+ep+' mm (attendue '+o.valeur+')';}
+  else if(o.dimension==='association'){ok=formes.length>=sc.minFormes;detail=formes.length+' formes associées (minimum '+sc.minFormes+')';}
+  else if(o.dimension==='cavite'||o.dimension==='fente'){ok=formes.length>=sc.minFormes&&neg().length>0;
+   detail=formes.length+' formes (minimum '+sc.minFormes+'), dont '+neg().length+' perçage(s)';}
+  else{ok=formes.length>=sc.minFormes;detail=formes.length+' formes';}
+  return{ok:ok,detail:detail};}
+ function bilans(){return (sc.regles||[]).map(function(nom){var r=REGLES[nom];return r?r():null;}).filter(Boolean);}
+
+ /* ---------- Rendu pédagogique ---------- */
+ function rendreObjectif(){var o=sc.objectif||{};
+  var cible=o.valeur? '<div class="cible"><span>'+lg(o.dimension)+'</span><b>'+lg(o.valeur)+'</b><span>'+(o.dimension==='volume'?'mm³':'mm')+'</span></div>':'';
+  $('objectif').innerHTML='<div class="vok">Objectif</div><div class="texte">'+lg(o.texte||sm.info)+'</div>'+cible;}
+ function rendreChecklist(){var e=evaluerObjectif(),bs=bilans();
+  var items=[{ok:e.ok,msg:e.detail}].concat(bs.map(function(b){return{ok:b.ok,msg:b.msg};}));
+  $('checklist').innerHTML=items.map(function(x){return '<div class="vol-item'+(x.ok?' ok':'')+'"><span class="ico">'+(x.ok?'✓':'○')+'</span><span>'+lg(x.msg)+'</span></div>';}).join('');}
+ function rendreMesures(){$('mesures').innerHTML=
+  '<div class="vol-mes"><span>Volume total</span><b>'+Math.round(total()*100)/100+' mm³</b></div>'+
+  '<div class="vol-mes"><span>Hauteur</span><b>'+Math.round(hauteur()*10)/10+' mm</b></div>'+
+  '<div class="vol-mes"><span>Pièces ajoutées</span><b>'+pos().length+'</b></div>'+
+  '<div class="vol-mes"><span>Perçages</span><b>'+neg().length+'</b></div>';}
  function rendreFormes(){
   $('formes').innerHTML=formes.map(function(f,i){
-    return '<div class="forme-ligne"><span class="nom '+(f.operation==='-'?'operation-moins':'')+'">'+(f.nom||'Forme '+(i+1))+'</span>'+
-      ['l','p','h','x','y','z'].map(function(k){
-        return '<input type="number" step="0.1" value="'+lg(f[k])+'" data-i="'+i+'" data-k="'+k+'" title="'+k+'">';
-      }).join('')+
-      '<select data-i="'+i+'" data-k="operation"><option value="+"'+(f.operation==='+'?' selected':'')+'>＋ matière</option><option value="-"'+(f.operation==='-'?' selected':'')+'>− perçage</option></select>'+
-      '<select data-i="'+i+'" data-k="orientation"><option value="debout"'+(f.orientation==='debout'?' selected':'')+'>debout</option><option value="couché"'+(f.orientation==='couché'?' selected':'')+'>couché</option></select>'+
-      '<button class="seq-btn" data-suppr="'+i+'">×</button></div>';
-  }).join('')||'<p style="color:#5B6B80;font-size:13px">Aucune forme. Ajoutez-en une.</p>';
-  $('formes').querySelectorAll('[data-i]').forEach(function(el){
-    el.onchange=function(){var f=formes[+this.dataset.i];if(!f)return;var k=this.dataset.k;f[k]=(k==='operation'||k==='orientation')?this.value:+this.value;rendreFormes();dessiner();};
-  });
-  $('formes').querySelectorAll('[data-suppr]').forEach(function(el){el.onclick=function(){formes.splice(+this.dataset.suppr,1);rendreFormes();dessiner();};});
+   var moins=f.operation==='-';
+   function champs(liste,titre){
+    return '<div class="vol-soustitre">'+titre+'</div><div class="vol-groupe">'+liste.map(function(c){
+     return '<div class="vol-champ"><label>'+c.t+'</label><input type="number" step="0.1" value="'+lg(f[c.k])+'" data-i="'+i+'" data-k="'+c.k+'" title="'+c.help+'"></div>';}).join('')+'</div>';}
+   return '<div class="vol-piece'+(moins?' moins':'')+'"><header><span class="nom">'+lg(f.nom||'Pièce '+(i+1))+'</span>'+
+    '<span class="vol-badge '+(moins?'moins':'plus')+'">'+(moins?'− perçage':'＋ matière')+'</span>'+
+    '<span class="vol-badge forme">'+(f.type==='cylindre'?'cylindre':'boîte')+'</span>'+
+    '<button class="seq-btn" data-suppr="'+i+'" title="Retirer cette pièce">×</button></header>'+
+    champs([{k:'l',t:'Longueur L',help:'Longueur en mm'},{k:'p',t:'Profondeur P',help:'Profondeur en mm'},{k:'h',t:'Hauteur H',help:'Hauteur en mm'}],'Dimensions (mm)')+
+    champs([{k:'x',t:'X',help:'Position gauche → droite'},{k:'y',t:'Y',help:'Position avant → arrière'},{k:'z',t:'Z',help:'Position bas → haut'}],'Position dans l’espace')+
+    '<div class="vol-groupe"><div class="vol-champ"><label>Opération</label><select data-i="'+i+'" data-k="operation">'+
+      '<option value="+"'+(f.operation!=='-'?' selected':'')+'>＋ Ajouter</option><option value="-"'+(moins?' selected':'')+'>− Retirer</option></select></div>'+
+     '<div class="vol-champ"><label>Orientation</label><select data-i="'+i+'" data-k="orientation">'+
+      '<option value="debout"'+(f.orientation!=='couché'?' selected':'')+'>Debout</option><option value="couché"'+(f.orientation==='couché'?' selected':'')+'>Couché</option></select></div></div></div>';
+  }).join('')||'<p style="color:#5B6B80;font-size:13px">Aucune pièce. Ajoutez-en une avec les boutons ci-dessous.</p>';
+  $('formes').querySelectorAll('[data-i]').forEach(function(el){el.onchange=function(){var f=formes[+this.dataset.i];if(!f)return;
+   var k=this.dataset.k;f[k]=(k==='operation'||k==='orientation')?this.value:+this.value;maj();};});
+  $('formes').querySelectorAll('[data-suppr]').forEach(function(el){el.onclick=function(){formes.splice(+this.dataset.suppr,1);maj();};});
  }
+ function el(nom,attrs,txt){var e=document.createElementNS(NS,nom);Object.keys(attrs||{}).forEach(function(k){e.setAttribute(k,attrs[k]);});
+  if(txt!==undefined)e.textContent=txt;return e;}
  function dessiner(){
-  var svg=$('vue');svg.innerHTML='<line x1="0" y1="270" x2="600" y2="270" stroke="#B8C8DE" stroke-width="2"/><text x="12" y="290" font-size="12" fill="#5B6B80">X →</text><text x="540" y="290" font-size="12" fill="#5B6B80">↑ Z</text>';
-  formes.forEach(function(f,i){
-    var x=70+(f.x||0)*2.2, y=250-(f.y||0)*1-(f.z||0)*1.4-(f.h||0)*0.8;
-    var w=(f.type==='cylindre'?f.l:f.l)*2.2, h=(f.h||0)*1.4, prof=(f.p||0)*0.7;
-    var g=document.createElementNS(NS,'g');
-    g.setAttribute('class','forme-'+(f.operation==='-'?'moins':'plus'));
-    var cls=f.operation==='-'?'svg-forme-moins':'svg-forme-plus';
-    var pts=x+','+y+' '+(x+w)+','+y+' '+(x+w+prof)+','+(y-prof/2)+' '+(x+prof)+','+(y-prof/2);
-    var poly=document.createElementNS(NS,'polygon');poly.setAttribute('points',pts);poly.setAttribute('class',cls);g.appendChild(poly);
-    var rect=document.createElementNS(NS,'rect');rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width',w);rect.setAttribute('height',Math.max(4,h));rect.setAttribute('class',cls);g.appendChild(rect);
-    var txt=document.createElementNS(NS,'text');txt.setAttribute('x',x+4);txt.setAttribute('y',y+Math.max(4,h)-5);txt.setAttribute('font-size','10');txt.setAttribute('fill',f.operation==='-'?'#B91C1C':'#0B3A8C');
-    txt.textContent=f.l+'×'+f.p+'×'+f.h+(f.operation==='-'?' (−)':'');g.appendChild(txt);
-    svg.appendChild(g);
+  var svg=$('vue');svg.innerHTML='';
+  var defs=el('defs');var pat=el('pattern',{id:'trou',width:8,height:8,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+  pat.appendChild(el('line',{x1:0,y1:0,x2:0,y2:8,stroke:'#B91C1C','stroke-width':2}));defs.appendChild(pat);svg.appendChild(defs);
+  /* axes */
+  svg.appendChild(el('line',{x1:56,y1:290,x2:560,y2:290,stroke:'#9DB4D8','stroke-width':2}));
+  svg.appendChild(el('line',{x1:56,y1:290,x2:56,y2:34,stroke:'#9DB4D8','stroke-width':2}));
+  svg.appendChild(el('text',{x:520,y:308,class:'vol-axe'},'X →'));
+  svg.appendChild(el('text',{x:16,y:40,class:'vol-axe'},'↑ Z'));
+  var maxZ=Math.max(40,hauteur()),scale=Math.min(2.1,210/Math.max(80,maxZ));
+  formes.forEach(function(f){
+   var moins=f.operation==='-',cls=moins?'trou':'plus';
+   var L=Math.max(2,f.l)*scale, P=Math.max(2,f.p)*scale*0.55, H=Math.max(3,f.h)*scale;
+   var bx=90+(f.x||0)*scale, by=285-(f.z||0)*scale-H, py=(f.y||0)*scale*0.55;
+   if(vue==='face'){
+    var r=el('rect',{x:bx,y:by,width:L,height:H,fill:moins?'rgba(239,68,68,.18)':'rgba(37,99,235,.28)',stroke:moins?'#B91C1C':'#1A237E','stroke-width':2,'stroke-dasharray':moins?'5 4':''});svg.appendChild(r);
+    svg.appendChild(el('text',{x:bx+4,y:by+Math.min(H,16),'font-size':10,fill:moins?'#B91C1C':'#0B3A8C'},lg(f.nom||'')));
+   }else if(vue==='dessus'){
+    var r2=el('rect',{x:bx,y:60+py,width:L,height:P,fill:moins?'rgba(239,68,68,.18)':'rgba(37,99,235,.28)',stroke:moins?'#B91C1C':'#1A237E','stroke-width':2,'stroke-dasharray':moins?'5 4':''});svg.appendChild(r2);
+    svg.appendChild(el('text',{x:bx+4,y:60+py+Math.min(P,15),'font-size':10,fill:moins?'#B91C1C':'#0B3A8C'},lg(f.nom||'')));
+   }else{
+    var x=bx+py, y=by-py*0.4;
+    svg.appendChild(el('polygon',{points:x+','+y+' '+(x+L)+','+y+' '+(x+L+P)+','+(y-P*0.5)+' '+(x+P)+','+(y-P*0.5),fill:moins?'rgba(239,68,68,.14)':'rgba(37,99,235,.32)',stroke:moins?'#B91C1C':'#1A237E','stroke-width':2,'stroke-dasharray':moins?'5 4':''}));
+    svg.appendChild(el('rect',{x:x,y:y,width:L,height:H,fill:moins?'url(#trou)':'rgba(37,99,235,.20)',stroke:moins?'#B91C1C':'#1A237E','stroke-width':2,'stroke-dasharray':moins?'5 4':''}));
+    svg.appendChild(el('polygon',{points:(x+L)+','+y+' '+(x+L+P)+','+(y-P*0.5)+' '+(x+L+P)+','+(y+H-P*0.5)+' '+(x+L)+','+(y+H),fill:moins?'rgba(239,68,68,.10)':'rgba(37,99,235,.14)',stroke:moins?'#B91C1C':'#1A237E','stroke-width':1.5}));
+   }
   });
+  /* cote de hauteur */
   var o=sc.objectif||{};
-  $('journal').textContent='Volume total : '+Math.round(total()*100)/100+' mm³ · Hauteur totale : '+Math.round(hauteur()*10)/10+' mm · Formes : '+formes.length+' (dont '+nbPositif()+' en matière)';
+  if(o.dimension==='hauteur'){var hx=548,hy=285-Math.min(40,hauteur())*scale;
+   svg.appendChild(el('line',{x1:hx,y1:285,x2:hx,y2:hy,stroke:'#F59E0B','stroke-width':2}));
+   svg.appendChild(el('text',{x:hx-4,y:(285+hy)/2,class:'vol-cote','text-anchor':'end'},Math.round(hauteur()*10)/10+' mm'));}
  }
- function ajouter(type){
-  formes.push({type:type,l:type==='cylindre'?40:60,p:type==='cylindre'?40:40,h:type==='cylindre'?2.3:12,x:10,y:10,z:0,operation:'+',orientation:'debout',nom:type==='cylindre'?'Cylindre':'Parallélépipède'});
-  rendreFormes();dessiner();Atelier.marquerEtapes('.etape',1,true);
- }
-  function pos(){return formes.filter(function(f){return f.operation!=='-';});}
-  function neg(){return formes.filter(function(f){return f.operation==='-';});}
-  function prox(a,b,t){return Math.abs(a-b)<=(t==null?0.5:t);}
-  function centre(f,ax){return ax==='x'?f.x+f.l/2:f.y+f.p/2;}
-  function dans(f,g,t){t=t==null?0.5:t;return f.x>=g.x-t&&f.y>=g.y-t&&f.x+f.l<=g.x+g.l+t&&f.y+f.p<=g.y+g.p+t;}
-  function poses(){
-    var p=pos(),out=[];
-    p.forEach(function(a){p.forEach(function(b){
-      if(a===b)return;
-      if(prox(b.z,a.z+a.h,0.6)&&dans(b,a,0.6))out.push([a,b]);
-    });});
-    return out;
-  }
-  function plusGros(liste){var m=null;liste.forEach(function(f){if(!m||f.l*f.p>m.l*m.p)m=f;});return m;}
-  var REGLES={
-    'deux-pieces':function(){var p=pos();return{ok:p.length===2,msg:'2 pièces en matière (obtenu '+p.length+')'};},
-    'cale-ronde':function(){var ok=pos().some(function(f){return f.type==='cylindre';});return{ok:ok,msg:'cale ronde (cylindre) '+(ok?'présente':'manquante')};},
-    'poteau-sur-base':function(){var ps=poses();return{ok:ps.length>0,msg:ps.length?'poteau posé sur la base':'poteau non posé sur la base'};},
-    'poteau-centre':function(){var ok=poses().some(function(pr){return prox(centre(pr[1],'x'),centre(pr[0],'x'),0.6)&&prox(centre(pr[1],'y'),centre(pr[0],'y'),0.6);});return{ok:ok,msg:'poteau '+(ok?'centré sur la base':'non centré sur la base')};},
-    'trois-pieces':function(){var p=pos();return{ok:p.length===3,msg:'3 pièces en matière (obtenu '+p.length+')'};},
-    'dossier-couche':function(){var ok=pos().some(function(f){return f.orientation==='couché';});return{ok:ok,msg:'dossier en couche '+(ok?'présent':'manquant')};},
-    'bords-occupes':function(){
-      var p=pos(),socle=plusGros(p);
-      if(!socle)return{ok:false,msg:'socle manquant'};
-      var dessus=p.filter(function(f){return f!==socle&&prox(f.z,socle.z+socle.h,0.6);});
-      var fond=dessus.some(function(f){return prox(f.y,socle.y,0.6);});
-      var avant=dessus.some(function(f){return prox(f.y+f.p,socle.y+socle.p,0.6);});
-      return{ok:fond&&avant,msg:'pièces sur les deux bords (fond '+(fond?'oui':'non')+', avant '+(avant?'oui':'non')+')'};
-    },
-    'disque':function(){var ok=pos().some(function(f){return f.type==='cylindre'&&prox(f.h,2.3,0.1);});return{ok:ok,msg:'disque à 2,3 mm d’épaisseur '+(ok?'ok':'manquant')};},
-    'oeillet':function(){
-      var p=pos(),n=neg(),d=p.filter(function(f){return f.type==='cylindre';})[0];
-      if(!d)return{ok:false,msg:'disque manquant'};
-      var h=n.filter(function(f){return f.type==='cylindre';})[0];
-      if(!h)return{ok:false,msg:'œillet (perçage) manquant'};
-      var ok=prox(centre(h,'x'),centre(d,'x'),0.6)&&prox(centre(h,'y'),centre(d,'y'),0.6);
-      return{ok:ok,msg:'œillet '+(ok?'centré sur le disque':'mal placé')};
-    },
-    'fente-20':function(){var ok=neg().some(function(f){return prox(f.l,20,0.5);});return{ok:ok,msg:'fente de 20 mm '+(ok?'ok':'manquante')};},
-    'trou-equidistant':function(){
-      var p=plusGros(pos()),n=neg();
-      if(!p)return{ok:false,msg:'plaque manquante'};
-      var slot=n.filter(function(f){return f.l>f.p;}).sort(function(a,b){return b.l-a.l;})[0];
-      var trou=n.filter(function(f){return f!==slot;})[0];
-      if(!slot||!trou)return{ok:false,msg:'fente ou trou de vis manquant'};
-      var dFente=Math.abs(trou.y-(slot.y+slot.p));
-      var dBord=Math.abs((p.y+p.p)-(trou.y+trou.p));
-      var ok=Math.abs(dFente-dBord)<=0.6&&dFente>0;
-      return{ok:ok,msg:'trou à '+Math.round(dFente*10)/10+' mm de la fente et '+Math.round(dBord*10)/10+' mm du bord'};
-    },
-    'parois-4':function(){
-      var cap=pos()[0],cav=neg()[0];
-      if(!cap||!cav)return{ok:false,msg:'capot ou cavité manquant'};
-      var g=[cav.x-cap.x,cap.x+cap.l-(cav.x+cav.l),cav.y-cap.y,cap.y+cap.p-(cav.y+cav.p)];
-      var ok=g.every(function(d){return prox(d,4,0.3);});
-      return{ok:ok,msg:'parois '+g.map(function(d){return Math.round(d*10)/10;}).join('/')+' mm (4 attendu)'};
-    },
-    'ouies':function(){
-      var cap=plusGros(pos()),n=neg();
-      if(!cap)return{ok:false,msg:'capot manquant'};
-      var cav=n.slice().sort(function(a,b){return (b.l*b.p*b.h)-(a.l*a.p*a.h);})[0];
-      var ouies=n.filter(function(f){return f!==cav;});
-      var avant=ouies.some(function(f){return prox(f.y,cap.y,0.6);});
-      var arriere=ouies.some(function(f){return prox(f.y+f.p,cap.y+cap.p,0.6);});
-      var centres=ouies.every(function(f){return prox(centre(f,'x'),centre(cap,'x'),1);});
-      var ok=ouies.length>=2&&avant&&arriere&&centres;
-      return{ok:ok,msg:'2 ouïes centrées avant/arrière '+(ok?'ok':'incomplètes')};
-    },
-    'cavite-ouverte-bas':function(){
-      var b=pos()[0],n=neg();
-      if(!b)return{ok:false,msg:'boîtier manquant'};
-      var cav=n.filter(function(f){return prox(f.z,b.z,0.1)&&f.z+f.h<b.z+b.h+0.1;})[0];
-      return{ok:!!cav,msg:cav?'cavité ouverte en bas':'cavité non ouverte en bas'};
-    },
-    'trou-bouton':function(){
-      var b=pos()[0],n=neg();
-      if(!b)return{ok:false,msg:'boîtier manquant'};
-      var t=n.filter(function(f){return f.type==='cylindre'&&f.orientation==='debout'&&dans(f,b,0.5)&&prox(f.z+f.h,b.z+b.h,0.5);})[0];
-      return{ok:!!t,msg:t?'trou du bouton traversant le dessus':'trou du bouton manquant'};
-    },
-    'passe-cable':function(){
-      var b=pos()[0],n=neg();
-      if(!b)return{ok:false,msg:'boîtier manquant'};
-      var t=n.filter(function(f){
-        if(f.type!=='cylindre'||f.orientation!=='couché'||!dans(f,b,0.5))return false;
-        if(f.z<b.z-0.5||f.z+f.h>b.z+b.h+0.5)return false;
-        return prox(f.x,b.x,0.5)||prox(f.x+f.l,b.x+b.l,0.5)||prox(f.y,b.y,0.5)||prox(f.y+f.p,b.y+b.p,0.5);
-      })[0];
-      return{ok:!!t,msg:t?'passe-câble couché dans une paroi':'passe-câble manquant'};
-    },
-    'montant-bord':function(){
-      var ok=poses().some(function(pr){
-        var a=pr[0],b=pr[1];
-        return prox(b.x,a.x,0.5)||prox(b.x+b.l,a.x+a.l,0.5)||prox(b.y,a.y,0.5)||prox(b.y+b.p,a.y+a.p,0.5);
-      });
-      return{ok:ok,msg:'montant sur un bord de l’embase '+(ok?'ok':'manquant')};
-    },
-    'trou-axe':function(){
-      var ps=poses(),n=neg(),ok=false;
-      ps.forEach(function(pr){
-        var b=pr[1];
-        n.forEach(function(f){
-          if(f.type==='cylindre'&&f.orientation==='couché'&&dans(f,b,0.5)&&f.z>=b.z-0.5&&f.z+f.h<=b.z+b.h+0.5)ok=true;
-        });
-      });
-      return{ok:ok,msg:'trou d’axe couché dans le montant '+(ok?'ok':'manquant')};
-    },
-    'fente':function(){
-      var p=pos(),base=plusGros(p),n=neg();
-      if(!base)return{ok:false,msg:'embase manquante'};
-      var ok=n.some(function(f){return f.type==='boite'&&dans(f,base,0.5)&&f.z>=base.z-0.5&&f.z+f.h<=base.z+base.h+0.5&&Math.max(f.l,f.p)>=20;});
-      return{ok:ok,msg:'fente de réglage dans l’embase '+(ok?'ok':'manquante')};
-    }
-  };
-  function verifier(){
-    var o=sc.objectif||{}, ok=false, detail='';
-    if(o.dimension==='volume'){var v=Math.round(total()*100)/100;ok=Math.abs(v-(o.valeur||0))<=(o.tolerance||0.1);detail='volume '+v+' mm³ (attendu '+(o.valeur||0)+')';}
-    else if(o.dimension==='hauteur'){var h=Math.round(hauteur()*10)/10;ok=Math.abs(h-o.valeur)<=(o.tolerance||5);detail='hauteur '+h+' mm (attendu '+o.valeur+')';}
-    else if(o.dimension==='ecart'){
-      var posi=pos();
-      var e=posi.length>=2?Math.abs((posi[1].x||0)-((posi[0].x||0)+(posi[0].l||0))):0;
-      ok=Math.abs(e-o.valeur)<=(o.tolerance||0.5);detail='écart X '+Math.round(e*10)/10+' mm (attendu '+o.valeur+')';
-    }
-    else if(o.dimension==='epaisseur'){
-      var plus=pos()[0], moins=neg()[0];
-      var ep=plus&&moins?Math.round(((plus.l-moins.l)/2)*10)/10:0;
-      ok=Math.abs(ep-o.valeur)<=(o.tolerance||0.5);detail='épaisseur '+ep+' mm (attendue '+o.valeur+')';
-    }
-    else if(o.dimension==='association'){
-      ok=formes.length>=sc.minFormes;
-      detail=formes.length+' formes associées (minimum '+sc.minFormes+')';
-    }
-    else if(o.dimension==='cavite'||o.dimension==='fente'){
-      ok=formes.length>=sc.minFormes&&formes.some(function(f){return f.operation==='-';})===true;
-      detail=formes.length+' formes, minimum '+sc.minFormes+', dont '+neg().length+' perçage(s)';
-    } else {ok=formes.length>=sc.minFormes;detail=formes.length+' formes';}
-    var bilans=[];
-    (sc.regles||[]).forEach(function(nom){
-      var r=REGLES[nom]; if(!r)return;
-      var b=r(); bilans.push((b.ok?'✓ ':'✗ ')+b.msg);
-      if(!b.ok)ok=false;
-    });
-    $('verdict').textContent=(ok?'✅ ':'❌ ')+detail+(bilans.length?' · '+bilans.join(' · '):'')+' — '+(o.texte||'');
-    if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Mission volumique validée !');}
-    else Atelier.toast('Objectif non atteint : '+detail,'avert');
-  }
- function reset(){formes=[];$('verdict').textContent='';rendreFormes();dessiner();}
- window.ETAT_SCHEMA=function(){
-  return 'Mission : '+sm.nom+'\n'+formes.map(function(f,i){return (i+1)+'. '+(f.nom||'Forme')+' '+f.type+' '+f.l+'×'+f.p+'×'+f.h+' mm — X'+(f.x||0)+' Y'+(f.y||0)+' Z'+(f.z||0)+' ('+(f.operation==='-'?'soustrait':'ajouté')+', '+f.orientation+')';}).join('\n')+
-   '\nVolume total : '+Math.round(total()*100)/100+' mm³ · Hauteur : '+Math.round(hauteur()*10)/10+' mm';
- };
+ function maj(){rendreFormes();dessiner();rendreChecklist();rendreMesures();
+  $('journal').textContent='Volume '+Math.round(total()*100)/100+' mm³ · Hauteur '+Math.round(hauteur()*10)/10+' mm · '+pos().length+' pièce(s) en matière · '+neg().length+' perçage(s)';}
+ function ajouter(type){formes.push({type:type,l:type==='cylindre'?40:60,p:type==='cylindre'?40:40,h:type==='cylindre'?2.3:12,x:10,y:10,z:0,operation:'+',orientation:'debout',nom:type==='cylindre'?'Cylindre':'Boîte'});
+  maj();if(window.Atelier)Atelier.marquerEtapes('.etape',1,true);}
+ function verifier(){var e=evaluerObjectif(),bs=bilans(),ok=e.ok&&bs.every(function(b){return b.ok;});
+  var v=$('verdict');v.hidden=false;v.className='vol-verdict '+(ok?'ok':'ko');
+  v.textContent=(ok?'✅ Mission réussie — ':'❌ Presque ! ')+e.detail+(bs.length?' · '+bs.map(function(b){return (b.ok?'✓ ':'✗ ')+b.msg;}).join(' · '):'')+' — '+(sc.objectif||{}).texte;
+  maj();if(window.Atelier){Atelier.marquerEtapes('.etape',2,true);Atelier.toast(ok?'Mission volumique validée !':'Objectif non atteint : '+e.detail,ok?'ok':'avert');}}
+ function reset(){formes=[];$('verdict').hidden=true;$('verdict').textContent='';maj();}
+
  $('ajouter-boite').onclick=function(){ajouter('boite');};
  $('ajouter-cylindre').onclick=function(){ajouter('cylindre');};
  $('verifier').onclick=verifier;$('effacer').onclick=reset;
- $('exemple').onclick=function(){
-  formes=(sc.formes||[]).map(function(f){return Object.assign({},f);});rendreFormes();dessiner();
-  $('verdict').textContent='Exemple chargé : '+sc.exemple;
- };
- $('objectif').textContent=(sc.objectif||{}).texte||sm.info||'';
- $('mission-consigne').textContent=sm.info||'';
+ $('exemple').onclick=function(){formes=(sc.formes||[]).map(function(f){return Object.assign({},f);});maj();
+  $('verdict').hidden=false;$('verdict').className='vol-verdict ok';$('verdict').textContent='Exemple chargé : '+sc.exemple;};
+ $('vues').querySelectorAll('[data-vue]').forEach(function(b){b.onclick=function(){vue=this.dataset.vue;
+  $('vues').querySelectorAll('[data-vue]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+  $('vue-aide').textContent=vue==='iso'?'Axes : X horizontal, Y profondeur, Z vertical':(vue==='face'?'Vue de face : X horizontal, Z vertical':'Vue de dessus : X horizontal, Y vertical');
+  dessiner();};});
+ window.ETAT_SCHEMA=function(){return 'Mission : '+sm.nom+'\n'+formes.map(function(f,i){return (i+1)+'. '+(f.nom||'Pièce')+' '+f.type+' '+f.l+'×'+f.p+'×'+f.h+' mm — X'+(f.x||0)+' Y'+(f.y||0)+' Z'+(f.z||0)+' ('+(f.operation==='-'?'soustrait':'ajouté')+', '+f.orientation+')';}).join('\n')+
+  '\n'+evaluerObjectif().detail+'\n'+bilans().map(function(b){return (b.ok?'✓ ':'✗ ')+b.msg;}).join('\n');};
+ rendreObjectif();maj();
  $('mission-info').textContent=sm.info||sc.titre;
- rendreFormes();dessiner();
  Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:sm.niveau||'',categorie:sm.categorie||''});
  ProfAuth.proteger($('exemple'),'volume');
 })();
