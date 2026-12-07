@@ -5,41 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier Logigramme — Missions Technologie ECBG</title>
 <link rel="stylesheet" href="css/style.css">
-<style>
-.case-logi{min-height:78px;border:2px dashed #9DB4D8;border-radius:9px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:11px;cursor:pointer;position:relative}
-.case-logi.remplie{border-style:solid;border-color:var(--bleu);background:#EDF3FF;font-weight:700}
-.case-logi .num{position:absolute;top:3px;left:6px;font-size:10px;color:#5B6B80}
-.fleche-logi{align-self:center;color:var(--menthe);font-weight:900;font-size:18px}
-.grille-logi{display:grid;grid-template-columns:repeat(5,minmax(90px,1fr));gap:7px;margin:12px 0}
-.maquette-logi{position:relative;height:210px;border-radius:12px;background:linear-gradient(#DCEAFF,#F3F8FF);border:1px solid var(--trait);overflow:hidden;margin:10px 0;display:grid;place-items:center;font-size:56px;transition:all .4s}
-.maquette-logi .etat{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;font-size:13px;font-weight:800;color:#1A237E;background:rgba(255,255,255,.8);border-radius:8px;padding:5px}
-.maquette-logi.actif{box-shadow:inset 0 0 0 6px rgba(45,212,191,.35)}
-.scenario-btn{border:1px solid #B8C6DA;background:#fff;border-radius:9px;padding:8px 10px;font-size:12px;cursor:pointer;margin:4px}
-.scenario-btn.valide{background:#E7F8F1;border-color:#0E9F6E;color:#0A6B4A;font-weight:800}
-.journal-logi{background:#0A1628;color:#D6E4F7;border-radius:10px;padding:11px 14px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;min-height:70px;max-height:180px;overflow:auto}
-@media(max-width:680px){.grille-logi{grid-template-columns:repeat(2,1fr)}.fleche-logi{display:none}}
-</style>
+<link rel="stylesheet" href="css/logigramme.css">
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
  <a class="brand" href="index.html"><img class="brand-logo" src="img/ecbg-blanc.png" alt="Logo ECBG"><span class="brand-txt"><strong>Missions Technologie</strong><span>Collège ECBG · Cycle 4</span></span></a>
  <nav class="site-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="catalogue.html">Les 83 missions</a><a href="#atelier">Atelier</a><a href="professeur.html">Espace professeur</a></nav>
 </div></header>
-<main class="wrap" id="atelier">
- <h1>🔀 Atelier Logigramme — mission</h1>
+<main class="wrap sk-wrap" id="atelier">
+ <h1>🔀 Atelier Logigramme — blocs logiques</h1>
  <p class="consigne" id="mission-info">Ouvrez une mission depuis sa fiche.</p>
- <div class="etapes"><span class="etape active">1. Lire la situation</span><span class="etape">2. Placer les symboles</span><span class="etape">3. Tester les scénarios</span></div>
- <div class="aide"><span>💡</span><div><strong>Comment faire ?</strong><ol><li>Glissez les symboles de la banque dans les cases dans l'ordre logique.</li><li>Cliquez sur un scénario : le logigramme est évalué et la maquette réagit.</li><li>Corrigez l'ordre jusqu'à ce que tous les scénarios soient validés.</li></ol></div></div>
+ <div class="etapes"><span class="etape active">1. Lire la situation</span><span class="etape">2. Composer le logigramme</span><span class="etape">3. Tester les scénarios</span></div>
+ <div class="sk-intro"><span>💡</span><div><b>Comment faire ?</b>
+  <ol>
+   <li>Repérez les <b>entrées</b> (mesure, variable) et les <b>sorties</b> (actions) de la situation.</li>
+   <li>Glissez les blocs logiques dans l’organigramme (un clic fonctionne aussi).</li>
+   <li>Placez une <b>condition en losange</b> : les actions <b>OUI</b> vont à droite, les actions <b>NON</b> en dessous.</li>
+   <li>Lancez les scénarios : on vérifie le <b>résultat</b>, pas l’ordre exact des blocs.</li>
+  </ol>
+ </div></div>
 
- <div class="panneau"><h3>Symboles disponibles</h3><div class="symboles" id="symboles"></div></div>
- <div class="panneau"><h3 id="titre-grille">Logigramme — 5 cases</h3><div class="grille-logi" id="grille"></div>
-  <div class="btn-row"><button class="btn sec small" id="vider-cases" type="button">🗑️ Vider les cases</button></div></div>
- <div class="panneau"><h3>Scénarios de la mission</h3><div id="scenarios"></div>
-  <div class="maquette-logi" id="maquette"><span id="objet-maquette">🏠</span><span class="etat" id="etat-maquette">Maquette au repos</span></div>
-  <div class="journal-logi" id="journal">Placez les symboles, puis lancez un scénario.</div>
+ <div class="sk-cols">
+  <section>
+   <div class="panneau"><h3>Valeurs d’entrée (capteurs)</h3><div class="sk-capteurs" id="capteurs"></div></div>
+   <div class="panneau"><h3>Blocs logiques</h3>
+    <div class="sk-onglets" id="onglets" role="tablist"></div>
+    <div class="sk-palette" id="palette"></div>
+    <p class="sk-legend"><b>Légende :</b> bleu = mesure · violet = variable/mémoire · rouge = condition · jaune = action.</p>
+   </div>
+  </section>
+  <section>
+   <div class="panneau"><h3>Organigramme de la mission</h3>
+    <div class="lg-org"><div class="sk-slot sk-vide" id="racine" data-slot="racine"></div></div>
+    <div class="btn-row" style="margin-top:10px"><button class="btn sec small" id="retirer" type="button">↩ Retirer le dernier</button><button class="btn sec small" id="vider" type="button">🗑️ Vider</button></div>
+   </div>
+   <div class="panneau"><h3>Scénarios de la mission</h3>
+    <div class="lg-scen" id="scenarios"></div>
+    <div class="maquette-logi" id="maquette"><span id="objet-maquette">🏠</span><span class="etat" id="etat-maquette">Maquette au repos</span></div>
+    <div class="sk-journal" id="journal">Composez le logigramme, puis lancez un scénario.</div>
+   </div>
+   <div class="btn-row">
+    <button class="btn" id="executer" type="button">▶️ Tester tous les scénarios</button>
+    <button class="btn" id="verifier" type="button">✅ Vérifier le logigramme</button>
+    <button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button>
+    <button class="btn sec" id="effacer" type="button">↺ Effacer</button>
+   </div>
+   <div id="verdict" class="sk-verdict" hidden aria-live="polite"></div>
+  </section>
  </div>
- <div class="btn-row"><button class="btn" id="verifier" type="button">✅ Vérifier le logigramme</button><button class="btn sec" id="corriger" type="button">👁️ Correction (prof)</button><button class="btn sec" id="effacer" type="button">↺ Effacer</button></div>
- <p id="verdict" style="font-weight:700;margin-top:12px" aria-live="polite"></p>
 </main>
 <button class="retour-haut" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Atelier logigramme · BO n°9 du 29/02/2024<div class="pied-dwyn"><img src="img/dwyn.png" alt="DWYN Solutions"><span>Application développée par <b>DWYN Solutions</b></span></div></footer>
@@ -49,6 +62,7 @@
 <script src="js/missions_data.js"></script>
 <script src="js/scenes_par_mission.js"></script>
 <script src="js/logigramme_scenes.js"></script>
+<script src="js/logigramme_structures.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/rendu.js"></script>
@@ -57,116 +71,221 @@
  'use strict';
  var id=parseInt(new URLSearchParams(location.search).get('mission'),10);
  var sm=(window.SCENES_MISSION||{})[id]||{nom:'Atelier Logigramme',info:'',symboles:[],attendus:[]};
- if (window.ProfAuth && ProfAuth.gateMission(id, sm.nom)) return;
- var sc=(window.LOGI_SCENES||{})[id]||{maquette:'store',titre:sm.nom,icone:'🔀',scenarios:[],messages:[],fleches:false,cases:5};
- var cases=new Array(nbCases()).fill(''), valides={}, dragHelper=null;
+ if(window.ProfAuth&&ProfAuth.gateMission(id,sm.nom))return;
+ var sc=(window.LOGI_SCENES||{})[id]||{maquette:'store',titre:sm.nom,icone:'🔀',scenarios:[],messages:[]};
+ var ref=(window.LOGI_STRUCTURES||{})[id]||{
+   capteurs:[{id:'entree',nom:'Entrée',valeur:1,unite:'',min:0,max:1}],variables:[],
+   arbre:[{id:'mesure',kind:'event',cap:'entree'},{id:'action',kind:'action',mot:'agir',label:'Agir'}],
+   scenarios:[{input:{entree:1},action:'agir'}]};
  var $=function(x){return document.getElementById(x);};
- function lg(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
- function nbCases(){return (sm.symboles||[]).length||sc.cases||5;}
- function normaliser(t){return String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
- function reinitialiserScenarios(){valides={};rendreScenarios();}
+ var lg=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+ var OPS=[{v:'>=',t:'≥'},{v:'>',t:'>'},{v:'<=',t:'≤'},{v:'<',t:'<'},{v:'==',t:'='}];
+ var CATS=[{id:'entree',t:'Entrées'},{id:'decision',t:'Décisions'},{id:'sortie',t:'Sorties'}];
+ var DEFS={
+  mesure:{t:'quand on mesure',cat:'entree',kind:'event',c:'b-sensor',ch:[{k:'cap',t:'cap',v:null}]},
+  variable:{t:'mémoriser',cat:'entree',kind:'var',c:'b-call',ch:[{k:'name',t:'text',v:'valeur'},{k:'v',t:'num',v:0}]},
+  condition:{t:'SI',cat:'decision',kind:'if',c:'b-control'},
+  comparer:{t:'comparer',cat:'decision',kind:'cond',c:'b-operator',ch:[{k:'cap',t:'cap',v:null},{k:'op',t:'op',v:'>='},{k:'v',t:'num',v:1}]},
+  et:{t:'ET',cat:'decision',kind:'cond',c:'b-operator',parts:2},
+  ou:{t:'OU',cat:'decision',kind:'cond',c:'b-operator',parts:2},
+  non:{t:'NON',cat:'decision',kind:'cond',c:'b-operator',parts:1},
+  action:{t:'action',cat:'sortie',kind:'action',c:'b-motion',ch:[{k:'mot',t:'text',v:'agir'},{k:'label',t:'text',v:'Action'}]}
+ };
+ function def(x){return DEFS[x]||{t:x,cat:'sortie',kind:'action',c:'b-motion'};}
+ function capNom(cid){var k=ref.capteurs.filter(function(x){return x.id===cid;})[0];return k?k.nom:cid;}
 
- function ordreMelange(n){
-  var idx=[],graine=((id||1)*2654435761)%4294967296;
-  function rnd(){graine=(graine*1103515245+12345)%2147483648;return graine/2147483648;}
-  for(var i=0;i<n;i++)idx.push(i);
-  for(var k=n-1;k>0;k--){var t=Math.floor(rnd()*(k+1)),tmp=idx[k];idx[k]=idx[t];idx[t]=tmp;}
-  if(n>1&&idx.every(function(v,i){return v===i;}))idx.push(idx.shift());
-  return idx;
+ /* Tous les blocs utiles à la correction sont proposés dans la palette. */
+ function idsArbre(){var a=[];function walk(l){l.forEach(function(n){if(!n)return;if(a.indexOf(n.id)<0)a.push(n.id);
+  ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k]))walk(n[k]);});if(n.part)walk([n.part]);if(n.test)walk([n.test]);});}walk(ref.arbre);return a;}
+ var PALETTE=idsArbre();
+
+ var uidc=0,slots={},prog=[],actif='racine',catActive='entree',timer=null;
+ function neuf(bid){
+  var d=def(bid),n={uid:'b'+(++uidc),id:bid,kind:d.kind};
+  (d.ch||[]).forEach(function(f){var v=f.v;if(f.t==='cap')v=ref.capteurs.length?ref.capteurs[0].id:'entree';n[f.k]=v;});
+  if(bid==='condition'){n.test=null;n.alors=[];n.sinon=[];}
+  if(d.parts)n.parts=new Array(d.parts).fill(null);
+  if(bid==='non')n.part=null;
+  return n;
  }
- function rendreSymboles(){
-  var ordre=ordreMelange((sm.symboles||[]).length);
-  $('symboles').innerHTML=ordre.map(function(orig){
-    return '<button type="button" class="symbole" data-i="'+orig+'">'+lg((sm.symboles||[])[orig])+'</button>';
-  }).join('');
-  $('symboles').querySelectorAll('.symbole').forEach(function(b){
-    b.onclick=function(){if(window.Atelier&&Atelier.justDragged())return;poser(+this.dataset.i);};
-  });
-  if(dragHelper)dragHelper.refresh();
+ function copier(list){return list.map(function(n){
+  var o={uid:'b'+(++uidc),id:n.id,kind:n.kind};
+  Object.keys(n).forEach(function(k){if(k==='uid')return;
+   if(Array.isArray(n[k]))o[k]=copier(n[k]);
+   else if(n[k]&&typeof n[k]==='object'&&n[k].id)o[k]=copier([n[k]])[0];
+   else o[k]=n[k];});
+  if(o.id==='condition'){if(!o.test)o.test=null;if(!Array.isArray(o.alors))o.alors=[];if(!Array.isArray(o.sinon))o.sinon=[];}
+  if(def(o.id).parts&&!Array.isArray(o.parts))o.parts=new Array(def(o.id).parts).fill(null);
+  if(o.id==='non'&&!o.part)o.part=null;
+  return o;});}
+
+ function slot(container,cle){
+  var sid='s'+(++uidc),el=document.createElement('div');
+  var plein=cle!=null?!!(Array.isArray(container)?container[cle]:container[cle]):(Array.isArray(container)&&container.length>0);
+  el.className='sk-slot'+(plein?'':' sk-vide')+(actif===sid?' sk-actif':'');el.dataset.slot=sid;
+  slots[sid]={container:container,cle:cle};
+  if(cle==null){if(Array.isArray(container)&&container.length)rendreListe(container,el);}
+  else{var deja=container[cle];if(deja)rendreListe([deja],el);}
+  el.addEventListener('click',function(ev){ev.stopPropagation();actif=sid;document.querySelectorAll('.sk-slot').forEach(function(s){s.classList.toggle('sk-actif',s.dataset.slot===actif);});});
+  el.addEventListener('dragover',function(ev){ev.preventDefault();ev.stopPropagation();el.classList.add('sk-survol');});
+  el.addEventListener('dragleave',function(){el.classList.remove('sk-survol');});
+  el.addEventListener('drop',function(ev){ev.preventDefault();ev.stopPropagation();el.classList.remove('sk-survol');
+   var raw=ev.dataTransfer.getData('text/plain');if(!raw)return;var data;try{data=JSON.parse(raw);}catch(e){return;}
+   actif=sid;if(data.src==='palette')poser(neuf(data.id));else if(data.src==='prog')deplacer(data.uid,sid);});
+  return el;
  }
- function poser(i){
-  var j=cases.indexOf('');if(j<0)return;
-  cases[j]=(sm.symboles||[])[i]||'';reinitialiserScenarios();rendreGrille();Atelier.marquerEtapes('.etape',1,true);
- }
- function rendreGrille(){
-  var html='';
-  cases.forEach(function(v,i){
-    if(i&&sc.fleches)html+='<span class="fleche-logi">→</span>';
-    html+='<div class="case-logi'+(v?' remplie':'')+'" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'+lg(v||'Case '+(i+1))+'</div>';
-  });
-  $('grille').innerHTML=html;
-  $('grille').querySelectorAll('.case-logi').forEach(function(c){c.onclick=function(){cases[+this.dataset.i]='';reinitialiserScenarios();rendreGrille();};});
-  if(dragHelper)dragHelper.refresh();
- }
- function rendreScenarios(){
-  $('scenarios').innerHTML=(sc.scenarios||[]).map(function(s,i){
-    return '<button type="button" class="scenario-btn'+(valides[i]?' valide':'')+'" data-i="'+i+'">'+lg(s.nom)+(valides[i]?' ✅':'')+'</button>';
-  }).join('');
-  $('scenarios').querySelectorAll('.scenario-btn').forEach(function(b){b.onclick=function(){jouer(+this.dataset.i);};});
- }
- function jouer(i){
-  var s=sc.scenarios[i];
-  if(!s)return;
-  remettreMaquette();
-  var att=sm.attendus||[];
-  var ordreOK=att.length===cases.length&&cases.every(function(c,k){return c===att[k];});
-  var cible=normaliser(s.action||'');
-  var actionOK=false;
-  if(ordreOK&&cible){
-   for(var k=0;k<cases.length;k++){
-    if(normaliser(cases[k]).indexOf(cible)>=0){actionOK=true;break;}
-   }
+ function poser(n){var s=slots[actif]||slots.racine;
+  if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;
+  rendre();if(window.Atelier)Atelier.marquerEtapes('.etape',1,true);}
+ function retirer(uid){function walk(l){for(var i=0;i<l.length;i++){var n=l[i];if(!n)continue;
+  if(n.uid===uid){l.splice(i,1);return true;}var f=false;
+  ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k])&&walk(n[k]))f=true;});
+  if(n.part&&walk([n.part]))f=true;if(n.test&&walk([n.test]))f=true;if(f)return true;}return false;}walk(prog);rendre();}
+ function trouver(uid){var r=null;function walk(l,p,k){l.forEach(function(n,i){if(!n)return;
+  if(n.uid===uid){r={list:l,index:i};return;}
+  ['alors','sinon','corps','parts'].forEach(function(key){if(Array.isArray(n[key]))walk(n[key],n,key);});
+  if(n.part)walk([n.part],n,'part');if(n.test)walk([n.test],n,'test');});}walk(prog,null,null);return r;}
+ function deplacer(uid,sid){var t=trouver(uid),s=slots[sid];if(!t||!s)return;
+  function contient(n,c){if(!n)return false;if(n.uid===c)return true;var ok=false;
+   ['alors','sinon','corps','parts'].forEach(function(k){if(Array.isArray(n[k]))n[k].forEach(function(x){if(contient(x,c))ok=true;});});
+   if(n.part&&contient(n.part,c))ok=true;if(n.test&&contient(n.test,c))ok=true;return ok;}
+  var cible=s.cle==null?null:s.container[s.cle];if(cible&&contient(cible,uid))return;
+  var n=t.list[t.index];t.list.splice(t.index,1);
+  if(s.cle==null)s.container.push(n);else s.container[s.cle]=n;rendre();}
+
+ function champHTML(n,f){var val=n[f.k]==null?'':n[f.k];
+  if(f.t==='num')return '<span class="sk-champ">'+(f.l?lg(f.l):'')+'<input type="number" data-k="'+f.k+'" value="'+lg(val)+'"></span>';
+  if(f.t==='text')return '<span class="sk-champ"><input type="text" data-k="'+f.k+'" value="'+lg(val)+'" aria-label="'+lg(f.k)+'"></span>';
+  if(f.t==='op')return '<span class="sk-champ"><select data-k="'+f.k+'">'+OPS.map(function(o){return '<option value="'+o.v+'"'+(String(val)===o.v?' selected':'')+'>'+o.t+'</option>';}).join('')+'</select></span>';
+  if(f.t==='cap'){var opts=ref.capteurs.map(function(k){return '<option value="'+lg(k.id)+'"'+(String(val)===k.id?' selected':'')+'>'+lg(k.nom)+'</option>';});
+   ref.variables.forEach(function(v){opts.push('<option value="'+lg(v.nom)+'"'+(String(val)===v.nom?' selected':'')+'>variable '+lg(v.nom)+'</option>');});
+   return '<span class="sk-champ"><select data-k="'+f.k+'">'+opts.join('')+'</select></span>';}
+  return '';}
+ function rendreListe(list,conteneur){list.forEach(function(n){if(!n)return;
+  var ligne=document.createElement('div');ligne.className='sk-ligne';
+  var actions=document.createElement('div');actions.className='sk-actions';
+  actions.innerHTML='<button class="sk-mini" data-up="'+n.uid+'" title="Monter">↑</button><button class="sk-mini" data-down="'+n.uid+'" title="Descendre">↓</button><button class="sk-mini danger" data-del="'+n.uid+'" title="Retirer">×</button>';
+  var corps=document.createElement('div');corps.style.flex='1';corps.style.minWidth='0';
+  var d=def(n.id);
+  if(n.id==='condition'){
+   var c=document.createElement('div');c.className='lg-cond';c.dataset.uid=n.uid;
+   var hd=document.createElement('header');hd.innerHTML='<span>SI</span>';
+   var trou=document.createElement('span');trou.className='sk-trou';trou.dataset.uid=n.uid;trou.appendChild(slot(n,'test'));
+   hd.appendChild(trou);c.appendChild(hd);
+   var co=document.createElement('div');co.className='lg-connecteur';co.textContent='↓';c.appendChild(co);
+   var br=document.createElement('div');br.className='lg-branches';
+   [[n.alors,'oui','OUI — condition vraie'],[n.sinon,'non','NON — condition fausse']].forEach(function(pair){
+    var b=document.createElement('div');b.className='lg-branche '+pair[1];
+    var t=document.createElement('div');t.className='lg-titre';t.textContent=pair[2];b.appendChild(t);
+    b.appendChild(slot(pair[0]));br.appendChild(b);});
+   c.appendChild(br);corps.appendChild(c);
+  }else if(d.kind==='cond'&&d.parts){
+   var bo=document.createElement('div');bo.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
+   bo.innerHTML='<span class="sk-block '+d.c+' bool" data-uid="'+n.uid+'" draggable="true">'+lg(d.t)+'</span>';
+   (n.parts||[]).forEach(function(p,j){var holder=document.createElement('div');holder.style.minWidth='0';holder.appendChild(slot(n.parts,j));bo.appendChild(holder);});
+   corps.appendChild(bo);
+  }else{
+   var ch=(d.ch||[]).map(function(f){return champHTML(n,f);}).join(' ');
+   var el=document.createElement('span');el.className='sk-block '+d.c+' '+(d.kind==='event'?'chapeau ':(d.kind==='cond'?'bool ':'empilable '))+(d.kind==='cond'?'bool':'');
+   el.dataset.uid=n.uid;el.draggable=true;el.innerHTML=lg(d.t)+ch;corps.appendChild(el);
   }
-  var ok=ordreOK&&(!cible||actionOK);
-  var msg=(sc.messages||[])[i]||s.nom;
-  $('journal').innerHTML+='\n'+lg(s.nom)+' → '+(ok?'✅ logigramme correct pour ce scénario':'❌ il manque la mesure, la variable, la condition ou l’action « '+lg(s.action||'')+' »');
-  if(ok){
-   valides[i]=true;
-   $('maquette').classList.add('actif');
-   $('objet-maquette').textContent=sc.icone||'🏠';
-   $('etat-maquette').textContent=msg+' — action : '+s.action;
-   Atelier.toast('Scénario validé : '+s.action,'ok');
-  } else {
-   $('etat-maquette').textContent='Logigramme incomplet — action non déclenchée.';
-   Atelier.toast('Le scénario ne correspond pas au logigramme placé.','avert');
-  }
-  rendreScenarios();Atelier.marquerEtapes('.etape',2,true);
+  ligne.appendChild(actions);ligne.appendChild(corps);conteneur.appendChild(ligne);});}
+ function rendre(){slots={};var racine=$('racine');racine.innerHTML='';racine.className='sk-slot'+(prog.length?'':' sk-vide')+(actif==='racine'?' sk-actif':'');
+  rendreListe(prog,racine);slots.racine={container:prog,cle:null};racine.dataset.slot='racine';
+  racine.onclick=function(ev){if(ev.target!==racine)return;actif='racine';document.querySelectorAll('.sk-slot').forEach(function(s){s.classList.toggle('sk-actif',s.dataset.slot==='racine');});};
+  racine.ondragover=function(ev){ev.preventDefault();racine.classList.add('sk-survol');};
+  racine.ondragleave=function(){racine.classList.remove('sk-survol');};
+  racine.ondrop=function(ev){ev.preventDefault();racine.classList.remove('sk-survol');var raw=ev.dataTransfer.getData('text/plain');if(!raw)return;var data;try{data=JSON.parse(raw);}catch(e){return;}
+   actif='racine';if(data.src==='palette')poser(neuf(data.id));else if(data.src==='prog')deplacer(data.uid,'racine');};
+  document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){retirer(this.dataset.del);};});
+  document.querySelectorAll('[data-up]').forEach(function(b){b.onclick=function(){var t=trouver(this.dataset.up);if(t&&t.index>0){var x=t.list[t.index];t.list[t.index]=t.list[t.index-1];t.list[t.index-1]=x;rendre();}};});
+  document.querySelectorAll('[data-down]').forEach(function(b){b.onclick=function(){var t=trouver(this.dataset.down);if(t&&t.index<t.list.length-1){var x=t.list[t.index];t.list[t.index]=t.list[t.index+1];t.list[t.index+1]=x;rendre();}};});
+  document.querySelectorAll('.sk-block[data-uid],[data-uid].sk-trou').forEach(function(el){el.addEventListener('dragstart',function(ev){ev.stopPropagation();ev.dataTransfer.setData('text/plain',JSON.stringify({src:'prog',uid:el.dataset.uid}));});});
+  document.querySelectorAll('.sk-block[data-uid]').forEach(function(el){var uid=el.dataset.uid;
+   el.querySelectorAll('[data-k]').forEach(function(inp){inp.onclick=function(ev){ev.stopPropagation();};inp.onchange=function(ev){ev.stopPropagation();var t=trouver(uid);if(!t)return;var n=t.list[t.index];if(n)n[this.dataset.k]=this.type==='number'?+this.value:this.value;};});});
  }
- function remettreMaquette(){$('maquette').classList.remove('actif');$('objet-maquette').textContent=sc.icone||'🏠';$('etat-maquette').textContent='Maquette au repos';}
- function log(txt){$('journal').innerHTML+='\n'+lg(txt);$('journal').scrollTop=$('journal').scrollHeight;}
- function verifier(){
-  var ordreOK=(sm.attendus||[]).length===cases.length&&cases.every(function(c,i){return c===sm.attendus[i];});
-  var scOK=(sc.scenarios||[]).every(function(s,i){return valides[i];});
-  var ok=ordreOK&&scOK;
-  $('verdict').textContent=ok?'✅ Logigramme correct et tous les scénarios validés.':'❌ '+(ordreOK?'Relancez les scénarios.':'Vérifiez l’ordre des symboles, puis relancez les scénarios.');
-  if(ok){Atelier.marquerEtapes('.etape',2,true);Atelier.toast('Logigramme validé !');}
-  else Atelier.toast('Logigramme incomplet.','avert');
- }
- function reset(){
-  cases=new Array(nbCases()).fill('');valides={};
-  $('journal').textContent='Placez les symboles, puis lancez un scénario.';$('verdict').textContent='';
-  remettreMaquette();rendreGrille();rendreScenarios();
- }
+
+ function rendreCapteurs(){$('capteurs').innerHTML=ref.capteurs.map(function(k,i){
+   return '<div class="sk-capteur"><label for="cap-'+i+'"><span>'+lg(k.nom)+'</span><b id="capv-'+i+'">'+lg(k.valeur)+lg(k.unite)+'</b></label><input id="cap-'+i+'" type="range" min="'+k.min+'" max="'+k.max+'" value="'+k.valeur+'"></div>';}).join('');
+  ref.capteurs.forEach(function(k,i){$('cap-'+i).addEventListener('input',function(){k.valeur=+this.value;$('capv-'+i).textContent=k.valeur+lg(k.unite);});});}
+ function rendrePalette(){$('onglets').innerHTML=CATS.map(function(c){return '<button class="sk-onglet" type="button" role="tab" data-cat="'+c.id+'" aria-selected="'+(catActive===c.id)+'">'+c.t+'</button>';}).join('');
+  $('onglets').querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){catActive=this.dataset.cat;rendrePalette();};});
+  var ids=PALETTE.filter(function(bid){return def(bid).cat===catActive;});
+  $('palette').innerHTML='<div class="sk-cat">'+CATS.filter(function(c){return c.id===catActive;})[0].t+'</div>'+
+   (ids.length?ids.map(function(bid){var d=def(bid);
+    return '<span class="sk-block '+d.c+' '+(d.kind==='event'?'chapeau ':(d.kind==='cond'?'bool ':'empilable '))+'" data-id="'+bid+'" draggable="true" title="Glissez ou cliquez">'+lg(d.t)+'</span>';}).join(''):'<span class="sk-texte">Aucun bloc dans cette catégorie.</span>');
+  $('palette').querySelectorAll('[data-id]').forEach(function(el){var bid=el.dataset.id;
+   el.addEventListener('dragstart',function(ev){ev.dataTransfer.setData('text/plain',JSON.stringify({src:'palette',id:bid}));});
+   el.addEventListener('click',function(){poser(neuf(bid));});});}
+
+ /* ---------- Moteur logique ---------- */
+ function lire(n,env){return env.cap[n.cap]!==undefined?env.cap[n.cap]:(env.vars[n.cap]||0);}
+ function evalCond(n,env){if(!n)return true;
+  if(n.id==='comparer'){var a=lire(n,env),b=+n.v||0;
+   switch(n.op||'>='){case '>=':return a>=b;case '>':return a>b;case '<=':return a<=b;case '<':return a<b;case '==':return a===b;}return a>=b;}
+  if(n.id==='et')return (n.parts||[]).every(function(p){return !!p&&evalCond(p,env);});
+  if(n.id==='ou')return (n.parts||[]).some(function(p){return !!p&&evalCond(p,env);});
+  if(n.id==='non')return !evalCond(n.part,env);
+  return true;}
+ function execList(list,env,events){(list||[]).forEach(function(n){if(!n)return;
+  events.push({t:'hl',uid:n.uid});var d=def(n.id);
+  switch(n.kind){
+   case 'event':events.push({t:'log',x:'📥 '+lg(capNom(n.cap))+' : mesure effectuée','c':'info'});break;
+   case 'var':env.vars[n.name]=+n.v||0;events.push({t:'log',x:'💾 Mémoire '+lg(n.name)+' = '+env.vars[n.name],'c':'info'});break;
+   case 'cond':events.push({t:'log',x:'◇ Condition '+d.t+' (à placer dans le losange)','c':'cond'});break;
+   case 'if':var ok=evalCond(n.test,env);events.push({t:'log',x:'❓ '+decrire(n.test,env)+' → '+(ok?'OUI':'NON'),'c':'cond'});execList(ok?(n.alors||[]):(n.sinon||[]),env,events);break;
+   default:env.trace.push(n.mot||n.id);events.push({t:'log',x:'▶️ '+(n.label||d.t),'c':'ok'});
+  }});}
+ function decrire(n,env){if(!n)return '(aucune condition)';
+  if(n.id==='comparer')return lg(capNom(n.cap))+' '+({'>=':'≥','>':'>','<=':'≤','<':'<','==':'='})[n.op||'>=']+' '+lg(n.v);
+  if(n.id==='et')return 'ET ('+(n.parts||[]).map(function(p){return decrire(p,env);}).join(' ; ')+')';
+  if(n.id==='ou')return 'OU ('+(n.parts||[]).map(function(p){return decrire(p,env);}).join(' ; ')+')';
+  if(n.id==='non')return 'NON '+decrire(n.part,env);return def(n.id).t;}
+ function simuler(arbre,inputs){var env={cap:JSON.parse(JSON.stringify(inputs||{})),vars:{},trace:[]},events=[];
+  execList(arbre,env,events);return {trace:env.trace,events:events};}
+ function entrees(s){var o={};ref.capteurs.forEach(function(k){o[k.id]=k.valeur;});Object.keys(s.input||{}).forEach(function(k){o[k]=s.input[k];});return o;}
+ function log(txt,classe){var j=$('journal');j.innerHTML+='\n<span class="'+(classe||'info')+'">'+lg(txt)+'</span>';j.scrollTop=j.scrollHeight;}
+ function maquette(i,ok){
+  $('maquette').classList.toggle('actif',ok);
+  if(ok){$('objet-maquette').textContent=sc.icone||'🏠';$('etat-maquette').textContent=((sc.messages||[])[i]||sc.scenarios[i].nom)+' — action : '+(ref.scenarios[i].action||'');}
+  else{$('objet-maquette').textContent=sc.icone||'🏠';$('etat-maquette').textContent='Logigramme incomplet — action non déclenchée.';}}
+ function rendreScenarios(etat){$('scenarios').innerHTML=(sc.scenarios||[]).map(function(s,i){
+   return '<button type="button" class="scenario-btn'+(etat&&etat[i]?' valide':'')+'" data-i="'+i+'">'+lg(s.nom)+(etat&&etat[i]?' ✅':'')+'</button>';}).join('');
+  $('scenarios').querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){jouer(+this.dataset.i);};});}
+ function jouer(i){var s=ref.scenarios[i];if(!s)return;
+  var r=simuler(prog,entrees(s)),ok=r.trace.indexOf(s.action)>=0;
+  log((sc.scenarios[i]?sc.scenarios[i].nom:'Scénario '+(i+1))+' → '+(ok?'✅ '+lg(s.action):'❌ action « '+lg(s.action)+' » non produite'),ok?'ok':'ko');
+  maquette(i,ok);
+  if(window.Atelier)Atelier.toast(ok?'Scénario validé : '+s.action:'Action non déclenchée — vérifiez la condition.','avert');
+  Atelier.marquerEtapes('.etape',2,true);return ok;}
+ function executerTous(){
+  if(!prog.length){log('Composez d’abord le logigramme.','ko');var vv=$('verdict');vv.hidden=false;vv.className='sk-verdict ko';vv.textContent='❌ Le logigramme est vide : ajoutez des blocs logiques.';return;}
+  $('journal').textContent='Test des scénarios…';var etat={},okTous=true;
+  ref.scenarios.forEach(function(s,i){etat[i]=jouer(i);if(!etat[i])okTous=false;});
+  rendreScenarios(etat);
+  var v=$('verdict');v.hidden=false;v.className='sk-verdict '+(okTous?'ok':'ko');
+  v.textContent=okTous?'✅ Tous les scénarios sont validés par votre logigramme.':'❌ Certains scénarios échouent : regardez le journal.';}
+ function verifier(){executerTous();}
+ function reset(){prog=[];$('journal').textContent='Composez le logigramme, puis lancez un scénario.';
+  $('verdict').hidden=true;$('verdict').textContent='';$('maquette').classList.remove('actif');$('etat-maquette').textContent='Maquette au repos';
+  $('objet-maquette').textContent=sc.icone||'🏠';rendre();rendreScenarios({});}
  window.ETAT_SCHEMA=function(){
-  return 'Mission : '+sm.nom+'\n'+cases.map(function(c,i){return (i+1)+'. '+(c||'(vide)');}).join('\n')+
-    '\nScénarios validés : '+Object.keys(valides).length+'/'+(sc.scenarios||[]).length;
- };
- dragHelper=Atelier.drag({source:'#symboles .symbole',target:'#grille .case-logi',onDrop:function(src,dst){
-   var i=+dst.dataset.i, j=+(src.dataset.i||0);
-   cases[i]=(sm.symboles||[])[j]||'';reinitialiserScenarios();rendreGrille();Atelier.marquerEtapes('.etape',1,true);
- }});
- $('titre-grille').textContent='Logigramme — '+nbCases()+' cases'+(sc.fleches?' avec flèches':'');
+  var L=[];function walk(list,ind){list.forEach(function(n){if(!n)return;var d=def(n.id);
+   var extra=(d.ch||[]).map(function(f){return n[f.k];}).filter(function(x){return x!==null&&x!==undefined;}).join(' ');
+   L.push('  '.repeat(ind)+'• '+d.t+(extra?' : '+extra:''));
+   if(n.test)walk([n.test],ind+1);
+   ['alors','sinon','parts'].forEach(function(k){if(Array.isArray(n[k]))walk(n[k],ind+1);});if(n.part)walk([n.part],ind+1);});}
+  walk(prog,0);
+  return 'Mission : '+sm.nom+'\nEntrées : '+ref.capteurs.map(function(k){return k.nom+'='+k.valeur;}).join(', ')+'\nLogigramme :\n'+(L.length?L.join('\n'):'(vide)');};
+
+ $('retirer').onclick=function(){if(prog.length){prog.pop();rendre();}};
+ $('vider').onclick=reset;$('effacer').onclick=reset;
+ $('executer').onclick=executerTous;$('verifier').onclick=verifier;
+ $('corriger').onclick=function(){prog=copier(ref.arbre);rendre();
+  $('journal').textContent='Correction professeur — tous les scénarios sont rejoués.';executerTous();
+  Atelier.toast('Correction chargée.');};
+ rendreCapteurs();rendrePalette();rendre();rendreScenarios({});
  $('mission-info').textContent=sm.info||sc.titre;
- $('vider-cases').onclick=function(){cases=new Array(nbCases()).fill('');reinitialiserScenarios();rendreGrille();};
- $('verifier').onclick=verifier;$('effacer').onclick=reset;
- $('corriger').onclick=function(){
-  cases=(sm.attendus||[]).slice();valides={};
-  $('journal').textContent='Correction professeur — les scénarios sont rejoués sur la maquette.';
-  remettreMaquette();rendreGrille();
-  (sc.scenarios||[]).forEach(function(s,i){jouer(i);});
-  $('verdict').textContent='Correction affichée : '+sc.titre+' — '+((sc.scenarios||[]).length)+' scénarios validés.';
- };
- rendreSymboles();rendreGrille();rendreScenarios();remettreMaquette();
  Rendu.installer({id:id,titre:sm.nom,description:sm.info||'',niveau:sm.niveau||'',categorie:sm.categorie||''});
  ProfAuth.proteger($('corriger'),'logigramme');
 })();
