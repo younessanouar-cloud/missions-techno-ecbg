@@ -99,6 +99,8 @@
  var DATA = window.CHAINES_MISSIONS || {}, SITE = window.MISSIONS || [];
  var params = new URLSearchParams(location.search);
  var idDemande = parseInt(params.get('mission'), 10);
+  /* Verrou d'accès : même mot de passe par mission que dans les autres ateliers. */
+  if (idDemande && window.ProfAuth && ProfAuth.gateMission(idDemande, (SITE.filter(function(x){return x.id===idDemande;})[0]||{}).nom||'Mission '+idDemande)) return;
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function fmtFr(v){if(v==null)return '';return String(v).replace(/(\d+)\.(\d+)/g,'$1,$2');}
  function sansBalises(s){var d=document.createElement('div');d.innerHTML=String(s==null?'':s);return (d.textContent||'').replace(/\s+/g,' ').trim();}
