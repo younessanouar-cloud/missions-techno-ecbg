@@ -2,7 +2,7 @@
  *
  * Site statique (GitHub Pages) : les copies ne peuvent pas être partagées par
  * le localStorage d'un poste. Ce module utilise l'API REST d'un projet
- * Supabase déjà existant (celui de SimASSP), avec une table DÉDIÉE :
+ * du projet Supabase dédié « Missions_ECBG », avec une table dédiée :
  *
  *   public.ecbg_rendus (uid text primary key, data jsonb, updated_at timestamptz)
  *
@@ -15,8 +15,8 @@
 (function () {
   'use strict';
 
-  var BASE = 'https://jipiobgwkunqgkffdmqk.supabase.co/rest/v1/ecbg_rendus';
-  var CLE = 'sb_publishable_4K1eJIjP1uJM3CvvPII6Cg_eDm81wEI';
+  var BASE = 'https://wuqjdtyrkvzwwxyibvwf.supabase.co/rest/v1/ecbg_rendus';
+  var CLE = 'sb_publishable_uSojCAwcDfkaD-P9Kru_Tw_-HFFb1wK';
 
   function entetes(extra) {
     var h = {

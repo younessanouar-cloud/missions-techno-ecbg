@@ -1,7 +1,7 @@
 -- ============================================================
 -- Missions Technologie ECBG — copies rendues partagées
 -- À exécuter UNE SEULE FOIS dans le SQL Editor du projet Supabase
--- déjà utilisé par SimASSP (même URL/clé que js/nuage.js).
+-- dédié « Missions_ECBG » (même URL/clé que js/nuage.js).
 -- Le script est idempotent : on peut le relancer sans risque.
 --
 -- ⚠ Protection PÉDAGOGIQUE uniquement : la clé publishable est publique,
