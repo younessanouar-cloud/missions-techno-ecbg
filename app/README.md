@@ -51,6 +51,18 @@ powershell -ExecutionPolicy Bypass -File deployer.ps1
 
 Le script synchronise `app/` → `docs/`, commit et pousse ; la mise en ligne prend ensuite ~1 minute.
 
+## Copies rendues partagées entre ordinateurs (10/12/2026)
+
+Dans chaque atelier, la fiche « Travail à rendre » ne garde que trois actions : **📤 Rendre ma copie**, **🔄 Actualiser le schéma**, **🖨️ Imprimer / enregistrer en PDF**. En cliquant sur « Rendre ma copie », l'élève enregistre sa copie sur le poste **et** l'envoie dans une table Supabase dédiée (`ecbg_rendus`) : l'enseignant la voit dans `professeur.html` → onglet **📥 Copies rendues**, depuis n'importe quel ordinateur.
+
+**Configuration unique (à faire par l'enseignant)** : ouvrir le projet Supabase déjà utilisé par SimASSP → *SQL Editor* → coller et exécuter le contenu de `SQL_supabase_copies.sql` à la racine du projet. Le script crée la table, active RLS et donne les droits `anon` nécessaires ; il est idempotent. Tant que cette étape n'est pas faite, l'envoi échoue avec un message explicite et la copie reste enregistrée localement (aucun succès mensonger).
+
+Côté professeur : **☁️ Actualiser depuis le cloud** recharge la liste à tout moment (l'onglet se synchronise aussi à l'ouverture). « ❌ Retirer » et « 🗑️ Vider toutes les copies » suppriment aussi dans le stockage partagé. L'import/export `.json` reste disponible en secours hors ligne.
+
+⚠️ La clé Supabase est une clé *publishable* publique : il s'agit d'une **protection pédagogique**, pas d'une confidentialité cryptographique (comme les codes d'atelier). N'y mettez aucune note ni donnée sensible.
+
+Vérification automatisée : `%TEMP%\opencode\missions_copies_cloud\verif_copies_cloud.py` (Playwright, réseau Supabase simulé, aucun accès à la vraie base).
+
 ## Ce qui est inclus
 
 - `index.html` — portail : 5 ateliers + accès au catalogue.

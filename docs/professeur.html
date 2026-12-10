@@ -104,20 +104,23 @@
   <h2 style="font-size:18px;color:#1A237E;margin:0 0 6px">📥 Copies rendues par les élèves</h2>
   <p style="color:#5B6B80">Les élèves rendent leur copie depuis la fiche « Travail à rendre » de chaque atelier (bouton 📤 Rendre ma copie). Les copies sont classées par niveau ci-dessous.</p>
   <div class="btn-row" style="margin:10px 0">
-   <button class="btn small" id="r-imprimer" type="button">🖨️ Imprimer les copies affichées</button>
+   <button class="btn small" id="r-sync" type="button">☁️ Actualiser depuis le cloud</button>
+   <button class="btn sec small" id="r-imprimer" type="button">🖨️ Imprimer les copies affichées</button>
    <button class="btn sec small" id="r-export" type="button">⬇️ Tout exporter (.json)</button>
    <label class="btn sec small" for="r-import" style="cursor:pointer">📥 Importer une copie (.json)</label>
    <input id="r-import" type="file" accept=".json,application/json" multiple hidden>
    <button class="btn sec small" id="r-vider" type="button">🗑️ Vider toutes les copies</button>
   </div>
+  <div id="r-cloud-etat" style="font-size:12.5px;font-weight:700;color:#5B6B80;margin:4px 0 8px">☁️ Copies partagées — cliquez sur « Actualiser depuis le cloud ».</div>
   <div class="field" style="max-width:300px"><label for="r-niveau">Niveau</label><select id="r-niveau"><option value="">Tous les niveaux</option></select></div>
   <div id="liste-rendus"></div>
-  <div class="aide" style="margin-top:16px"><span aria-hidden="true">ℹ️</span><div><strong>Comment cela fonctionne (site sans serveur)</strong><br>Les copies rendues sont enregistrées dans le navigateur de l'ordinateur où l'élève travaille. Sur un poste de classe partagé (ou le vôtre), vous les voyez directement ici. Si l'élève travaille sur un autre appareil, il télécharge sa copie (.json) depuis la fiche, et vous l'importez ci-dessus.</div></div>
+  <div class="aide" style="margin-top:16px"><span aria-hidden="true">ℹ️</span><div><strong>Copies partagées entre ordinateurs</strong><br>Quand un élève clique sur « 📤 Rendre ma copie », celle-ci est envoyée dans le stockage partagé (Supabase). Vous la voyez ici depuis n'importe quel ordinateur, sans être sur le même poste. La liste se rafraîchit aussi automatiquement à l'ouverture de cet onglet. Si le réseau est indisponible, les copies déjà reçues restent visibles ; l'import .json reste possible en secours.</div></div>
  </div>
 </section>
 </main>
 <footer class="site-footer"><strong>Centre ECBG</strong> — Espace professeur · Missions technologie cycle 4<div class="pied-dwyn"><img src="img/dwyn.png" alt="DWYN Solutions"><span>Application développée par <b>DWYN Solutions</b></span></div></footer>
 <script src="js/missions_data.js"></script>
+<script src="js/nuage.js"></script>
 <script src="js/rendu.js"></script>
 <script src="js/codes.js"></script>
 <script src="js/auth.js"></script>
@@ -132,7 +135,7 @@ function activerOnglet(id){
   $(o[0]).classList.toggle('actif', o[0]===id);
  });
  if (id==='ong-missions') rendreMissions();
- if (id==='ong-rendus') rendreRendus();
+ if (id==='ong-rendus') { rendreRendus(); synchroniserNuage().then(rendreRendus); }
 }
 ONGL.forEach(function(o){ $(o[0]).addEventListener('click', function(){ activerOnglet(o[0]); }); });
 
@@ -369,6 +372,36 @@ $('m-recherche').addEventListener('input',rendreMissions);
 /* ---------- Onglet 3 : copies rendues ---------- */
 var NIVEAUX=['5e','4e','3e','Niveau 1','Niveau 2','Niveau 3','Cycle 4'];
 function copies(){ try{return window.Rendu.lireRendus();}catch(e){return [];} }
+function etatCloud(txt,ok){
+ var el=$('r-cloud-etat');el.textContent=txt;
+ el.style.color=ok===true?'#0E9F6E':(ok===false?'#B91C1C':'#5B6B80');
+}
+function fusionCopie(c,liste){
+ if(!c||!c.uid||!c.noms)return false;
+ var trouve=null;
+ for(var i=0;i<liste.length;i++)if(liste[i].uid===c.uid){trouve=liste[i];break;}
+ if(trouve){
+  var neuf=new Date(c.date||0).getTime()>new Date(trouve.date||0).getTime();
+  if(!neuf)return false;
+  Object.keys(trouve).forEach(function(k){delete trouve[k];});
+  Object.keys(c).forEach(function(k){trouve[k]=c[k];});
+  return true;
+ }
+ liste.push(c);return true;
+}
+async function synchroniserNuage(){
+ if(!window.Nuage||!Nuage.disponible){etatCloud('⚠️ Stockage en ligne indisponible — seules les copies locales sont affichées.',false);return false;}
+ try{
+  var distants=await Nuage.lire(),liste=copies(),mod=0;
+  distants.forEach(function(c){if(fusionCopie(c,liste))mod++;});
+  if(mod)window.Rendu.ecrireRendus(liste);
+  etatCloud('☁️ '+distants.length+' copie(s) dans le cloud'+(mod?' — '+mod+' ajoutée(s)/mise(s) à jour.':' — liste à jour.'),true);
+  return true;
+ }catch(e){
+  etatCloud('⚠️ Cloud inaccessible ('+(e&&e.message?e.message:'erreur réseau')+') — copies locales affichées.',false);
+  return false;
+ }
+}
 function formaterCopie(c){
  var d=new Date(c.date||Date.now());
  return [
@@ -434,11 +467,18 @@ function rendreRendus(){
   b.onclick=function(){
    if(!confirm('Retirer cette copie de la liste ?'))return;
    window.Rendu.ecrireRendus(copies().filter(function(c){return c.uid!==b.dataset.suppr;}));
+   if(window.Nuage)window.Nuage.supprimer(b.dataset.suppr).then(function(){
+    etatCloud('☁️ Copie aussi retirée du stockage partagé.',true);
+   }).catch(function(e){etatCloud('⚠️ Copie retirée ici mais pas du cloud ('+(e&&e.message?e.message:'erreur')+').',false);});
    rendreRendus();
   };
  });
 }
 $('r-niveau').addEventListener('change',rendreRendus);
+$('r-sync').onclick=function(){
+ var b=this;b.disabled=true;b.textContent='⏳ Synchronisation…';
+ synchroniserNuage().then(function(){rendreRendus();b.disabled=false;b.textContent='☁️ Actualiser depuis le cloud';});
+};
 $('r-export').onclick=function(){
  var blob=new Blob([JSON.stringify(copies(),null,2)],{type:'application/json;charset=utf-8'});
  var url=URL.createObjectURL(blob);
@@ -449,7 +489,7 @@ $('r-export').onclick=function(){
 $('r-import').addEventListener('change',function(){
  var fichiers=Array.from(this.files||[]);
  if(!fichiers.length)return;
- var total=0;
+ var total=0,importees=[];
  Promise.all(fichiers.map(function(f){return f.text();})).then(function(textes){
   var liste=copies();
   textes.forEach(function(t){
@@ -464,19 +504,28 @@ $('r-import').addEventListener('change',function(){
     for(var i=0;i<liste.length;i++)if(liste[i].uid===c.uid){dup=liste[i];break;}
     if(dup){Object.keys(c).forEach(function(k){dup[k]=c[k];});}
     else{liste.push(c);}
+    importees.push(c);
     total++;
    });
   });
   window.Rendu.ecrireRendus(liste);
   rendreRendus();
+  if(window.Nuage&&importees.length){
+   Promise.all(importees.map(function(c){return window.Nuage.ecrire(c);})).then(function(){
+    etatCloud('☁️ '+importees.length+' copie(s) importée(s) envoyée(s) dans le cloud.',true);
+   }).catch(function(e){etatCloud('⚠️ Import local OK, mais envoi cloud impossible ('+(e&&e.message?e.message:'erreur')+').',false);});
+  }
   alert(total+' copie(s) importée(s).');
  });
  this.value='';
 });
 $('r-vider').onclick=function(){
- if(!confirm('Supprimer TOUTES les copies rendues de ce navigateur ?'))return;
+ if(!confirm('Supprimer TOUTES les copies rendues (ici ET dans le stockage partagé) ?'))return;
  window.Rendu.ecrireRendus([]);
  rendreRendus();
+ if(window.Nuage)window.Nuage.vider().then(function(){
+  etatCloud('☁️ Stockage partagé vidé.',true);
+ }).catch(function(e){etatCloud('⚠️ Copies effacées ici mais pas dans le cloud ('+(e&&e.message?e.message:'erreur')+').',false);});
 };
 $('r-imprimer').onclick=function(){
  var liste=copies().slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});

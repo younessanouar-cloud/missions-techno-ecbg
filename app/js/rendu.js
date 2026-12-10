@@ -1,9 +1,14 @@
-/* Fiche de travail à rendre — Centre ECBG (04/12/2026)
+/* Fiche de travail à rendre — Centre ECBG (04/12/2026, sync cloud 10/12/2026)
  *
  * Chaque mission devient un travail à rendre : l'élève règle le schéma dans
  * l'atelier, indique son nom (ou les noms du groupe), répond à la situation
- * posée, puis imprime/PDF sa fiche ou télécharge une copie .txt.
- * Aucun serveur n'est nécessaire : le rendu est produit dans le navigateur.
+ * posée, puis « Rendre ma copie ». La copie est enregistrée localement ET
+ * envoyée dans le nuage (js/nuage.js) pour être visible par l'enseignant
+ * depuis n'importe quel ordinateur. Si l'envoi échoue, la copie reste locale
+ * et l'élève est informé explicitement (jamais de succès mensonger).
+ *
+ * Trois actions seulement côté élève : Rendre ma copie / Actualiser le schéma
+ * / Imprimer-enregistrer en PDF.
  */
 (function () {
   'use strict';
@@ -76,8 +81,6 @@
       '<button class="fr-btn" type="button" id="fr-rendre">📤 Rendre ma copie</button>' +
       '<button class="fr-btn sec" type="button" id="fr-refresh">🔄 Actualiser le schéma</button>' +
       '<button class="fr-btn sec" type="button" id="fr-print">🖨️ Imprimer / enregistrer en PDF</button>' +
-      '<button class="fr-btn sec" type="button" id="fr-dl">💾 Télécharger ma copie (.txt)</button>' +
-      '<button class="fr-btn sec" type="button" id="fr-json">📤 Copie (.json) — à remettre à l\'enseignant</button>' +
       '<div class="fr-alerte" id="fr-alerte" aria-live="polite"></div>' +
       '<div class="fr-etat" id="fr-etat" hidden></div>' +
       '<div class="fr-note">Le schéma ci-dessus est copié depuis ton atelier au moment où tu ouvres cette fiche. ' +
@@ -94,12 +97,6 @@
     document.getElementById('fr-print').addEventListener('click', function () {
       document.getElementById('fr-schema').textContent = etat();
       window.print();
-    });
-    document.getElementById('fr-dl').addEventListener('click', function () {
-      telecharger();
-    });
-    document.getElementById('fr-json').addEventListener('click', function () {
-      telechargerJSON();
     });
     document.getElementById('fr-rendre').addEventListener('click', function () {
       rendreCopie();
@@ -136,20 +133,7 @@
     ].join('\n');
   }
 
-  function telecharger() {
-    document.getElementById('fr-schema').textContent = etat();
-    var blob = new Blob([texteCopie()], { type: 'text/plain;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'copie_mission_' + (mission ? mission.id : 'atelier') + '.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-  }
-
-  /* ---------- Rendu de la copie (espace enseignant) ---------- */
+  /* ---------- Rendu de la copie (élève -> nuage -> espace enseignant) ---------- */
   var CLE_RENDUS = 'ecbg_rendus';
 
   function uidMission() {
@@ -191,7 +175,7 @@
     };
   }
 
-  function rendreCopie() {
+  async function rendreCopie() {
     var alerte = document.getElementById('fr-alerte');
     alerte.textContent = '';
     var copie = objetCopie();
@@ -211,12 +195,26 @@
     try {
       ecrireRendus(liste);
     } catch (e) {
-      alerte.textContent = '⚠️ Impossible d\'enregistrer dans ce navigateur (stockage plein ou bloqué). Utilise la copie .json.';
+      alerte.textContent = '⚠️ Impossible d\'enregistrer dans ce navigateur (stockage plein ou bloqué).';
       return false;
     }
-    alerte.textContent = '';
+    // Envoi dans le nuage : c'est ce qui rend la copie visible sur un autre PC.
+    var envoye = false, detail = '';
+    if (window.Nuage && window.Nuage.disponible) {
+      try {
+        await window.Nuage.ecrire(copie);
+        envoye = true;
+      } catch (e) {
+        detail = ' (' + (e && e.message ? e.message : 'envoi impossible') + ')';
+      }
+    } else {
+      detail = ' (stockage en ligne indisponible)';
+    }
+    alerte.textContent = envoye
+      ? '✅ Copie rendue : ton enseignant la voit maintenant, même depuis un autre ordinateur.'
+      : '⚠️ Copie enregistrée sur cet ordinateur, mais PAS envoyée' + detail + '. Vérifie la connexion puis rends à nouveau.';
     marquerEtat();
-    return true;
+    return envoye;
   }
 
   function marquerEtat() {
@@ -241,24 +239,6 @@
       b2.textContent = '📤 Rendre ma copie';
       b2.classList.remove('reussi');
     }
-  }
-
-  function telechargerJSON() {
-    var copie = objetCopie();
-    if (!copie.noms) {
-      document.getElementById('fr-alerte').textContent = '⚠️ Écris d\'abord ton prénom et ton nom.';
-      document.getElementById('fr-noms').focus();
-      return;
-    }
-    var blob = new Blob([JSON.stringify(copie, null, 2)], { type: 'application/json;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'copie_mission_' + (mission ? mission.id : 'atelier') + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
   /** Appelé par chaque atelier ; opts = {id, titre, description, niveau, categorie}. */
